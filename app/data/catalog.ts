@@ -149,19 +149,6 @@ export const zones: Zone[] = [
         category: 'MultimediaApplication'
       },
       {
-        title: 'Fugløy',
-        description: 'Take TRS-80 Model I and III programs apart: a disassembler whose output rebuilds the original byte for byte, a workbench that explains every line, and an emulator.',
-        domain: 'fugloy.dev',
-        repo: 'https://github.com/cschweda/fugloy',
-        icon: 'cpu',
-        accent: '#5fe3c9',
-        badge: 'Byte-exact round trip',
-        badgeNote: 'read faithfully',
-        span: 'shot',
-        shot: '/workshop/fugloy.webp',
-        category: 'DeveloperApplication'
-      },
-      {
         title: 'ICJIA Accessibility Audit',
         description: 'Free accessibility checker for PDF, Word, PowerPoint, and Excel: an instant WCAG 2.1 AA score with fix-it guidance for ADA Title II and Illinois IITAA.',
         domain: 'audit.icjia.app',
@@ -552,7 +539,7 @@ export const zones: Zone[] = [
     color: '#ff6a2b',
     title: 'Retro Games and Tools.',
     titleAccent: 'Retro',
-    sub: 'No edge here, nothing to beat — just games and tools built for the joy of it. A slot car track from 1971 and a model railroad to plan and run; more on the way.',
+    sub: 'No edge here, nothing to beat — just games and tools built for the joy of it. A slot car track from 1971, a TRS-80 toolkit and a model railroad to plan and run; more on the way.',
     unit: 'project',
     items: [
       {
@@ -566,6 +553,19 @@ export const zones: Zone[] = [
         badgeNote: 'no house, just the track',
         span: 'shot',
         shot: '/workshop/slotcar.webp'
+      },
+      {
+        title: 'Fugløy',
+        description: 'Take TRS-80 Model I and III programs apart: a disassembler whose output rebuilds the original byte for byte, a workbench that explains every line, and an emulator.',
+        domain: 'fugloy.dev',
+        repo: 'https://github.com/cschweda/fugloy',
+        icon: 'cpu',
+        accent: '#5fe3c9',
+        badge: 'Byte-exact round trip',
+        badgeNote: 'read faithfully',
+        span: 'shot',
+        shot: '/workshop/fugloy.webp',
+        category: 'DeveloperApplication'
       },
       {
         // The app writes its own name in lower case.
