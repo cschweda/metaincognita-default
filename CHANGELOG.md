@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Tirunculus joins The Workshop, in development.** A grammar-first Latin course built
+  on classical authors (`tirunculus.com`, source at `github.com/cschweda/tirunculus`).
+  Its card leads with its own og:image and sits in the "In development" group at the
+  bottom of the section, which is back now that a card carries a `status`. The catalog
+  has thirty-one apps.
+
 ### Changed
 - **Fugløy moves from The Workshop to Retro Games and Tools.** It is decidedly retro,
   not a daily tool. It sits between the slot car simulator and railjoiner. The

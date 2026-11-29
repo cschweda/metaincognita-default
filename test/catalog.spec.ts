@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all thirty apps', () => {
-    expect(allItems).toHaveLength(30)
-    expect(zones.map(z => z.items.length)).toEqual([15, 3, 4, 4, 1, 3])
+  it('carries all thirty-one apps', () => {
+    expect(allItems).toHaveLength(31)
+    expect(zones.map(z => z.items.length)).toEqual([16, 3, 4, 4, 1, 3])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -106,7 +106,7 @@ describe('catalog', () => {
     for (const item of allItems) {
       if (item.status) expect(Boolean(item.shot), item.domain).toBe(true)
     }
-    expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([])
+    expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([['tirunculus.com', 'In development']])
   })
 
   // Standing rule: in-development cabinets sit at the bottom of their zone, however
