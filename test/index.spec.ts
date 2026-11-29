@@ -30,7 +30,7 @@ describe('index page', () => {
     const workshop = w.find('#workshop')
 
     const live = workshop.find('.floor:not(.floor-pending)')
-    expect(live.findAll('.cab')).toHaveLength(17)
+    expect(live.findAll('.cab')).toHaveLength(16)
     expect(live.findAll('.cab-pending')).toHaveLength(0)
     expect(live.findAll('.cab-title').map(t => t.text()).slice(-4)).toEqual(['Utenat', 'v6blick', 'W1913', 'zoneblick'])
   })
@@ -39,7 +39,7 @@ describe('index page', () => {
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(17)
+    expect(cards).toHaveLength(16)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
   })

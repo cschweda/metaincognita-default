@@ -24,7 +24,7 @@ describe('catalog', () => {
 
   it('carries all thirty apps', () => {
     expect(allItems).toHaveLength(30)
-    expect(zones.map(z => z.items.length)).toEqual([17, 3, 4, 4, 1, 1])
+    expect(zones.map(z => z.items.length)).toEqual([16, 3, 4, 4, 1, 2])
   })
 
   it('gives every item a complete, non-empty record', () => {

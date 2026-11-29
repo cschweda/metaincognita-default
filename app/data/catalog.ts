@@ -256,20 +256,6 @@ export const zones: Zone[] = [
         category: 'MultimediaApplication'
       },
       {
-        // The app writes its own name in lower case.
-        title: 'railjoiner',
-        description: 'A free, open-source planner for N-scale model railroad layouts that runs in your browser: lay the track, check the benchwork, shape the terrain, get a shopping list with real part numbers, then run trains on it.',
-        domain: 'railjoiner.com',
-        repo: 'https://github.com/cschweda/railjoiner',
-        icon: 'train-track',
-        accent: '#ff5a2b',
-        badge: 'Layout planner',
-        badgeNote: 'N scale, in your browser',
-        span: 'shot',
-        shot: '/workshop/railjoiner.webp',
-        category: 'DesignApplication'
-      },
-      {
         title: 'Squish',
         description: 'Privacy-focused image compression for writers and developers. Compress images instantly in your browser with real-time preview. No uploads required.',
         domain: 'squish.icjia.app',
@@ -566,7 +552,7 @@ export const zones: Zone[] = [
     color: '#ff6a2b',
     title: 'Retro Games.',
     titleAccent: 'Retro',
-    sub: 'No edge here, nothing to beat — just games built for the joy of it. Starting with a slot car track from 1971; more on the way.',
+    sub: 'No edge here, nothing to beat — just games built for the joy of it. A slot car track from 1971 and a model railroad to plan and run; more on the way.',
     unit: 'game',
     items: [
       {
@@ -580,6 +566,19 @@ export const zones: Zone[] = [
         badgeNote: 'no house, just the track',
         span: 'shot',
         shot: '/workshop/slotcar.webp'
+      },
+      {
+        // The app writes its own name in lower case.
+        title: 'railjoiner',
+        description: 'A free, open-source planner for N-scale model railroad layouts that runs in your browser: lay the track, check the benchwork, shape the terrain, get a shopping list with real part numbers, then run trains on it.',
+        domain: 'railjoiner.com',
+        repo: 'https://github.com/cschweda/railjoiner',
+        icon: 'train-track',
+        accent: '#ff5a2b',
+        badge: 'Model railroad',
+        badgeNote: 'plan it, then run the trains',
+        span: 'shot',
+        shot: '/workshop/railjoiner.webp'
       }
     ]
   }
