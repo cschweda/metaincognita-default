@@ -7,7 +7,7 @@ const SPANS: Span[] = ['std', 'wide', 'feature', 'banner', 'shot', 'showcase']
 
 describe('catalog', () => {
   it('has exactly six zones in floor order — the workshop first, then VogelTronics', () => {
-    expect(zones.map(z => z.id)).toEqual(['workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games'])
+    expect(zones.map(z => z.id)).toEqual(['workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games-and-tools'])
   })
 
   // A section's anchor is a link people are given, so it reads as the section's name:

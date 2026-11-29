@@ -82,7 +82,7 @@ export interface Zone {
    * given: it reads as the section's name. Renamed anchors stay reachable through
    * LEGACY_ANCHORS below.
    */
-  id: 'workshop' | 'vogeltronics' | 'casino-table-games' | 'casino-machines' | 'interactive-fiction' | 'retro-games'
+  id: 'workshop' | 'vogeltronics' | 'casino-table-games' | 'casino-machines' | 'interactive-fiction' | 'retro-games-and-tools'
   /** The zone's name, shown above its title and in the page index. */
   sign: string
   /** Its label in the top navigation. */
@@ -546,14 +546,14 @@ export const zones: Zone[] = [
     ]
   },
   {
-    id: 'retro-games',
-    sign: 'Retro Games',
-    nav: 'Retro Games',
+    id: 'retro-games-and-tools',
+    sign: 'Retro Games and Tools',
+    nav: 'Retro Games and Tools',
     color: '#ff6a2b',
-    title: 'Retro Games.',
+    title: 'Retro Games and Tools.',
     titleAccent: 'Retro',
-    sub: 'No edge here, nothing to beat — just games built for the joy of it. A slot car track from 1971 and a model railroad to plan and run; more on the way.',
-    unit: 'game',
+    sub: 'No edge here, nothing to beat — just games and tools built for the joy of it. A slot car track from 1971 and a model railroad to plan and run; more on the way.',
+    unit: 'project',
     items: [
       {
         title: 'AFX Slot Car Simulator',
@@ -593,7 +593,8 @@ export const LEGACY_ANCHORS: Record<string, Zone['id']> = {
   pit: 'casino-table-games',
   machines: 'casino-machines',
   fiction: 'interactive-fiction',
-  arcade: 'retro-games'
+  arcade: 'retro-games-and-tools',
+  'retro-games': 'retro-games-and-tools'
 }
 
 /** Every item on the floor, in floor order. Drives the JSON-LD ItemList. */

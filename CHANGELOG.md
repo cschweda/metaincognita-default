@@ -8,9 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **railjoiner joins Retro Games.** A browser-based planner for N-scale model railroad
+- **Retro Games is now Retro Games and Tools.** The section's anchor is
+  `#retro-games-and-tools`; the old `#retro-games` (and `#arcade`) links still land on it.
+- **railjoiner joins Retro Games and Tools.** A browser-based planner for N-scale model railroad
   layouts (`railjoiner.com`, source at `github.com/cschweda/railjoiner`), beside the
-  slot car simulator and led by its own og:image. Retro Games now has two games; the
+  slot car simulator and led by its own og:image. The section now has two projects; the
   catalog, thirty apps.
 
 ### Changed
