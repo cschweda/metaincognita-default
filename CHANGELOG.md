@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **railjoiner joins The Workshop.** A browser-based planner for N-scale model railroad
+  layouts (`railjoiner.com`, source at `github.com/cschweda/railjoiner`), in
+  alphabetical order between OpenMantel and Squish, led by its own og:image. The
+  Workshop now has seventeen tools; the catalog, thirty apps.
+
 ### Changed
 - **Utenat is out of development.** It joins the finished tools in The Workshop, in
   alphabetical order, links its source (`github.com/cschweda/utenat`), and leads with

@@ -256,6 +256,20 @@ export const zones: Zone[] = [
         category: 'MultimediaApplication'
       },
       {
+        // The app writes its own name in lower case.
+        title: 'railjoiner',
+        description: 'A free, open-source planner for N-scale model railroad layouts that runs in your browser: lay the track, check the benchwork, shape the terrain, get a shopping list with real part numbers, then run trains on it.',
+        domain: 'railjoiner.com',
+        repo: 'https://github.com/cschweda/railjoiner',
+        icon: 'train-track',
+        accent: '#ff5a2b',
+        badge: 'Layout planner',
+        badgeNote: 'N scale, in your browser',
+        span: 'shot',
+        shot: '/workshop/railjoiner.webp',
+        category: 'DesignApplication'
+      },
+      {
         title: 'Squish',
         description: 'Privacy-focused image compression for writers and developers. Compress images instantly in your browser with real-time preview. No uploads required.',
         domain: 'squish.icjia.app',
