@@ -7,7 +7,7 @@ const SPANS: Span[] = ['std', 'wide', 'feature', 'banner', 'shot', 'showcase']
 
 describe('catalog', () => {
   it('has exactly six zones in floor order — the workshop first, then VogelTronics', () => {
-    expect(zones.map(z => z.id)).toEqual(['workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games'])
+    expect(zones.map(z => z.id)).toEqual(['workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games-and-tools'])
   })
 
   // A section's anchor is a link people are given, so it reads as the section's name:
@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all twenty-nine apps', () => {
-    expect(allItems).toHaveLength(29)
-    expect(zones.map(z => z.items.length)).toEqual([16, 3, 4, 4, 1, 1])
+  it('carries all thirty apps', () => {
+    expect(allItems).toHaveLength(30)
+    expect(zones.map(z => z.items.length)).toEqual([16, 3, 4, 4, 1, 2])
   })
 
   it('gives every item a complete, non-empty record', () => {
