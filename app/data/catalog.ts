@@ -319,6 +319,23 @@ export const zones: Zone[] = [
       // the zone, however many there are: a finished tool is added above this line,
       // never below it. The page
       // draws them as a group of their own, under an "In development" rule.
+      {
+        // In development: the workspace and a one-page teaser at tirunculus.com are
+        // done; the course itself is still to be built. Drop `status` when it ships,
+        // and move the card up into the alphabetical run.
+        title: 'Tirunculus',
+        description: 'A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, and every form traceable to a public-domain source or to original writing. The name is Latin for a raw recruit.',
+        domain: 'tirunculus.com',
+        repo: 'https://github.com/cschweda/tirunculus',
+        icon: 'scroll-text',
+        accent: '#f2b23e',
+        badge: 'A Latin course',
+        badgeNote: 'grammar first, classical authors',
+        span: 'shot',
+        shot: '/workshop/tirunculus.webp',
+        status: 'In development',
+        category: 'EducationalApplication'
+      }
     ]
   },
   {
