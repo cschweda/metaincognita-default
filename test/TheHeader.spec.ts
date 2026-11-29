@@ -14,7 +14,7 @@ describe('TheHeader', () => {
       '03 Casino Table Games',
       '04 Casino Machines',
       '05 Interactive Fiction',
-      '06 Retro Games'
+      '06 Retro Games and Tools'
     ])
   })
 

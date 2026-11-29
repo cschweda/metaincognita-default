@@ -31,7 +31,7 @@ under [`github.com/ICJIA`](https://github.com/ICJIA), and one that is still in
 development has no repository yet.
 
 The page runs in floor order: **The Workshop**, **VogelTronics**, **Casino Table Games**,
-**Casino Machines**, **Interactive Fiction** and **Retro Games**. The top navigation
+**Casino Machines**, **Interactive Fiction** and **Retro Games and Tools**. The top navigation
 numbers them 01 to 06 and folds into a menu on narrow screens.
 
 Each section has a readable link, for sharing:
@@ -43,7 +43,7 @@ Each section has a readable link, for sharing:
 | Casino Table Games | `metaincognita.com/#casino-table-games` |
 | Casino Machines | `metaincognita.com/#casino-machines` |
 | Interactive Fiction | `metaincognita.com/#interactive-fiction` |
-| Retro Games | `metaincognita.com/#retro-games` |
+| Retro Games and Tools | `metaincognita.com/#retro-games-and-tools` |
 
 The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
 `#arcade`) still work: the page swaps them for the new ones on load
@@ -148,11 +148,12 @@ Still to come: a debugger (frotztrace), a release packager (frotzpack), a linter
 (frotzlint) and a regression tester (frotzcheck). They join the frotz, Inc. card's
 suite list, not the floor.
 
-### Retro Games — just for fun
+### Retro Games and Tools — just for fun
 
 | Game | Live | Source | What it is |
 | --- | --- | --- | --- |
 | AFX Slot Car Simulator | `slotcar.netlify.app` | [source](https://github.com/cschweda/slotcarsim) | Photorealistic 1970s Aurora AFX HO slot cars — analog trigger throttle, real deslot physics, oval and figure-eight, race a fallible AI or practice solo. Open source. |
+| railjoiner | `railjoiner.com` | [source](https://github.com/cschweda/railjoiner) | A free, open-source planner for N-scale model railroad layouts, in the browser: lay track, check the benchwork, shape the terrain, get a shopping list with real part numbers, then run trains on it. |
 
 ## Design
 
