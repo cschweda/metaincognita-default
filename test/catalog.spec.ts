@@ -127,7 +127,7 @@ describe('catalog', () => {
 
   // The Workshop's All / Work / Personal filter reads `origin`. Work is code written
   // for ICJIA: anything under the ICJIA organisation or on an ICJIA address, plus
-  // v6blick and zoneblick, which are named so by hand.
+  // Omsett, v6blick and zoneblick, which are named so by hand.
   it('marks every Workshop tool as work or personal, and nothing else', () => {
     for (const zone of zones) {
       for (const item of zone.items) {
@@ -144,10 +144,10 @@ describe('catalog', () => {
     }
     expect(workshop.filter(i => i.origin === 'work').map(i => i.title)).toEqual([
       'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
-      'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'voicecap', 'zoneblick'
+      'Ipsumify', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'voicecap', 'zoneblick'
     ])
     expect(workshop.filter(i => i.origin === 'personal').map(i => i.title)).toEqual([
-      'aiden-portal', 'Drafter', 'Fotobogen', 'Omsett', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'
+      'aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'
     ])
   })
 

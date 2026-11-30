@@ -75,8 +75,8 @@ The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
 
 The section has an **All / Work / Personal** filter, on All by default. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus v6blick and zoneblick (nine tools). Personal is my own, written out
-of curiosity (eight). Each card's `origin` in `app/data/catalog.ts` decides it, and a
+ICJIA address, plus Omsett, v6blick and zoneblick (ten tools). Personal is my own, written
+out of curiosity (seven). Each card's `origin` in `app/data/catalog.ts` decides it, and a
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
 linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
 
