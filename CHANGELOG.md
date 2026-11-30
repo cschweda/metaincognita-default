@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **voicecap joins The Workshop.** Written for ICJIA: it has a real screen reader,
+  NVDA, read each page of a website and saves every word it says as plain-text
+  transcripts (`voicecap.icjia.app`, source at `github.com/ICJIA/voicecap`). Its card
+  leads with its own og:image and sits between v6blick and W1913. The catalog has
+  thirty-two apps.
 - **Tirunculus joins The Workshop, in development.** A grammar-first Latin course built
   on classical authors (`tirunculus.com`, source at `github.com/cschweda/tirunculus`).
   Its card leads with its own og:image and sits in the "In development" group at the
