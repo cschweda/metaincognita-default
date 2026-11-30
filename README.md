@@ -73,6 +73,13 @@ The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
+The section has an **All / Work / Personal** filter, on All by default. Work is code
+written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
+ICJIA address, plus v6blick and zoneblick (nine tools). Personal is my own, written out
+of curiosity (eight). Each card's `origin` in `app/data/catalog.ts` decides it, and a
+test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
+linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
+
 The seven ICJIA tools (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the Accessibility Portal, MetaPeek and voicecap)
 were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organisation.

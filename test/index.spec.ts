@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { nextTick } from 'vue'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import IndexPage from '~/pages/index.vue'
 import { zones, allItems } from '~/data/catalog'
@@ -48,6 +49,74 @@ describe('index page', () => {
     expect(cards).toHaveLength(17)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
+  })
+
+  // The Workshop's filter: All (the default), Work (written for ICJIA) or Personal.
+  describe('the Workshop filter', () => {
+    const titles = (w: Awaited<ReturnType<typeof mountSuspended>>) =>
+      w.findAll('#workshop .cab-title').map(t => t.text())
+
+    it('is a radio group of three, on All by default, in The Workshop only', async () => {
+      const w = await mountSuspended(IndexPage)
+      expect(w.findAll('.filter')).toHaveLength(1)
+      const set = w.find('#workshop fieldset')
+      expect(set.find('legend').text()).toBe('Show')
+      const radios = set.findAll('input[type="radio"]')
+      expect(radios.map(r => r.attributes('value'))).toEqual(['all', 'work', 'personal'])
+      expect(new Set(radios.map(r => r.attributes('name'))).size).toBe(1)
+      expect(radios.map(r => (r.element as HTMLInputElement).checked)).toEqual([true, false, false])
+      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 17', 'Work 9', 'Personal 8'])
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing all 17 tools: work and personal.')
+    })
+
+    it('shows only the ICJIA tools on Work, with no in-development group', async () => {
+      const w = await mountSuspended(IndexPage)
+      await w.find('#workshop input[value="work"]').setValue(true)
+      expect(titles(w)).toEqual([
+        'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
+        'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'voicecap', 'zoneblick'
+      ])
+      expect(w.find('#workshop .bench').exists()).toBe(false)
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 9 of 17 tools: written for work at ICJIA.')
+    })
+
+    it('shows only my own tools on Personal, the one in development still last', async () => {
+      const w = await mountSuspended(IndexPage)
+      await w.find('#workshop input[value="personal"]').setValue(true)
+      expect(titles(w)).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'Omsett', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
+      expect(w.findAll('#workshop .bench .cab-title').map(t => t.text())).toEqual(['Tirunculus'])
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 8 of 17 tools: my own projects, written out of curiosity.')
+    })
+
+    it('leaves the other zones, and the zone\'s own count, alone', async () => {
+      const w = await mountSuspended(IndexPage)
+      await w.find('#workshop input[value="work"]').setValue(true)
+      expect(w.find('#workshop .count-n').text()).toBe('17')
+      expect(w.findAll('article.cab')).toHaveLength(allItems.length - 8)
+      await w.find('#workshop input[value="all"]').setValue(true)
+      expect(w.findAll('article.cab')).toHaveLength(allItems.length)
+    })
+
+    it('keeps the choice in the address, and All as the bare address', async () => {
+      const w = await mountSuspended(IndexPage)
+      await w.find('#workshop input[value="work"]').setValue(true)
+      expect(new URLSearchParams(window.location.search).get('show')).toBe('work')
+      await w.find('#workshop input[value="all"]').setValue(true)
+      expect(new URLSearchParams(window.location.search).has('show')).toBe(false)
+    })
+
+    it('opens on the filter a link asks for, and ignores one it does not know', async () => {
+      history.replaceState(null, '', '/?show=personal')
+      const personal = await mountSuspended(IndexPage)
+      await nextTick()
+      expect(titles(personal)).toHaveLength(8)
+
+      history.replaceState(null, '', '/?show=everything')
+      const unknown = await mountSuspended(IndexPage)
+      await nextTick()
+      expect(titles(unknown)).toHaveLength(17)
+      history.replaceState(null, '', '/')
+    })
   })
 
   it('draws no rule in a zone with nothing in development', async () => {

@@ -15,6 +15,14 @@ export type Span = 'std' | 'wide' | 'feature' | 'banner' | 'shot' | 'showcase'
  */
 export type ArtKey = 'blackjack' | 'holdem' | 'flameout' | 'roulette' | 'pachinko' | 'pao' | 'slotcar' | 'vogeltronics' | 'rovacon' | 'gridiron'
 
+/**
+ * Who a Workshop tool was written for: `work` is code written for ICJIA (anything
+ * under the ICJIA organisation or on an ICJIA address, and the few named so by hand:
+ * v6blick and zoneblick); `personal` is my own, written out of curiosity. The
+ * Workshop's All / Work / Personal filter reads it.
+ */
+export type Origin = 'work' | 'personal'
+
 export interface CatalogItem {
   /** Display name shown on the cabinet. */
   title: string
@@ -74,6 +82,8 @@ export interface CatalogItem {
   status?: string
   /** schema.org applicationCategory. Defaults to `GameApplication`. */
   category?: string
+  /** Work or personal. Every Workshop tool carries one, and no other card does. */
+  origin?: Origin
 }
 
 export interface Zone {
@@ -120,7 +130,8 @@ export const zones: Zone[] = [
         badgeNote: 'no public address',
         span: 'shot',
         shot: '/workshop/aiden-portal.webp',
-        category: 'UtilitiesApplication'
+        category: 'UtilitiesApplication',
+        origin: 'personal'
       },
       {
         title: 'Drafter',
@@ -133,7 +144,8 @@ export const zones: Zone[] = [
         badgeNote: 'or classic enter and tab',
         span: 'shot',
         shot: '/workshop/drafter.webp',
-        category: 'DesignApplication'
+        category: 'DesignApplication',
+        origin: 'personal'
       },
       {
         title: 'Fotobogen',
@@ -146,7 +158,8 @@ export const zones: Zone[] = [
         badgeNote: 'free and open source',
         span: 'shot',
         shot: '/workshop/fotobogen.webp',
-        category: 'MultimediaApplication'
+        category: 'MultimediaApplication',
+        origin: 'personal'
       },
       {
         title: 'ICJIA Accessibility Audit',
@@ -159,7 +172,8 @@ export const zones: Zone[] = [
         badgeNote: 'with fix-it guidance',
         span: 'shot',
         shot: '/workshop/accessibility-audit.webp',
-        category: 'UtilitiesApplication'
+        category: 'UtilitiesApplication',
+        origin: 'work'
       },
       {
         // The ICJIA Accessibility Portal: a countdown to the ADA Title II deadline,
@@ -174,7 +188,8 @@ export const zones: Zone[] = [
         badgeNote: 'FAQs and guidance',
         span: 'shot',
         shot: '/workshop/accessibility-portal.webp',
-        category: 'ReferenceApplication'
+        category: 'ReferenceApplication',
+        origin: 'work'
       },
       {
         title: 'ICJIA Markdown Editor 2.0',
@@ -187,7 +202,8 @@ export const zones: Zone[] = [
         badgeNote: 'write, preview, export',
         span: 'shot',
         shot: '/workshop/markdown-editor.webp',
-        category: 'DesignApplication'
+        category: 'DesignApplication',
+        origin: 'work'
       },
       {
         title: 'Ipsumify',
@@ -200,7 +216,8 @@ export const zones: Zone[] = [
         badgeNote: 'no signup required',
         span: 'shot',
         shot: '/workshop/ipsumify.webp',
-        category: 'UtilitiesApplication'
+        category: 'UtilitiesApplication',
+        origin: 'work'
       },
       {
         title: 'MetaPeek',
@@ -213,7 +230,8 @@ export const zones: Zone[] = [
         badgeNote: 'inspect, preview, fix',
         span: 'shot',
         shot: '/workshop/metapeek.webp',
-        category: 'DeveloperApplication'
+        category: 'DeveloperApplication',
+        origin: 'work'
       },
       {
         // Omsett is Norwegian for "to translate, to convert".
@@ -227,7 +245,8 @@ export const zones: Zone[] = [
         badgeNote: 'nothing leaves your device',
         span: 'shot',
         shot: '/workshop/omsett.webp',
-        category: 'UtilitiesApplication'
+        category: 'UtilitiesApplication',
+        origin: 'personal'
       },
       {
         title: 'OpenMantel',
@@ -240,7 +259,8 @@ export const zones: Zone[] = [
         badgeNote: 'your photos, your server',
         span: 'shot',
         shot: '/workshop/openmantel.webp',
-        category: 'MultimediaApplication'
+        category: 'MultimediaApplication',
+        origin: 'personal'
       },
       {
         title: 'Squish',
@@ -253,7 +273,8 @@ export const zones: Zone[] = [
         badgeNote: 'no uploads required',
         span: 'shot',
         shot: '/workshop/squish.webp',
-        category: 'MultimediaApplication'
+        category: 'MultimediaApplication',
+        origin: 'work'
       },
       {
         title: 'Utenat',
@@ -266,7 +287,8 @@ export const zones: Zone[] = [
         badgeNote: 'speeches and lines',
         span: 'shot',
         shot: '/workshop/utenat.webp',
-        category: 'EducationalApplication'
+        category: 'EducationalApplication',
+        origin: 'personal'
       },
       {
         // An early build: `v6blick check` and `v6blick doctor` work; the whole-page
@@ -283,7 +305,8 @@ export const zones: Zone[] = [
         badgeNote: 'IPv4 against IPv6',
         span: 'shot',
         shot: '/workshop/v6blick.webp',
-        category: 'DeveloperApplication'
+        category: 'DeveloperApplication',
+        origin: 'work'
       },
       {
         // Written for ICJIA: it drives NVDA through a site's pages on a Windows PC and
@@ -298,7 +321,8 @@ export const zones: Zone[] = [
         badgeNote: 'every word NVDA says',
         span: 'shot',
         shot: '/workshop/voicecap.webp',
-        category: 'DeveloperApplication'
+        category: 'DeveloperApplication',
+        origin: 'work'
       },
       {
         // The badge rule bans digits, so the year stays in the title and description.
@@ -312,7 +336,8 @@ export const zones: Zone[] = [
         badgeNote: 'public domain',
         span: 'shot',
         shot: '/workshop/w1913.webp',
-        category: 'ReferenceApplication'
+        category: 'ReferenceApplication',
+        origin: 'personal'
       },
       {
         // An early pre-release: the one-shot `zoneblick check` command works; the
@@ -327,7 +352,8 @@ export const zones: Zone[] = [
         badgeNote: 'self-hosted, in Rust',
         span: 'shot',
         shot: '/workshop/zoneblick.webp',
-        category: 'DeveloperApplication'
+        category: 'DeveloperApplication',
+        origin: 'work'
       },
       // Finished tools above this line run A to Z by title (case and accents aside;
       // a test holds the order). Cabinets flagged "In development" always go last in
@@ -349,7 +375,8 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/tirunculus.webp',
         status: 'In development',
-        category: 'EducationalApplication'
+        category: 'EducationalApplication',
+        origin: 'personal'
       }
     ]
   },

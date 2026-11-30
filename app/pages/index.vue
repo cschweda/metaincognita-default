@@ -1,16 +1,46 @@
 <script setup lang="ts">
 import { zones, allItems, LEGACY_ANCHORS } from '~/data/catalog'
 import { buildJsonLd } from '~/utils/jsonLd'
+import type { OriginChoice } from '~/components/OriginFilter.vue'
 
 // A zone's finished cards, then the ones flagged with a status ("In development").
 // The catalog already keeps flagged cards last (a test holds it to that); here they
 // become a group of their own under the grid, set apart by a labelled rule.
-const floors = zones.map((zone, i) => ({
-  zone,
-  index: i + 1,
-  open: zone.items.filter(item => !item.status),
-  pending: zone.items.filter(item => item.status)
+//
+// The Workshop mixes code written for work at ICJIA with my own, so it carries a
+// filter: All (the default), Work or Personal. The other zones have no origin to
+// filter on and always show everything. A zone's count stays its whole count.
+const FILTERED_ZONE = 'workshop'
+const CHOICES: OriginChoice[] = ['all', 'work', 'personal']
+const origin = ref<OriginChoice>('all')
+
+const workshop = zones.find(z => z.id === FILTERED_ZONE)!.items
+const originCounts: Record<OriginChoice, number> = {
+  all: workshop.length,
+  work: workshop.filter(i => i.origin === 'work').length,
+  personal: workshop.filter(i => i.origin === 'personal').length
+}
+
+const floors = computed(() => zones.map((zone, i) => {
+  const filtered = zone.id === FILTERED_ZONE && origin.value !== 'all'
+  const items = filtered ? zone.items.filter(item => item.origin === origin.value) : zone.items
+  return {
+    zone,
+    index: i + 1,
+    open: items.filter(item => !item.status),
+    pending: items.filter(item => item.status)
+  }
 }))
+
+// The choice lives in the address (?show=work), so a filtered view can be linked to:
+// an auditor can be sent straight to the ICJIA code. "All" is the bare address. It is
+// written with replaceState: a filter change is not a page to go back to.
+watch(origin, (value) => {
+  const url = new URL(window.location.href)
+  if (value === 'all') url.searchParams.delete('show')
+  else url.searchParams.set('show', value)
+  history.replaceState(history.state, '', url)
+})
 
 // Three to a row on a wide screen, two on a tablet, one on a phone. The showcase
 // (an umbrella project with a suite to list) takes the whole row. The Workshop runs
@@ -36,6 +66,10 @@ onMounted(() => {
     history.replaceState(null, '', `#${renamed}`)
     document.getElementById(renamed)?.scrollIntoView()
   }
+  // The page is prerendered showing everything; a linked filter is applied once it
+  // is in the browser, so the server's HTML and the first client render agree.
+  const shown = new URLSearchParams(window.location.search).get('show') as OriginChoice | null
+  if (shown && CHOICES.includes(shown)) origin.value = shown
   $plausible?.trackPageview()
 })
 </script>
@@ -60,6 +94,14 @@ onMounted(() => {
           :title-accent="zone.titleAccent"
           :sub="zone.sub"
           :count="zone.items.length"
+          :unit="zone.unit"
+        />
+
+        <OriginFilter
+          v-if="zone.id === FILTERED_ZONE"
+          v-model="origin"
+          :name="`${zone.id}-origin`"
+          :counts="originCounts"
           :unit="zone.unit"
         />
 
@@ -99,6 +141,10 @@ onMounted(() => {
 
 <style scoped>
 .zone { margin-top: clamp(96px, 11vw, 160px); }
+
+/* under the filter, the grid sits closer: the filter has already made the gap */
+.filter + .floor,
+.filter + .bench { margin-top: 48px; }
 
 .floor {
   margin-top: 72px;
