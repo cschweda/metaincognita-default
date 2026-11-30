@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **The Workshop has an All / Work / Personal filter.** Work is code written for ICJIA:
-  anything under `github.com/ICJIA` or on an ICJIA address, plus v6blick and zoneblick
-  (nine tools). Personal is my own, written out of curiosity (eight). It opens on All.
+  anything under `github.com/ICJIA` or on an ICJIA address, plus Omsett, v6blick and
+  zoneblick (ten tools). Personal is my own, written out of curiosity (seven). It opens on All.
   The choice is kept in the address (`?show=work`, `?show=personal`), so a filtered
   view can be linked to, for an auditor who wants only the ICJIA code. Each Workshop
   card carries an `origin` in the catalog. The control is a native radio group with a

@@ -65,7 +65,7 @@ describe('index page', () => {
       expect(radios.map(r => r.attributes('value'))).toEqual(['all', 'work', 'personal'])
       expect(new Set(radios.map(r => r.attributes('name'))).size).toBe(1)
       expect(radios.map(r => (r.element as HTMLInputElement).checked)).toEqual([true, false, false])
-      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 17', 'Work 9', 'Personal 8'])
+      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 17', 'Work 10', 'Personal 7'])
       expect(w.find('#workshop [role="status"]').text()).toBe('Showing all 17 tools: work and personal.')
     })
 
@@ -74,25 +74,25 @@ describe('index page', () => {
       await w.find('#workshop input[value="work"]').setValue(true)
       expect(titles(w)).toEqual([
         'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
-        'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'voicecap', 'zoneblick'
+        'Ipsumify', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'voicecap', 'zoneblick'
       ])
       expect(w.find('#workshop .bench').exists()).toBe(false)
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 9 of 17 tools: written for work at ICJIA.')
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 10 of 17 tools: written for work at ICJIA.')
     })
 
     it('shows only my own tools on Personal, the one in development still last', async () => {
       const w = await mountSuspended(IndexPage)
       await w.find('#workshop input[value="personal"]').setValue(true)
-      expect(titles(w)).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'Omsett', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
+      expect(titles(w)).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
       expect(w.findAll('#workshop .bench .cab-title').map(t => t.text())).toEqual(['Tirunculus'])
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 8 of 17 tools: my own projects, written out of curiosity.')
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 7 of 17 tools: my own projects, written out of curiosity.')
     })
 
     it('leaves the other zones, and the zone\'s own count, alone', async () => {
       const w = await mountSuspended(IndexPage)
       await w.find('#workshop input[value="work"]').setValue(true)
       expect(w.find('#workshop .count-n').text()).toBe('17')
-      expect(w.findAll('article.cab')).toHaveLength(allItems.length - 8)
+      expect(w.findAll('article.cab')).toHaveLength(allItems.length - 7)
       await w.find('#workshop input[value="all"]').setValue(true)
       expect(w.findAll('article.cab')).toHaveLength(allItems.length)
     })
@@ -109,7 +109,7 @@ describe('index page', () => {
       history.replaceState(null, '', '/?show=personal')
       const personal = await mountSuspended(IndexPage)
       await nextTick()
-      expect(titles(personal)).toHaveLength(8)
+      expect(titles(personal)).toHaveLength(7)
 
       history.replaceState(null, '', '/?show=everything')
       const unknown = await mountSuspended(IndexPage)
