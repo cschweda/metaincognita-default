@@ -29,7 +29,7 @@ describe('index page', () => {
     const workshop = w.find('#workshop')
 
     const live = workshop.find('.floor:not(.floor-pending)')
-    expect(live.findAll('.cab')).toHaveLength(15)
+    expect(live.findAll('.cab')).toHaveLength(16)
     expect(live.findAll('.cab-pending')).toHaveLength(0)
 
     const bench = workshop.find('.bench')
@@ -38,14 +38,14 @@ describe('index page', () => {
     expect(bench.find('#workshop-pending').text()).toBe('In development')
     expect(bench.findAll('.cab-title').map(t => t.text())).toEqual(['Tirunculus'])
     expect(bench.findAll('.cab').every(c => c.classes('cab-pending'))).toBe(true)
-    expect(live.findAll('.cab-title').map(t => t.text()).slice(-4)).toEqual(['Utenat', 'v6blick', 'W1913', 'zoneblick'])
+    expect(live.findAll('.cab-title').map(t => t.text()).slice(-5)).toEqual(['Utenat', 'v6blick', 'voicecap', 'W1913', 'zoneblick'])
   })
 
   // The Workshop runs two to a row. A card alone on its last row keeps one column.
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(16)
+    expect(cards).toHaveLength(17)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
   })

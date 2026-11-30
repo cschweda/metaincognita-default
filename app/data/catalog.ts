@@ -286,6 +286,21 @@ export const zones: Zone[] = [
         category: 'DeveloperApplication'
       },
       {
+        // Written for ICJIA: it drives NVDA through a site's pages on a Windows PC and
+        // keeps what it says. The card links the site built from the shared reports.
+        title: 'voicecap',
+        description: 'A real screen reader, NVDA, reads each page of a website the way a blind visitor would, and voicecap saves every word it says as plain-text transcripts. Code checkers test the markup; this is the other half of an accessibility review, how the page sounds.',
+        domain: 'voicecap.icjia.app',
+        repo: 'https://github.com/ICJIA/voicecap',
+        icon: 'audio-lines',
+        accent: '#f6b73c',
+        badge: 'Screen reader audits',
+        badgeNote: 'every word NVDA says',
+        span: 'shot',
+        shot: '/workshop/voicecap.webp',
+        category: 'DeveloperApplication'
+      },
+      {
         // The badge rule bans digits, so the year stays in the title and description.
         title: 'W1913',
         description: 'Webster’s Revised Unabridged Dictionary of 1913, read the way a writer reads it: more than a hundred thousand words, parsed from the public-domain text.',
