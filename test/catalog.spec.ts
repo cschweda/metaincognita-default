@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all thirty-one apps', () => {
-    expect(allItems).toHaveLength(31)
-    expect(zones.map(z => z.items.length)).toEqual([16, 3, 4, 4, 1, 3])
+  it('carries all thirty-two apps', () => {
+    expect(allItems).toHaveLength(32)
+    expect(zones.map(z => z.items.length)).toEqual([17, 3, 4, 4, 1, 3])
   })
 
   it('gives every item a complete, non-empty record', () => {
