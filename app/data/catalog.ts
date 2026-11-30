@@ -18,7 +18,7 @@ export type ArtKey = 'blackjack' | 'holdem' | 'flameout' | 'roulette' | 'pachink
 /**
  * Who a Workshop tool was written for: `work` is code written for ICJIA (anything
  * under the ICJIA organisation or on an ICJIA address, and the few named so by hand:
- * v6blick and zoneblick); `personal` is my own, written out of curiosity. The
+ * Omsett, v6blick and zoneblick); `personal` is my own, written out of curiosity. The
  * Workshop's All / Work / Personal filter reads it.
  */
 export type Origin = 'work' | 'personal'
@@ -246,7 +246,7 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/omsett.webp',
         category: 'UtilitiesApplication',
-        origin: 'personal'
+        origin: 'work'
       },
       {
         title: 'OpenMantel',
