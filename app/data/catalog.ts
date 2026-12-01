@@ -32,7 +32,8 @@ export interface CatalogItem {
    * Hostname, no scheme; the cabinet's live-link affordance. Usually a
    * `<name>.metaincognita.com` subdomain, but a project can live anywhere it
    * likes (The Arcade's slot car sim ships on `slotcar.netlify.app`), and one on
-   * GitHub Pages carries its project path (`cschweda.github.io/v6blick`).
+   * GitHub Pages carries its project path (`cschweda.github.io/v6blick`). A package
+   * with no site links its npm page (`npmjs.com/package/@icjia/axecap`).
    */
   domain: string
   /**
@@ -134,6 +135,38 @@ export const zones: Zone[] = [
         origin: 'personal'
       },
       {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'axecap',
+        description: 'Accessibility audits of any web page for Claude and other coding agents. It runs axe-core directly, at WCAG level A, AA or AAA, and compresses the huge raw report into plain text short enough for a model to read, fix from and run again.',
+        domain: 'npmjs.com/package/@icjia/axecap',
+        repo: 'https://github.com/ICJIA/axecap-mcp',
+        icon: 'accessibility',
+        accent: '#ff3b30',
+        badge: 'WCAG audits',
+        badgeNote: 'compressed for Claude',
+        span: 'shot',
+        shot: '/workshop/axecap.webp',
+        category: 'DeveloperApplication',
+        origin: 'work'
+      },
+      {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'contrastcap',
+        description: 'Color contrast audits for Claude and other coding agents. Where text sits on a gradient, a photo or an overlay, axe-core can only say “needs review”; contrastcap samples the pixels as rendered, decides, and suggests a color that passes.',
+        domain: 'npmjs.com/package/@icjia/contrastcap',
+        repo: 'https://github.com/ICJIA/contrastcap-mcp',
+        icon: 'contrast',
+        accent: '#30d158',
+        badge: 'Contrast audits',
+        badgeNote: 'settled pixel by pixel',
+        span: 'shot',
+        shot: '/workshop/contrastcap.webp',
+        category: 'DeveloperApplication',
+        origin: 'work'
+      },
+      {
         title: 'Drafter',
         description: 'Write screenplays and stage plays in plain-text Fountain and watch the formatted pages build as you type, or draft a novel in Markdown.',
         domain: 'drafter.dev',
@@ -217,6 +250,22 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/ipsumify.webp',
         category: 'UtilitiesApplication',
+        origin: 'work'
+      },
+      {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'lightcap',
+        description: 'Google Lighthouse audits for Claude and other coding agents: performance, accessibility, best practices and SEO. It compresses the huge raw report into a short plain-text list of what to fix, and a re-audit shows what changed since the last run.',
+        domain: 'npmjs.com/package/@icjia/lightcap',
+        repo: 'https://github.com/ICJIA/lightcap-mcp',
+        icon: 'gauge',
+        accent: '#ffd60a',
+        badge: 'Lighthouse audits',
+        badgeNote: 'compressed for Claude',
+        span: 'shot',
+        shot: '/workshop/lightcap.webp',
+        category: 'DeveloperApplication',
         origin: 'work'
       },
       {
@@ -305,6 +354,22 @@ export const zones: Zone[] = [
         badgeNote: 'IPv4 against IPv6',
         span: 'shot',
         shot: '/workshop/v6blick.webp',
+        category: 'DeveloperApplication',
+        origin: 'work'
+      },
+      {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'viewcap',
+        description: 'Screenshots and screencasts of web pages, for Claude and other coding agents. It captures a full page or a single element, sized and tiled so that the model sees every image at full resolution.',
+        domain: 'npmjs.com/package/@icjia/viewcap',
+        repo: 'https://github.com/ICJIA/viewcap-mcp',
+        icon: 'camera',
+        accent: '#0a84ff',
+        badge: 'Web page screenshots',
+        badgeNote: 'sized for Claude',
+        span: 'shot',
+        shot: '/workshop/viewcap.webp',
         category: 'DeveloperApplication',
         origin: 'work'
       },

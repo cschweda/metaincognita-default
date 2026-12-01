@@ -8,9 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **axecap, contrastcap, lightcap and viewcap join The Workshop.** Written for ICJIA, and marked
+  work: axe-core audits, contrast audits, Lighthouse audits, and screenshots, each an MCP server and a
+  CLI for coding agents (source under `github.com/ICJIA`). They have no sites of their
+  own, so the cards link their npm pages. Each leads with the og:image from its README.
+  The catalog has thirty-six apps; The Workshop has twenty-one tools, fourteen of them work.
 - **The Workshop has an All / Work / Personal filter.** Work is code written for ICJIA:
   anything under `github.com/ICJIA` or on an ICJIA address, plus Omsett, v6blick and
-  zoneblick (ten tools). Personal is my own, written out of curiosity (seven). It opens on All.
+  zoneblick (fourteen tools). Personal is my own, written out of curiosity (seven). It opens on All.
   The choice is kept in the address (`?show=work`, `?show=personal`), so a filtered
   view can be linked to, for an auditor who wants only the ICJIA code. Each Workshop
   card carries an `origin` in the catalog. The control is a native radio group with a
@@ -25,6 +30,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Its card leads with its own og:image and sits in the "In development" group at the
   bottom of the section, which is back now that a card carries a `status`. The catalog
   has thirty-one apps.
+
+### Fixed
+- **Linked filters and old anchors work on the built site.** `?show=work` opened on All,
+  and `#pit` was not swapped for `#casino-table-games`: on a prerendered page Nuxt
+  holds back the query and the hash until it has hydrated, so the page read a bare
+  address. It now reads it again once the router has restored it.
 
 ### Changed
 - **Fugløy moves from The Workshop to Retro Games and Tools.** It is decidedly retro,
