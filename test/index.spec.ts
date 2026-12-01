@@ -30,7 +30,7 @@ describe('index page', () => {
     const workshop = w.find('#workshop')
 
     const live = workshop.find('.floor:not(.floor-pending)')
-    expect(live.findAll('.cab')).toHaveLength(16)
+    expect(live.findAll('.cab')).toHaveLength(20)
     expect(live.findAll('.cab-pending')).toHaveLength(0)
 
     const bench = workshop.find('.bench')
@@ -39,14 +39,14 @@ describe('index page', () => {
     expect(bench.find('#workshop-pending').text()).toBe('In development')
     expect(bench.findAll('.cab-title').map(t => t.text())).toEqual(['Tirunculus'])
     expect(bench.findAll('.cab').every(c => c.classes('cab-pending'))).toBe(true)
-    expect(live.findAll('.cab-title').map(t => t.text()).slice(-5)).toEqual(['Utenat', 'v6blick', 'voicecap', 'W1913', 'zoneblick'])
+    expect(live.findAll('.cab-title').map(t => t.text()).slice(-6)).toEqual(['Utenat', 'v6blick', 'viewcap', 'voicecap', 'W1913', 'zoneblick'])
   })
 
   // The Workshop runs two to a row. A card alone on its last row keeps one column.
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(17)
+    expect(cards).toHaveLength(21)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
   })
@@ -65,19 +65,19 @@ describe('index page', () => {
       expect(radios.map(r => r.attributes('value'))).toEqual(['all', 'work', 'personal'])
       expect(new Set(radios.map(r => r.attributes('name'))).size).toBe(1)
       expect(radios.map(r => (r.element as HTMLInputElement).checked)).toEqual([true, false, false])
-      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 17', 'Work 10', 'Personal 7'])
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing all 17 tools: work and personal.')
+      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 21', 'Work 14', 'Personal 7'])
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing all 21 tools: work and personal.')
     })
 
     it('shows only the ICJIA tools on Work, with no in-development group', async () => {
       const w = await mountSuspended(IndexPage)
       await w.find('#workshop input[value="work"]').setValue(true)
       expect(titles(w)).toEqual([
-        'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
-        'Ipsumify', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'voicecap', 'zoneblick'
+        'axecap', 'contrastcap', 'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
+        'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
       ])
       expect(w.find('#workshop .bench').exists()).toBe(false)
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 10 of 17 tools: written for work at ICJIA.')
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 14 of 21 tools: written for work at ICJIA.')
     })
 
     it('shows only my own tools on Personal, the one in development still last', async () => {
@@ -85,13 +85,13 @@ describe('index page', () => {
       await w.find('#workshop input[value="personal"]').setValue(true)
       expect(titles(w)).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
       expect(w.findAll('#workshop .bench .cab-title').map(t => t.text())).toEqual(['Tirunculus'])
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 7 of 17 tools: my own projects, written out of curiosity.')
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 7 of 21 tools: my own projects, written out of curiosity.')
     })
 
     it('leaves the other zones, and the zone\'s own count, alone', async () => {
       const w = await mountSuspended(IndexPage)
       await w.find('#workshop input[value="work"]').setValue(true)
-      expect(w.find('#workshop .count-n').text()).toBe('17')
+      expect(w.find('#workshop .count-n').text()).toBe('21')
       expect(w.findAll('article.cab')).toHaveLength(allItems.length - 7)
       await w.find('#workshop input[value="all"]').setValue(true)
       expect(w.findAll('article.cab')).toHaveLength(allItems.length)
@@ -114,8 +114,26 @@ describe('index page', () => {
       history.replaceState(null, '', '/?show=everything')
       const unknown = await mountSuspended(IndexPage)
       await nextTick()
-      expect(titles(unknown)).toHaveLength(17)
+      expect(titles(unknown)).toHaveLength(21)
       history.replaceState(null, '', '/')
+    })
+
+    // A prerendered page mounts on the bare address: Nuxt holds back the query and the
+    // hash until it has hydrated, then restores them with a router navigation.
+    it('applies a filter and an old anchor the router restores after mounting', async () => {
+      history.replaceState(null, '', '/')
+      const w = await mountSuspended(IndexPage)
+      try {
+        expect(titles(w)).toHaveLength(21)
+        await useRouter().replace('/?show=work#pit')
+        await nextTick()
+        expect(titles(w)).toHaveLength(14)
+        expect(window.location.search + window.location.hash).toBe('?show=work#casino-table-games')
+      } finally {
+        w.unmount()
+        await useRouter().replace('/')
+        history.replaceState(null, '', '/')
+      }
     })
   })
 

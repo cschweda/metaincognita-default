@@ -56,18 +56,22 @@ The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
 | Tool | Live | Source | What it is |
 | --- | --- | --- | --- |
 | aiden-portal | `aiden-portal.netlify.app` (demo) | [source](https://github.com/cschweda/aiden-portal) | A dashboard for a Fellow Aiden coffee brewer — live brew trace, profiles, schedules, brew log, descale tally — reachable only over Tailscale. The link is the demo, on invented data. |
+| axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
+| contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
 | Drafter | `drafter.dev` | [source](https://github.com/cschweda/drafter) | Screenplays and stage plays in plain-text Fountain, with the formatted pages building as you type; novels in Markdown. |
 | Fotobogen | `fotobogen.com` | [source](https://github.com/cschweda/fotobogen) | Free, open-source software for running your own photo website: install it, upload your pictures, publish them at your own address. |
 | ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
 | ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
 | ICJIA Markdown Editor 2.0 | `markdown.icjia.cloud` | [source](https://github.com/ICJIA/icjia-markdown-editor-2026) | An accessible Markdown editor for ICJIA researchers: write, preview and export. |
 | Ipsumify | `ipsumify.com` | [source](https://github.com/ICJIA/ipsumify-next-2026) | Lorem ipsum placeholder text with Markdown support, themed variants and a free public API. |
+| lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
 | MetaPeek | `metapeek.icjia.app` | [source](https://github.com/ICJIA/icjia-metapeek) | Inspect, preview and fix a page's HTML meta tags and Open Graph markup, with share previews for seven social platforms. |
 | Omsett | `omsett.com` | [source](https://github.com/cschweda/omsett) | A free, open-source file converter that runs in the browser (images, audio, documents, data, archives, fonts, subtitles, common video), so your files never touch a server. |
 | OpenMantel | `openmantel.com` | [source](https://github.com/cschweda/openmantel) | A self-hosted digital picture frame for every screen in the house. |
 | Squish | `squish.icjia.app` | [source](https://github.com/ICJIA/icjia-squish-2026) | Image compression in the browser, with a real-time preview and no uploads. |
 | Utenat | `utenat.com` | [source](https://github.com/cschweda/utenat) | Free, open-source software for memorizing anything you need to say aloud: a monologue, a speech, a poem, a part in a scene. |
 | v6blick | `cschweda.github.io/v6blick` | [source](https://github.com/cschweda/v6blick) | An IPv6 readiness test for websites, written in Rust: it connects to a site over IPv4 and over IPv6 separately, compares the two, and says what breaks for a visitor without IPv4 and how to fix it. An early build, with no domain of its own, so the card links its GitHub Pages site. |
+| viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
 | voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
@@ -75,14 +79,17 @@ The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
 
 The section has an **All / Work / Personal** filter, on All by default. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (ten tools). Personal is my own, written
+ICJIA address, plus Omsett, v6blick and zoneblick (fourteen tools). Personal is my own, written
 out of curiosity (seven). Each card's `origin` in `app/data/catalog.ts` decides it, and a
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
 linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
 
-The seven ICJIA tools (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the Accessibility Portal, MetaPeek and voicecap)
+The eleven ICJIA tools (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap)
 were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organisation.
+
+axecap, contrastcap, lightcap and viewcap have no site of their own, so their cards link their npm
+pages.
 
 The Workshop's finished tools run **in alphabetical order by name** (case and
 accents aside), and a test holds the catalog to it. **In-development tools always go at the bottom of The Workshop**, however many there
@@ -94,8 +101,8 @@ nothing else is needed.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are seventeen tools, two to a row
-on a wide screen: sixteen live, then the one in development.
+site), so its picture was made for this page. There are twenty-one tools, two to a row
+on a wide screen: twenty live, then the one in development.
 
 ### VogelTronics — A Fictional History
 
