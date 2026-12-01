@@ -123,14 +123,17 @@ describe('index page', () => {
     it('applies a filter and an old anchor the router restores after mounting', async () => {
       history.replaceState(null, '', '/')
       const w = await mountSuspended(IndexPage)
-      expect(titles(w)).toHaveLength(21)
-      await useRouter().replace('/?show=work#pit')
-      await nextTick()
-      expect(titles(w)).toHaveLength(14)
-      expect(window.location.search + window.location.hash).toBe('?show=work#casino-table-games')
-      w.unmount()
-      await useRouter().replace('/')
-      history.replaceState(null, '', '/')
+      try {
+        expect(titles(w)).toHaveLength(21)
+        await useRouter().replace('/?show=work#pit')
+        await nextTick()
+        expect(titles(w)).toHaveLength(14)
+        expect(window.location.search + window.location.hash).toBe('?show=work#casino-table-games')
+      } finally {
+        w.unmount()
+        await useRouter().replace('/')
+        history.replaceState(null, '', '/')
+      }
     })
   })
 

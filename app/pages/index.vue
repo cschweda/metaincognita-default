@@ -62,17 +62,19 @@ const router = useRouter()
 
 // Act on what a link asks for: an old anchor, or a Workshop filter.
 function applyAddress() {
+  // The page is prerendered showing everything; a linked filter is applied once it
+  // is in the browser, so the server's HTML and the first client render agree.
+  const shown = new URLSearchParams(window.location.search).get('show') as OriginChoice | null
+  if (shown && CHOICES.includes(shown)) origin.value = shown
+
   // An old anchor (#pit, #machines, #fiction, #arcade) from a link given out before the
   // sections were renamed: swap in the new one, without adding a history entry, and go there.
   const renamed = LEGACY_ANCHORS[window.location.hash.slice(1)]
   if (renamed) {
     history.replaceState(history.state, '', `#${renamed}`)
-    document.getElementById(renamed)?.scrollIntoView()
+    // after the filter has been drawn: it changes how far down the section is
+    nextTick(() => document.getElementById(renamed)?.scrollIntoView())
   }
-  // The page is prerendered showing everything; a linked filter is applied once it
-  // is in the browser, so the server's HTML and the first client render agree.
-  const shown = new URLSearchParams(window.location.search).get('show') as OriginChoice | null
-  if (shown && CHOICES.includes(shown)) origin.value = shown
 }
 
 // On a prerendered page Nuxt strips the query and the hash from the address until it
