@@ -11,8 +11,8 @@
 
 The landing page for the **Metaincognita Workshop**: the one place that gathers my
 open-source projects, **personal and work-related**. It began as a front door for a set
-of casino simulations. Those are still here, but they are now two sections of six; the
-page covers everything I build and share, thirty-six projects in all:
+of casino simulations. Those are still here, but they are now two of the page's six sections, and it
+covers everything I build and share, thirty-six projects in all:
 
 | Section | Projects | What is in it |
 | --- | --- | --- |
@@ -247,7 +247,7 @@ app/
   pages/index.vue      # composes hero + zones + footer
 public/
   og-image.png         # Swiss social share card (rendered from og-image.svg)
-  workshop/            # every app's og:image, as WebP card art
+  workshop/            # the cards' pictures (the apps' og:images), as WebP
   apple-touch-icon.png # 180×180, full-bleed — iOS masks its own corners
   favicon.svg
 nuxt.config.ts         # SEO/OG head, netlify_static preset, modules
@@ -272,7 +272,7 @@ and add an item to a zone's `items` array (in The Workshop, in alphabetical orde
   span: 'shot',                          // see below
   shot: '/workshop/new-tool.webp',       // its og:image
   category: 'UtilitiesApplication',      // schema.org category; defaults to GameApplication
-  origin: 'personal'                     // The Workshop only: 'work' or 'personal'
+  origin: 'personal',                    // The Workshop only: 'work' or 'personal'
   // runsOn: 'macOS, Linux'              // an npm package only: what it installs on
 }
 ```
