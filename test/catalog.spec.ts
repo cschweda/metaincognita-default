@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all thirty-five apps', () => {
-    expect(allItems).toHaveLength(35)
-    expect(zones.map(z => z.items.length)).toEqual([20, 3, 4, 4, 1, 3])
+  it('carries all thirty-six apps', () => {
+    expect(allItems).toHaveLength(36)
+    expect(zones.map(z => z.items.length)).toEqual([21, 3, 4, 4, 1, 3])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -144,7 +144,7 @@ describe('catalog', () => {
       if (/icjia/i.test(`${item.title} ${item.domain} ${item.repo ?? ''}`)) expect(item.origin, item.domain).toBe('work')
     }
     expect(workshop.filter(i => i.origin === 'work').map(i => i.title)).toEqual([
-      'axecap', 'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
+      'axecap', 'contrastcap', 'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
       'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
     ])
     expect(workshop.filter(i => i.origin === 'personal').map(i => i.title)).toEqual([

@@ -151,6 +151,22 @@ export const zones: Zone[] = [
         origin: 'work'
       },
       {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'contrastcap',
+        description: 'Color contrast audits for Claude and other coding agents. Where text sits on a gradient, a photo or an overlay, axe-core can only say “needs review”; contrastcap samples the pixels as rendered, decides, and suggests a color that passes.',
+        domain: 'npmjs.com/package/@icjia/contrastcap',
+        repo: 'https://github.com/ICJIA/contrastcap-mcp',
+        icon: 'contrast',
+        accent: '#30d158',
+        badge: 'Contrast audits',
+        badgeNote: 'settled pixel by pixel',
+        span: 'shot',
+        shot: '/workshop/contrastcap.webp',
+        category: 'DeveloperApplication',
+        origin: 'work'
+      },
+      {
         title: 'Drafter',
         description: 'Write screenplays and stage plays in plain-text Fountain and watch the formatted pages build as you type, or draft a novel in Markdown.',
         domain: 'drafter.dev',

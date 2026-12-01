@@ -57,6 +57,7 @@ The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
 | --- | --- | --- | --- |
 | aiden-portal | `aiden-portal.netlify.app` (demo) | [source](https://github.com/cschweda/aiden-portal) | A dashboard for a Fellow Aiden coffee brewer — live brew trace, profiles, schedules, brew log, descale tally — reachable only over Tailscale. The link is the demo, on invented data. |
 | axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
+| contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
 | Drafter | `drafter.dev` | [source](https://github.com/cschweda/drafter) | Screenplays and stage plays in plain-text Fountain, with the formatted pages building as you type; novels in Markdown. |
 | Fotobogen | `fotobogen.com` | [source](https://github.com/cschweda/fotobogen) | Free, open-source software for running your own photo website: install it, upload your pictures, publish them at your own address. |
 | ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
@@ -78,16 +79,16 @@ The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
 
 The section has an **All / Work / Personal** filter, on All by default. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (thirteen tools). Personal is my own, written
+ICJIA address, plus Omsett, v6blick and zoneblick (fourteen tools). Personal is my own, written
 out of curiosity (seven). Each card's `origin` in `app/data/catalog.ts` decides it, and a
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
 linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
 
-The ten ICJIA tools (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the Accessibility Portal, MetaPeek, voicecap, axecap, lightcap and viewcap)
+The eleven ICJIA tools (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap)
 were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organisation.
 
-axecap, lightcap and viewcap have no site of their own, so their cards link their npm
+axecap, contrastcap, lightcap and viewcap have no site of their own, so their cards link their npm
 pages.
 
 The Workshop's finished tools run **in alphabetical order by name** (case and
@@ -100,8 +101,8 @@ nothing else is needed.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are twenty tools, two to a row
-on a wide screen: nineteen live, then the one in development.
+site), so its picture was made for this page. There are twenty-one tools, two to a row
+on a wide screen: twenty live, then the one in development.
 
 ### VogelTronics — A Fictional History
 
