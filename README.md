@@ -244,7 +244,7 @@ app/
   utils/
     countLabel.ts      # "14 tools", "1 suite"
     jsonLd.ts          # JSON-LD structured data builder
-    siteDescription.ts # the site in one sentence, shared by every description
+    siteDescription.ts # shared site description for meta tags and structured data
   pages/index.vue      # composes hero + zones + footer
 public/
   og-image.png         # Swiss social share card (rendered from og-image.svg)
