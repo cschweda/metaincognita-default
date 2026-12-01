@@ -1,8 +1,22 @@
+import { execFileSync } from 'node:child_process'
 import { SITE_DESCRIPTION as DESCRIPTION } from './app/utils/siteDescription'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const SITE_URL = 'https://metaincognita.com'
 const TITLE = 'Metaincognita Workshop'
+
+// When the page itself last changed, from git: a README edit or a rebuild of the same
+// code does not count. Without git history there is no date, rather than a wrong one.
+function lastModified() {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%cI', '--', 'app', 'public', 'nuxt.config.ts'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore']
+    }).trim()
+  } catch {
+    return ''
+  }
+}
 
 export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxtjs/plausible'],
@@ -87,9 +101,15 @@ export default defineNuxtConfig({
     autoPageviews: false
   },
 
+  runtimeConfig: {
+    public: { dateModified: lastModified() }
+  },
+
   nitro: {
     // emits a fully static site into ./dist for Netlify
-    preset: 'netlify_static'
+    preset: 'netlify_static',
+    // nothing links to it, so the crawler would not find it
+    prerender: { routes: ['/llms.txt'] }
   },
 
   compatibilityDate: '2025-01-15'

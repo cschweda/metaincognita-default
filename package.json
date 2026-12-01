@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "The Metaincognita Workshop: the landing page for all of my open-source projects, personal and work-related. Tools, interactive fiction, retro games, VogelTronics and casino simulations.",
+  "description": "The landing page for all my open-source projects, personal and work-related: tools, interactive fiction, retro games, VogelTronics and casino simulations.",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
