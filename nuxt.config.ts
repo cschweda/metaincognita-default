@@ -1,8 +1,8 @@
+import { SITE_DESCRIPTION as DESCRIPTION } from './app/utils/siteDescription'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const SITE_URL = 'https://metaincognita.com'
 const TITLE = 'Metaincognita Workshop'
-const DESCRIPTION
-  = 'The Metaincognita Workshop: the landing page for all of my open-source projects, personal and work-related. Tools, interactive fiction, retro games, VogelTronics and casino simulations.'
 
 export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxtjs/plausible'],
