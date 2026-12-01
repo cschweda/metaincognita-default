@@ -8,9 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **axecap, lightcap and viewcap join The Workshop.** Written for ICJIA, and marked
+  work: axe-core audits, Lighthouse audits, and screenshots, each an MCP server and a
+  CLI for coding agents (source under `github.com/ICJIA`). They have no sites of their
+  own, so the cards link their npm pages. Each leads with the og:image from its README.
+  The catalog has thirty-five apps; The Workshop has twenty tools, thirteen of them work.
 - **The Workshop has an All / Work / Personal filter.** Work is code written for ICJIA:
   anything under `github.com/ICJIA` or on an ICJIA address, plus Omsett, v6blick and
-  zoneblick (ten tools). Personal is my own, written out of curiosity (seven). It opens on All.
+  zoneblick (thirteen tools). Personal is my own, written out of curiosity (seven). It opens on All.
   The choice is kept in the address (`?show=work`, `?show=personal`), so a filtered
   view can be linked to, for an auditor who wants only the ICJIA code. Each Workshop
   card carries an `origin` in the catalog. The control is a native radio group with a

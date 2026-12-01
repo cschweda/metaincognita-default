@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all thirty-two apps', () => {
-    expect(allItems).toHaveLength(32)
-    expect(zones.map(z => z.items.length)).toEqual([17, 3, 4, 4, 1, 3])
+  it('carries all thirty-five apps', () => {
+    expect(allItems).toHaveLength(35)
+    expect(zones.map(z => z.items.length)).toEqual([20, 3, 4, 4, 1, 3])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -38,8 +38,9 @@ describe('catalog', () => {
       expect(item.accent, item.domain).toMatch(/^#[0-9a-f]{6}$/i)
       // A hostname with no scheme (GameCabinet prepends https://). Usually a
       // metaincognita.com subdomain, but a project can live anywhere (slotcar.netlify.app),
-      // and one on GitHub Pages carries its project path (cschweda.github.io/v6blick).
-      expect(item.domain, item.domain).toMatch(/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/[a-z0-9-]+)*$/)
+      // and one on GitHub Pages carries its project path (cschweda.github.io/v6blick). A package with no site
+      // links its npm page, scope and all (npmjs.com/package/@icjia/axecap).
+      expect(item.domain, item.domain).toMatch(/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/@?[a-z0-9-]+)*$/)
     }
   })
 
@@ -143,8 +144,8 @@ describe('catalog', () => {
       if (/icjia/i.test(`${item.title} ${item.domain} ${item.repo ?? ''}`)) expect(item.origin, item.domain).toBe('work')
     }
     expect(workshop.filter(i => i.origin === 'work').map(i => i.title)).toEqual([
-      'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
-      'Ipsumify', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'voicecap', 'zoneblick'
+      'axecap', 'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
+      'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
     ])
     expect(workshop.filter(i => i.origin === 'personal').map(i => i.title)).toEqual([
       'aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'
