@@ -2,7 +2,7 @@ import type { CatalogItem } from '~/data/catalog'
 
 const SITE = 'https://metaincognita.com'
 
-/** Structured data: the site, plus every simulation/tool as a free web application. */
+/** Structured data: the site, plus every simulation/tool as a free web application (or, for a package, installed software). */
 export function buildJsonLd(items: CatalogItem[]) {
   return {
     '@context': 'https://schema.org',
@@ -23,12 +23,12 @@ export function buildJsonLd(items: CatalogItem[]) {
           '@type': 'ListItem',
           position: i + 1,
           item: {
-            '@type': 'WebApplication',
+            '@type': item.runsOn ? 'SoftwareApplication' : 'WebApplication',
             name: item.title,
             url: `https://${item.domain}`,
             description: item.description,
             applicationCategory: item.category ?? 'GameApplication',
-            operatingSystem: 'Web',
+            operatingSystem: item.runsOn ?? 'Web',
             isAccessibleForFree: true,
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
             // every app is open source; the repository is the same work, elsewhere
