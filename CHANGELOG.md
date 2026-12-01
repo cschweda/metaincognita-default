@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   has thirty-one apps.
 
 ### Fixed
+- **The structured data calls npm packages what they are.** axecap, contrastcap, lightcap
+  and viewcap are a `SoftwareApplication` for macOS and Linux, not a `WebApplication`.
 - **Linked filters and old anchors work on the built site.** `?show=work` opened on All,
   and `#pit` was not swapped for `#casino-table-games`: on a prerendered page Nuxt
   holds back the query and the hash until it has hydrated, so the page read a bare

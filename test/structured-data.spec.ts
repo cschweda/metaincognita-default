@@ -138,9 +138,20 @@ describe('structured data (JSON-LD)', () => {
       // games default to GameApplication; a workshop tool names its own category
       expect(listItem.item.applicationCategory).toBe(allItems[i]!.category ?? 'GameApplication')
       expect(listItem.item.applicationCategory).toMatch(/Application$/)
-      expect(listItem.item.operatingSystem).toBe('Web')
+      // an installed package is not a web app; everything else runs in the browser
+      const { runsOn } = allItems[i]!
+      expect(listItem.item['@type']).toBe(runsOn ? 'SoftwareApplication' : 'WebApplication')
+      expect(listItem.item.operatingSystem).toBe(runsOn ?? 'Web')
       expect(listItem.item.isAccessibleForFree).toBe(true)
     }
+  })
+
+  it('describes exactly the npm packages as installed software', () => {
+    const itemList = jsonLd['@graph'].find((node: any) => node['@type'] === 'ItemList')
+    const installed = itemList.itemListElement.map((l: any) => l.item).filter((a: any) => a['@type'] === 'SoftwareApplication')
+    expect(installed.map((a: any) => a.name)).toEqual(['axecap', 'contrastcap', 'lightcap', 'viewcap'])
+    expect(installed.every((a: any) => a.operatingSystem === 'macOS, Linux')).toBe(true)
+    expect(allItems.every(i => Boolean(i.runsOn) === i.domain.startsWith('npmjs.com/'))).toBe(true)
   })
 
   it('catches missing apps by verifying ItemList length equals catalog length', () => {
