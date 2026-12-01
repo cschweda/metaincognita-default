@@ -1,3 +1,4 @@
+import pkg from '../package.json'
 import { describe, it, expect } from 'vitest'
 import { allItems } from '~/data/catalog'
 import { buildJsonLd } from '~/utils/jsonLd'
@@ -152,6 +153,11 @@ describe('structured data (JSON-LD)', () => {
     expect(installed.map((a: any) => a.name)).toEqual(['axecap', 'contrastcap', 'lightcap', 'viewcap'])
     expect(installed.every((a: any) => a.operatingSystem === 'macOS, Linux')).toBe(true)
     expect(allItems.every(i => Boolean(i.runsOn) === i.domain.startsWith('npmjs.com/'))).toBe(true)
+  })
+
+  it('describes the site in the same words as package.json', () => {
+    const webSite = jsonLd['@graph'].find((node: any) => node['@type'] === 'WebSite')
+    expect(webSite.description).toBe(pkg.description)
   })
 
   it('catches missing apps by verifying ItemList length equals catalog length', () => {
