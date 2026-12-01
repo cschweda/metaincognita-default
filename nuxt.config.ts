@@ -9,7 +9,7 @@ const TITLE = 'Metaincognita Workshop'
 // code does not count. Without git history there is no date, rather than a wrong one.
 function lastModified() {
   try {
-    return execFileSync('git', ['log', '-1', '--format=%cI', '--', 'app', 'public'], {
+    return execFileSync('git', ['log', '-1', '--format=%cI', '--', 'app', 'public', 'nuxt.config.ts'], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore']
     }).trim()

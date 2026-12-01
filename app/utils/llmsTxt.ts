@@ -2,12 +2,15 @@ import type { CatalogItem, Zone } from '~/data/catalog'
 import { SITE_DESCRIPTION } from './siteDescription'
 
 function entry(item: CatalogItem) {
-  return [
+  const line = [
     `- [${item.title}](https://${item.domain}): ${item.description}`,
     item.origin === 'work' ? 'Written for work at ICJIA.' : '',
     item.status ? `${item.status}.` : '',
     item.repo ? `Source: ${item.repo}` : ''
   ].filter(Boolean).join(' ')
+  const members = (item.suite ?? []).map(({ name, note, repo }) =>
+    `  - ${name}: ${note.replace(/\.$/, '')}.${repo ? ` Source: ${repo}` : ''}`)
+  return [line, ...members].join('\n')
 }
 
 /** /llms.txt (llmstxt.org): the catalog as Markdown, for language models to read. */

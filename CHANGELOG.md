@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The README describes the site as it is now:** a workshop landing page for all of my
   projects, personal and work-related, with a summary of the six sections up front.
   The meta, Open Graph and Twitter descriptions, the structured data and
-  package.json say the same, in 154 characters, so search results show all of it.
+  package.json say the same, in 154 characters (it was 185).
 - **The structured data is one JSON-LD block per node**, not one `@graph`, so readers
   that look only at the top level of a block find the dates.
 
@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`/llms.txt`**, for language models: every project with its link, description and
   source, built from the catalog ([llmstxt.org](https://llmstxt.org)).
 - **Published and modified dates** in the structured data. The modified date is the last
-  commit that touched `app/` or `public/`, read from git at build time.
+  commit that touched `app/`, `public/` or
+  `nuxt.config.ts`, read from git at build time.
 - **axecap, contrastcap, lightcap and viewcap join The Workshop.** Written for ICJIA, and marked
   work: axe-core audits, contrast audits, Lighthouse audits, and screenshots, each an MCP server and a
   CLI for coding agents (source under `github.com/ICJIA`). They have no sites of their

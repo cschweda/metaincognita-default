@@ -65,4 +65,14 @@ describe('llms.txt', () => {
     expect(full).toBe('- [A](https://a.com): Does A. Written for work at ICJIA. In development. Source: https://g.com/a')
     expect(bare).toBe('- [B](https://b.com): Does B.')
   })
+
+  it('lists an umbrella project’s member tools under it', () => {
+    const out = buildLlmsTxt([{ ...zones[0]!, items: [
+      { ...allItems[0]!, title: 'A', domain: 'a.com', description: 'Does A.', repo: undefined, origin: undefined, suite: [
+        { name: 'one', note: 'the first', repo: 'https://g.com/one' },
+        { name: 'two', note: 'the second' }
+      ] }
+    ] }])
+    expect(out).toContain('- [A](https://a.com): Does A.\n  - one: the first. Source: https://g.com/one\n  - two: the second.\n')
+  })
 })
