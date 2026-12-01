@@ -1,6 +1,6 @@
 ![metaincognita — open-source simulations, tools and games](public/og-image.png)
 
-# metaincognita
+# Metaincognita Workshop
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-d4af37.svg)](LICENSE)
 &nbsp;![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)
@@ -9,26 +9,39 @@
 &nbsp;![pnpm](https://img.shields.io/badge/pnpm-10-F69220?logo=pnpm&logoColor=white)
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
-The landing page for **metaincognita** — a small, curated collection of open-source
-projects built out of curiosity: casino games rebuilt as **simulations** that show their
-math, **workshop** tools for writing, retro computing, the home and everyday office
-work, **frotz, Inc.** — a suite
-of browser tools for 1980s Infocom-style interactive fiction — **games** built for
-nothing but fun, and playable homages to **VogelTronics**, a completely
-fictional Illinois toy company invented so the retro-toy recreations step on no one's
-trademarks.
+The landing page for the **Metaincognita Workshop**: the one place that gathers my
+open-source projects, **personal and work-related**. It began as a front door for a set
+of casino simulations. Those are still here, but they are now two of the page's six sections, and it
+covers everything I build and share, thirty-six projects in all:
 
-> **Not a gambling site.** No real money, no sign-ups — just open-source apps, free to
-> use and free to fork. (Some games ship a scripted AI opponent — poker bots, a rival
-> slot car — but no app calls an LLM or other generative model.)
+| Section | Projects | What is in it |
+| --- | --- | --- |
+| **The Workshop** | 21 tools | Software I wrote for my own use and for work: accessibility auditing, writing, photographs, networking, files and everyday office work. Fourteen were written for work at ICJIA, the Illinois Criminal Justice Information Authority; seven are my own. |
+| **VogelTronics** | 3 exhibits | Playable homages to a completely fictional Illinois toy company, invented so the retro-toy recreations step on no one's trademarks. |
+| **Casino Table Games** | 4 simulations | Hold’em, blackjack, craps and roulette, rebuilt to show their math. |
+| **Casino Machines** | 4 simulations | Slots, video poker, pachinko and a crash game, on the same terms. |
+| **Interactive Fiction** | 1 suite | frotz, Inc.: browser tools for 1980s Infocom-style text adventures. |
+| **Retro Games and Tools** | 3 projects | A slot car simulator, a TRS-80 reverse-engineering toolkit and a model railroad planner. |
+
+Everything is free and open source, with no sign-ups.
+
+**Looking for the work code only?**
+[`metaincognita.com/?show=work#workshop`](https://metaincognita.com/?show=work#workshop)
+opens The Workshop on the tools written for ICJIA;
+[`?show=personal#workshop`](https://metaincognita.com/?show=personal#workshop) shows my own.
 
 **Live:** https://metaincognita.com
 
-This repository is *only* the landing page. Each project below is its own deployment and
-its own repository; the page simply links out to them. Most live under
-[`github.com/cschweda`](https://github.com/cschweda); five tools written for work live
-under [`github.com/ICJIA`](https://github.com/ICJIA), and one that is still in
-development has no repository yet.
+This repository is *only* the landing page. Each project is its own deployment (or npm
+package) and its own repository; the page links out to them. Eleven of the work tools live
+under [`github.com/ICJIA`](https://github.com/ICJIA); everything else lives under
+[`github.com/cschweda`](https://github.com/cschweda), including three more written for
+work (Omsett, v6blick and zoneblick).
+
+> **Not a gambling site.** The casino games are simulations: no real money, nothing to
+> win or lose. (Some games ship a scripted AI opponent, such as poker bots or a rival slot
+> car, but no app here calls an LLM. axecap, contrastcap, lightcap and viewcap are made
+> for coding agents to run; they call no model themselves.)
 
 The page runs in floor order: **The Workshop**, **VogelTronics**, **Casino Table Games**,
 **Casino Machines**, **Interactive Fiction** and **Retro Games and Tools**. The top navigation
@@ -84,12 +97,13 @@ out of curiosity (seven). Each card's `origin` in `app/data/catalog.ts` decides 
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
 linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
 
-The eleven ICJIA tools (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap)
-were written for work at ICJIA, and for my own use; their source lives under the ICJIA
+The eleven tools under the ICJIA organisation (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
+Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organisation.
 
-axecap, contrastcap, lightcap and viewcap have no site of their own, so their cards link their npm
-pages.
+axecap, contrastcap, lightcap and viewcap have no site of their own, so their cards link
+their npm pages. They carry a `runsOn` in the catalog, which makes the structured data
+call them installed software rather than web apps.
 
 The Workshop's finished tools run **in alphabetical order by name** (case and
 accents aside), and a test holds the catalog to it. **In-development tools always go at the bottom of The Workshop**, however many there
@@ -165,7 +179,7 @@ suite list, not the floor.
 
 ### Retro Games and Tools — just for fun
 
-| Game | Live | Source | What it is |
+| Project | Live | Source | What it is |
 | --- | --- | --- | --- |
 | AFX Slot Car Simulator | `slotcar.netlify.app` | [source](https://github.com/cschweda/slotcarsim) | Photorealistic 1970s Aurora AFX HO slot cars — analog trigger throttle, real deslot physics, oval and figure-eight, race a fallible AI or practice solo. Open source. |
 | Fugløy | `fugloy.dev` | [source](https://github.com/cschweda/fugloy) | A TRS-80 Model I/III reverse-engineering toolkit: byte-exact disassembler, explaining workbench, emulator. |
@@ -177,7 +191,7 @@ Swiss, and dark (v3.0.0; it replaced the neon casino-floor design).
 
 - **Grid:** twelve columns, 24px gutters, 1440px maximum width with 64px margins
   (`.wrap` and `.g12` in `main.css`). Cards run three to a row on a wide screen, two on a
-  tablet, one on a phone; the frotz, Inc. showcase takes a whole row.
+  tablet, one on a phone. The Workshop runs two to a row; the frotz, Inc. showcase takes a whole row.
 - **Type:** one grotesque. **Helvetica Neue** where the system has it, then
   **Inter Tight** (self-hosted by `@nuxt/fonts`, the closest free match), then Arial.
 - **Colour:** an ink ground (`#111111`), paper-white headings, two greys for body text
@@ -222,6 +236,7 @@ app/
     TheHeader.vue      # wordmark + numbered zone nav; folds into a Menu button
     TheHero.vue        # the thesis, the facts and the lede
     ZoneSign.vue       # a zone's number, name, count, title and sub
+    OriginFilter.vue   # The Workshop's All / Work / Personal filter
     GameCabinet.vue    # a card: plate (og:image or pictogram), badge, copy, links
     TheFooter.vue      # the claims, the GitHub link, fine print
     CabinetArt.vue     # line-art scenes from the neon design; not drawn in v3
@@ -232,36 +247,41 @@ app/
   pages/index.vue      # composes hero + zones + footer
 public/
   og-image.png         # Swiss social share card (rendered from og-image.svg)
-  workshop/            # the Workshop apps' og:images, as WebP card art
+  workshop/            # the cards' pictures (the apps' og:images), as WebP
   apple-touch-icon.png # 180×180, full-bleed — iOS masks its own corners
   favicon.svg
 nuxt.config.ts         # SEO/OG head, netlify_static preset, modules
 netlify.toml           # security headers + CSP
 ```
 
-## Adding a simulation or tool
+## Adding a project
 
 Everything on the page is data-driven. Edit [`app/data/catalog.ts`](app/data/catalog.ts)
-and append an item to a zone's `items` array:
+and add an item to a zone's `items` array (in The Workshop, in alphabetical order):
 
 ```ts
 {
-  title: 'New Game',
-  description: 'One plain line about what it teaches.',
-  domain: 'new-game.metaincognita.com', // any bare hostname (the slot car lives on netlify.app); the live-link label
-  repo: 'https://github.com/cschweda/new-game', // the card's "Source" link (omit only while there is no public repo)
-  icon: 'dice-6',                        // any lucide name -> i-lucide-dice-6; the plate's pictogram
+  title: 'New Tool',
+  description: 'One plain line about what it does.',
+  domain: 'new-tool.com',                // no scheme; a package uses its npm page (npmjs.com/package/...)
+  repo: 'https://github.com/cschweda/new-tool', // the card's "Source" link (omit only while there is no public repo)
+  icon: 'wrench',                        // any lucide name; the plate's pictogram if there is no picture
   accent: '#e0a92e',                     // kept in the data; not drawn by the Swiss design
-  badge: 'True odds',                    // the card's label: the method, never a number
+  badge: 'File converter',               // the card's label; no digits or percentages
   badgeNote: 'one quiet caption',        // the caption beside it
-  span: 'std'                            // see below
+  span: 'shot',                          // see below
+  shot: '/workshop/new-tool.webp',       // its og:image
+  category: 'UtilitiesApplication',      // schema.org category; defaults to GameApplication
+  origin: 'personal',                    // The Workshop only: 'work' or 'personal'
+  // runsOn: 'macOS, Linux'              // an npm package only: what it installs on
 }
 ```
 
-No template changes are needed — the cards, counts and navigation update automatically.
+No template changes are needed: the cards, counts and navigation update automatically.
+The tests hold the catalog's counts and order, so update those numbers with it.
 Every card carries a `shot` path: the app's og:image, saved as WebP under
 `public/workshop/` (the catalog test checks each one exists and is used once). Use
-`span: 'shot'` for a card in the three-column grid, or `span: 'showcase'` for an umbrella
+`span: 'shot'` for a card in the grid, or `span: 'showcase'` for an umbrella
 project that takes a whole row and lists its `suite`.
 
 Two optional fields cover an app that is not finished. Leave out `repo` and the card
@@ -312,13 +332,13 @@ meta tags in `nuxt.config.ts`. Edit `public/og-image.svg` and re-render it with
 
 ## Quality metrics
 
-Measured against a gzip + immutable-cache server matching Netlify's behaviour:
+Measured on the live site, 1 December 2026, with lightcap, axecap and contrastcap:
 
 **Lighthouse desktop:** Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100
 
 **Lighthouse mobile:** Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100
 
-**axe-core:** 0 violations at WCAG 2.1 AA (desktop and mobile); every text element passes contrast
+**axe-core:** 0 violations at WCAG 2.1 AA (desktop and mobile); all 301 text elements checked pass contrast
 
 ## License
 

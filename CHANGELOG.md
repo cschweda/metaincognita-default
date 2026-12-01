@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **The README describes the site as it is now:** a workshop landing page for all of my
+  projects, personal and work-related, with a summary of the six sections up front.
+  The meta, Open Graph and Twitter descriptions and package.json say the same.
+
 ### Added
 - **axecap, contrastcap, lightcap and viewcap join The Workshop.** Written for ICJIA, and marked
   work: axe-core audits, contrast audits, Lighthouse audits, and screenshots, each an MCP server and a
