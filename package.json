@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Landing page for the metaincognita collection: casino simulators, workshop tools, games, and VogelTronics retro-toy homages.",
+  "description": "The Metaincognita Workshop: the landing page for all of my open-source projects, personal and work-related. Tools, interactive fiction, retro games, VogelTronics and casino simulations.",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",

@@ -83,6 +83,12 @@ export interface CatalogItem {
   status?: string
   /** schema.org applicationCategory. Defaults to `GameApplication`. */
   category?: string
+  /**
+   * The operating systems an installed package runs on (`macOS, Linux`). Only a tool
+   * installed from npm has one: the structured data then calls it a
+   * SoftwareApplication. Everything else is a WebApplication.
+   */
+  runsOn?: string
   /** Work or personal. Every Workshop tool carries one, and no other card does. */
   origin?: Origin
 }
@@ -148,6 +154,7 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/axecap.webp',
         category: 'DeveloperApplication',
+        runsOn: 'macOS, Linux',
         origin: 'work'
       },
       {
@@ -164,6 +171,7 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/contrastcap.webp',
         category: 'DeveloperApplication',
+        runsOn: 'macOS, Linux',
         origin: 'work'
       },
       {
@@ -266,6 +274,7 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/lightcap.webp',
         category: 'DeveloperApplication',
+        runsOn: 'macOS, Linux',
         origin: 'work'
       },
       {
@@ -371,6 +380,7 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/viewcap.webp',
         category: 'DeveloperApplication',
+        runsOn: 'macOS, Linux',
         origin: 'work'
       },
       {
