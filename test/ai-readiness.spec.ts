@@ -1,0 +1,68 @@
+import { describe, it, expect } from 'vitest'
+import { zones, allItems } from '~/data/catalog'
+import { SITE_DESCRIPTION } from '~/utils/siteDescription'
+import { buildJsonLd, jsonLdBlocks } from '~/utils/jsonLd'
+import { buildLlmsTxt } from '~/utils/llmsTxt'
+
+describe('the site description', () => {
+  it('fits in a search result (50 to 160 characters)', () => {
+    expect(SITE_DESCRIPTION.length).toBeGreaterThanOrEqual(50)
+    expect(SITE_DESCRIPTION.length).toBeLessThanOrEqual(160)
+  })
+})
+
+describe('dates in the structured data', () => {
+  const site = (modified?: string) => buildJsonLd(allItems, modified)['@graph'][0] as Record<string, unknown>
+
+  it('says when the site was published and last modified', () => {
+    expect(site('2026-12-01T10:00:00-06:00')).toMatchObject({
+      datePublished: '2026-06-14',
+      dateModified: '2026-12-01T10:00:00-06:00'
+    })
+  })
+
+  it('claims no modified date when none is known', () => {
+    expect(site('')).not.toHaveProperty('dateModified')
+    expect(site()).not.toHaveProperty('dateModified')
+  })
+
+  it('splits the graph into one block per node, so dates are at the top level', () => {
+    const blocks = jsonLdBlocks(allItems, '2026-12-01').map(b => JSON.parse(b))
+    expect(blocks.map(b => b['@type'])).toEqual(['WebSite', 'ItemList'])
+    expect(blocks.every(b => b['@context'] === 'https://schema.org')).toBe(true)
+    expect(blocks[0].dateModified).toBe('2026-12-01')
+  })
+})
+
+describe('llms.txt', () => {
+  const lines = buildLlmsTxt(zones).split('\n')
+
+  it('opens with the title and summary the format asks for', () => {
+    expect(lines[0]).toBe('# Metaincognita Workshop')
+    expect(lines[2]).toBe(`> ${SITE_DESCRIPTION}`)
+  })
+
+  it('has a heading per section, in page order', () => {
+    expect(lines.filter(l => l.startsWith('## ')).map(l => l.slice(3))).toEqual([
+      'The Workshop', 'VogelTronics', 'Casino Table Games', 'Casino Machines',
+      'Interactive Fiction', 'Retro Games and Tools'
+    ])
+  })
+
+  it('links every project once', () => {
+    const links = lines.filter(l => l.startsWith('- ['))
+    expect(links).toHaveLength(36)
+    for (const item of allItems) {
+      expect(links.filter(l => l.startsWith(`- [${item.title}](https://${item.domain}): `)), item.title).toHaveLength(1)
+    }
+  })
+
+  it('notes source, origin and status only where a project has them', () => {
+    const [full, bare] = buildLlmsTxt([{ ...zones[0]!, items: [
+      { ...allItems[0]!, title: 'A', domain: 'a.com', description: 'Does A.', repo: 'https://g.com/a', origin: 'work', status: 'In development' },
+      { ...allItems[0]!, title: 'B', domain: 'b.com', description: 'Does B.', repo: undefined, origin: undefined, status: undefined }
+    ] }]).split('\n').filter(l => l.startsWith('- ['))
+    expect(full).toBe('- [A](https://a.com): Does A. Written for work at ICJIA. In development. Source: https://g.com/a')
+    expect(bare).toBe('- [B](https://b.com): Does B.')
+  })
+})

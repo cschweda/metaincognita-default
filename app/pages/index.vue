@@ -51,8 +51,9 @@ const span = (zoneId: string, s: string) => {
   return zoneId === 'workshop' ? 'col-span-12 md:col-span-6' : 'col-span-12 md:col-span-6 lg:col-span-4'
 }
 
+const { dateModified } = useRuntimeConfig().public
 useHead({
-  script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(buildJsonLd(allItems)) }]
+  script: jsonLdBlocks(allItems, dateModified).map(innerHTML => ({ type: 'application/ld+json', innerHTML }))
 })
 
 // Pageviews are recorded here rather than automatically (autoPageviews is off in

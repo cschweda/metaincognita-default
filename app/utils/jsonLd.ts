@@ -3,8 +3,11 @@ import { SITE_DESCRIPTION } from './siteDescription'
 
 const SITE = 'https://metaincognita.com'
 
+/** When the landing page first went up (the first commit of the Nuxt site). */
+const PUBLISHED = '2026-06-14'
+
 /** Structured data: the site, plus every simulation/tool as a free web application (or, for a package, installed software). */
-export function buildJsonLd(items: CatalogItem[]) {
+export function buildJsonLd(items: CatalogItem[], modified?: string) {
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -14,7 +17,9 @@ export function buildJsonLd(items: CatalogItem[]) {
         name: 'Metaincognita Workshop',
         url: SITE,
         description: SITE_DESCRIPTION,
-        inLanguage: 'en'
+        inLanguage: 'en',
+        datePublished: PUBLISHED,
+        ...(modified ? { dateModified: modified } : {})
       },
       {
         '@type': 'ItemList',
@@ -39,4 +44,14 @@ export function buildJsonLd(items: CatalogItem[]) {
       }
     ]
   }
+}
+
+/**
+ * The same data as one JSON string per node, each for a script tag of its own. Some
+ * readers (MetaPeek among them) look for dates only at the top level of a block, not
+ * inside a @graph.
+ */
+export function jsonLdBlocks(items: CatalogItem[], modified?: string) {
+  const { '@context': context, '@graph': nodes } = buildJsonLd(items, modified)
+  return nodes.map(node => JSON.stringify({ '@context': context, ...node }))
 }
