@@ -18,6 +18,23 @@ describe('TheHeader', () => {
     ])
   })
 
+  // The Workshop filter on Work hides every personal section, and their links with them.
+  it('links only The Workshop while the Workshop filter is on Work', async () => {
+    const w = await mountSuspended(TheHeader)
+    const origin = useOrigin()
+    try {
+      origin.value = 'work'
+      await w.vm.$nextTick()
+      expect(w.findAll('nav.row a').map(a => a.text())).toEqual(['01 Workshop'])
+      expect(w.findAll('#site-menu a').map(a => a.text())).toEqual(['01 Workshop'])
+      origin.value = 'personal'
+      await w.vm.$nextTick()
+      expect(w.findAll('nav.row a')).toHaveLength(zones.length)
+    } finally {
+      origin.value = 'all'
+    }
+  })
+
   it('folds the links behind a real button that says whether it is open', async () => {
     const w = await mountSuspended(TheHeader)
     const btn = w.find('button.menu-btn')

@@ -1,8 +1,13 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import { nextTick } from 'vue'
+import { enableAutoUnmount } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import IndexPage from '~/pages/index.vue'
 import { zones, allItems } from '~/data/catalog'
+
+// The filter's choice is shared state (useOrigin); unmounting a page puts it back on
+// All, so each test starts from there.
+enableAutoUnmount(afterEach)
 
 describe('index page', () => {
   // A makeover, not a cut: every project in the catalog is on the page as a card,
@@ -145,6 +150,7 @@ describe('index page', () => {
       const personal = await mountSuspended(IndexPage)
       await nextTick()
       expect(titles(personal)).toHaveLength(7)
+      personal.unmount()
 
       history.replaceState(null, '', '/?show=everything')
       const unknown = await mountSuspended(IndexPage)

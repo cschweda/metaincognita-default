@@ -14,7 +14,9 @@ import type { OriginChoice } from '~/components/OriginFilter.vue'
 // A zone's count stays its whole count.
 const FILTERED_ZONE = 'workshop'
 const CHOICES: OriginChoice[] = ['all', 'work', 'personal']
-const origin = ref<OriginChoice>('all')
+// Shared with the top bar (useOrigin). It starts on All; a filter the address asks
+// for is applied on mount, below, and leaving the page puts it back on All.
+const origin = useOrigin()
 
 const workshop = zones.find(z => z.id === FILTERED_ZONE)!.items
 const originCounts: Record<OriginChoice, number> = {
@@ -109,6 +111,7 @@ onMounted(() => {
   $plausible?.trackPageview()
 })
 onBeforeUnmount(() => {
+  origin.value = 'all'
   stopWaiting?.()
   window.removeEventListener('hashchange', onHashChange)
 })
