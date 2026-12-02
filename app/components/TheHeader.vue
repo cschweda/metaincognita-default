@@ -3,7 +3,12 @@ import { zones } from '~/data/catalog'
 
 // The top bar: the wordmark and the six rooms, numbered in floor order. On a wide
 // screen the rooms sit in a row; below 1200px they fold into a menu behind a button.
-const links = zones.map((z, i) => ({ id: z.id, label: z.nav, n: String(i + 1).padStart(2, '0') }))
+const allLinks = zones.map((z, i) => ({ id: z.id, label: z.nav, n: String(i + 1).padStart(2, '0') }))
+
+// Under the Workshop filter's Work choice the page shows only the Workshop, so the
+// bar links only there: every other section is personal and hidden.
+const origin = useOrigin()
+const links = computed(() => origin.value === 'work' ? allLinks.filter(l => l.id === 'workshop') : allLinks)
 
 const open = ref(false)
 const button = ref<HTMLButtonElement | null>(null)
