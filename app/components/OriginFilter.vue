@@ -25,7 +25,7 @@ const options: { value: OriginChoice, label: string }[] = [
 // means. It is a status region, so a screen reader hears it when the choice changes.
 const status = computed(() => {
   const all = countLabel(props.counts.all, props.unit)
-  if (choice.value === 'work') return `Showing ${props.counts.work} of ${all}: written for work at ICJIA.`
+  if (choice.value === 'work') return `Showing ${props.counts.work} of ${all}: written for work at ICJIA. The personal sections are hidden.`
   if (choice.value === 'personal') return `Showing ${props.counts.personal} of ${all}: my own projects, written out of curiosity.`
   return `Showing all ${all}: work and personal.`
 })

@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Work shows only the work.** Choosing Work in The Workshop's filter now hides every
+  other section (VogelTronics, the casino, interactive fiction, the retro games), since
+  they are all personal; only the ICJIA tools remain. All and Personal show them as
+  before. A link to a hidden section, from the top bar or an old anchor, switches the
+  filter back to All so the section is there to land on.
 - **The README describes the site as it is now:** a workshop landing page for all of my
   projects, personal and work-related, with a summary of the six sections up front.
   The meta, Open Graph and Twitter descriptions, the structured data and

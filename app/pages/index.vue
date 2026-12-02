@@ -8,8 +8,10 @@ import type { OriginChoice } from '~/components/OriginFilter.vue'
 // become a group of their own under the grid, set apart by a labelled rule.
 //
 // The Workshop mixes code written for work at ICJIA with my own, so it carries a
-// filter: All (the default), Work or Personal. The other zones have no origin to
-// filter on and always show everything. A zone's count stays its whole count.
+// filter: All (the default), Work or Personal. Every other zone (VogelTronics, the
+// casino, the fiction, the retro games) is personal, so Work hides those zones
+// outright and shows only the ICJIA tools; Personal and All show them whole.
+// A zone's count stays its whole count.
 const FILTERED_ZONE = 'workshop'
 const CHOICES: OriginChoice[] = ['all', 'work', 'personal']
 const origin = ref<OriginChoice>('all')
@@ -21,16 +23,29 @@ const originCounts: Record<OriginChoice, number> = {
   personal: workshop.filter(i => i.origin === 'personal').length
 }
 
-const floors = computed(() => zones.map((zone, i) => {
+/** Whether a zone is on the page under the current choice. */
+const shows = (zoneId: string) => origin.value !== 'work' || zoneId === FILTERED_ZONE
+
+const floors = computed(() => zones.flatMap((zone, i) => {
+  if (!shows(zone.id)) return []
   const filtered = zone.id === FILTERED_ZONE && origin.value !== 'all'
   const items = filtered ? zone.items.filter(item => item.origin === origin.value) : zone.items
-  return {
+  return [{
     zone,
     index: i + 1,
     open: items.filter(item => !item.status),
     pending: items.filter(item => item.status)
-  }
+  }]
 }))
+
+// A section asked for by the address (a link in the top bar, an old anchor) that Work
+// has hidden: show everything again, so the link lands on its section, and go there.
+function revealSection(id: string) {
+  if (!zones.some(z => z.id === id) || shows(id)) return
+  origin.value = 'all'
+  nextTick(() => document.getElementById(id)?.scrollIntoView())
+}
+const onHashChange = () => revealSection(window.location.hash.slice(1))
 
 // The choice lives in the address (?show=work), so a filtered view can be linked to:
 // an auditor can be sent straight to the ICJIA code. "All" is the bare address. It is
@@ -70,12 +85,14 @@ function applyAddress() {
 
   // An old anchor (#pit, #machines, #fiction, #arcade) from a link given out before the
   // sections were renamed: swap in the new one, without adding a history entry, and go there.
-  const renamed = LEGACY_ANCHORS[window.location.hash.slice(1)]
+  const hash = window.location.hash.slice(1)
+  const renamed = LEGACY_ANCHORS[hash]
   if (renamed) {
     history.replaceState(history.state, '', `#${renamed}`)
     // after the filter has been drawn: it changes how far down the section is
     nextTick(() => document.getElementById(renamed)?.scrollIntoView())
   }
+  revealSection(renamed ?? hash)
 }
 
 // On a prerendered page Nuxt strips the query and the hash from the address until it
@@ -83,6 +100,7 @@ function applyAddress() {
 // on mount and once more after the first navigation that follows.
 let stopWaiting: (() => void) | undefined
 onMounted(() => {
+  window.addEventListener('hashchange', onHashChange)
   applyAddress()
   stopWaiting = router.afterEach(() => {
     stopWaiting?.()
@@ -90,7 +108,10 @@ onMounted(() => {
   })
   $plausible?.trackPageview()
 })
-onBeforeUnmount(() => stopWaiting?.())
+onBeforeUnmount(() => {
+  stopWaiting?.()
+  window.removeEventListener('hashchange', onHashChange)
+})
 </script>
 
 <template>

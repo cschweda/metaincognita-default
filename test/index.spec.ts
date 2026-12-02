@@ -77,7 +77,7 @@ describe('index page', () => {
         'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
       ])
       expect(w.find('#workshop .bench').exists()).toBe(false)
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 14 of 21 tools: written for work at ICJIA.')
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 14 of 21 tools: written for work at ICJIA. The personal sections are hidden.')
     })
 
     it('shows only my own tools on Personal, the one in development still last', async () => {
@@ -88,13 +88,48 @@ describe('index page', () => {
       expect(w.find('#workshop [role="status"]').text()).toBe('Showing 7 of 21 tools: my own projects, written out of curiosity.')
     })
 
-    it('leaves the other zones, and the zone\'s own count, alone', async () => {
+    // Every zone but the Workshop is personal: Work hides them, so nothing on the page
+    // but the ICJIA tools; Personal and All show them whole.
+    it('hides every other zone on Work, and shows them whole on Personal and All', async () => {
       const w = await mountSuspended(IndexPage)
+      const ids = () => w.findAll('main > section.zone').map(s => s.attributes('id'))
       await w.find('#workshop input[value="work"]').setValue(true)
+      expect(ids()).toEqual(['workshop'])
+      expect(w.findAll('article.cab')).toHaveLength(14)
       expect(w.find('#workshop .count-n').text()).toBe('21')
-      expect(w.findAll('article.cab')).toHaveLength(allItems.length - 7)
+      expect(w.find('#workshop-h').exists()).toBe(true)
+
+      await w.find('#workshop input[value="personal"]').setValue(true)
+      expect(ids()).toEqual(zones.map(z => z.id))
+      const others = zones.filter(z => z.id !== 'workshop').reduce((n, z) => n + z.items.length, 0)
+      expect(w.findAll('article.cab')).toHaveLength(7 + others)
+
       await w.find('#workshop input[value="all"]').setValue(true)
       expect(w.findAll('article.cab')).toHaveLength(allItems.length)
+    })
+
+    // A link to a section Work has hidden (the top bar's Casino, say) still lands:
+    // the filter goes back to All, so the section is there to scroll to.
+    it('goes back to All when the address asks for a section Work hides', async () => {
+      const w = await mountSuspended(IndexPage)
+      try {
+        await w.find('#workshop input[value="work"]').setValue(true)
+        expect(w.find('#interactive-fiction').exists()).toBe(false)
+        history.replaceState(history.state, '', '#interactive-fiction')
+        window.dispatchEvent(new HashChangeEvent('hashchange'))
+        await nextTick()
+        expect(w.find('#interactive-fiction').exists()).toBe(true)
+        expect((w.find('#workshop input[value="all"]').element as HTMLInputElement).checked).toBe(true)
+
+        history.replaceState(history.state, '', '#workshop')
+        await w.find('#workshop input[value="work"]').setValue(true)
+        window.dispatchEvent(new HashChangeEvent('hashchange'))
+        await nextTick()
+        expect(w.find('#interactive-fiction').exists()).toBe(false)
+      } finally {
+        w.unmount()
+        history.replaceState(null, '', '/')
+      }
     })
 
     it('keeps the choice in the address, and All as the bare address', async () => {
@@ -120,6 +155,7 @@ describe('index page', () => {
 
     // A prerendered page mounts on the bare address: Nuxt holds back the query and the
     // hash until it has hydrated, then restores them with a router navigation.
+    // An old anchor to a section Work hides wins over the filter: the section is shown.
     it('applies a filter and an old anchor the router restores after mounting', async () => {
       history.replaceState(null, '', '/')
       const w = await mountSuspended(IndexPage)
@@ -127,8 +163,9 @@ describe('index page', () => {
         expect(titles(w)).toHaveLength(21)
         await useRouter().replace('/?show=work#pit')
         await nextTick()
-        expect(titles(w)).toHaveLength(14)
-        expect(window.location.search + window.location.hash).toBe('?show=work#casino-table-games')
+        expect(titles(w)).toHaveLength(21)
+        expect(w.find('#casino-table-games').exists()).toBe(true)
+        expect(window.location.hash).toBe('#casino-table-games')
       } finally {
         w.unmount()
         await useRouter().replace('/')
