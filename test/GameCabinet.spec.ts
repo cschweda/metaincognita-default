@@ -1,7 +1,11 @@
-import { describe, it, expect } from 'vitest'
-import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { mountSuspended, mockNuxtImport } from '@nuxt/test-utils/runtime'
 import GameCabinet from '~/components/GameCabinet.vue'
 import type { CatalogItem } from '~/data/catalog'
+
+const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }))
+mockNuxtImport('useTrackEvent', () => trackEvent)
+beforeEach(() => trackEvent.mockClear())
 
 const item: CatalogItem = {
   title: 'Blackjack Trainer',
@@ -106,5 +110,32 @@ describe('GameCabinet', () => {
     const w = await mountSuspended(GameCabinet, { props: { item: { ...shot, span: 'showcase', suite } } })
     expect(w.find('.suite b').text()).toBe('frotzsmith')
     expect(w.find('.suite a.src').attributes('href')).toBe('https://github.com/cschweda/frotzsmith')
+  })
+
+  // Every card link leaves the site: each click is a Plausible outbound-link event
+  // naming the app and which of its links was followed.
+  it('reports a click on the live link to Plausible', async () => {
+    const w = await mountSuspended(GameCabinet, { props: { item } })
+    await w.find('a.live').trigger('click')
+    expect(trackEvent).toHaveBeenCalledWith('Outbound Link: Click', {
+      props: { url: 'https://blackjack.metaincognita.com', app: 'Blackjack Trainer', link: 'live' }
+    })
+  })
+
+  it('reports a click on the source link to Plausible', async () => {
+    const w = await mountSuspended(GameCabinet, { props: { item } })
+    await w.find('a.src').trigger('click')
+    expect(trackEvent).toHaveBeenCalledWith('Outbound Link: Click', {
+      props: { url: 'https://github.com/cschweda/metaincognita-blackjack', app: 'Blackjack Trainer', link: 'source' }
+    })
+  })
+
+  it('names a suite tool, not the umbrella, when its source link is clicked', async () => {
+    const suite = [{ name: 'axecap', note: 'WCAG audits', repo: 'https://github.com/ICJIA/axecap' }]
+    const w = await mountSuspended(GameCabinet, { props: { item: { ...item, suite } } })
+    await w.find('.suite a.src').trigger('click')
+    expect(trackEvent).toHaveBeenCalledWith('Outbound Link: Click', {
+      props: { url: 'https://github.com/ICJIA/axecap', app: 'axecap', link: 'source' }
+    })
   })
 })
