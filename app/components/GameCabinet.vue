@@ -4,6 +4,14 @@ import type { CatalogItem } from '~/data/catalog'
 const props = defineProps<{ item: CatalogItem }>()
 
 const href = computed(() => `https://${props.item.domain}`)
+
+// Every link on a card leaves the site, so each click is sent to Plausible under its
+// standard outbound-link goal name ("Outbound Link: Click"; its report breaks down by
+// `url`), with the app's name and which link it was so the two can be told apart.
+// The links open in a new tab, so the event is never cut off by navigation.
+function track(url: string, link: 'live' | 'source', app = props.item.title) {
+  useTrackEvent('Outbound Link: Click', { props: { url, app, link } })
+}
 </script>
 
 <template>
@@ -44,6 +52,7 @@ const href = computed(() => `https://${props.item.domain}`)
               :href="tool.repo"
               target="_blank"
               rel="noopener noreferrer"
+              @click="track(tool.repo, 'source', tool.name)"
             >Source<span class="sr-only"> code for {{ tool.name }} on GitHub — opens in a new tab</span></a>
           </span>
           <span>{{ tool.note }}</span>
@@ -57,6 +66,7 @@ const href = computed(() => `https://${props.item.domain}`)
           :href="href"
           target="_blank"
           rel="noopener noreferrer"
+          @click="track(href, 'live')"
         >
           <span class="truncate">{{ item.domain }}</span>
           <span aria-hidden="true">↗</span>
@@ -68,6 +78,7 @@ const href = computed(() => `https://${props.item.domain}`)
           :href="item.repo"
           target="_blank"
           rel="noopener noreferrer"
+          @click="track(item.repo, 'source')"
         >Source<span class="sr-only"> code for {{ item.title }} on GitHub — opens in a new tab</span></a>
       </p>
     </div>
