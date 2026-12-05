@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { zones, allItems } from '~/data/catalog'
+import { zones, allItems, projectUrl } from '~/data/catalog'
 import { SITE_DESCRIPTION } from '~/utils/siteDescription'
 import { buildJsonLd, jsonLdBlocks } from '~/utils/jsonLd'
 import { buildLlmsTxt } from '~/utils/llmsTxt'
@@ -45,15 +45,15 @@ describe('llms.txt', () => {
   it('has a heading per section, in page order', () => {
     expect(lines.filter(l => l.startsWith('## ')).map(l => l.slice(3))).toEqual([
       'The Workshop', 'VogelTronics', 'Casino Table Games', 'Casino Machines',
-      'Interactive Fiction', 'Retro Games and Tools'
+      'Interactive Fiction', 'Retro Games, Tools, and Simulations'
     ])
   })
 
   it('links every project once', () => {
     const links = lines.filter(l => l.startsWith('- ['))
-    expect(links).toHaveLength(36)
+    expect(links).toHaveLength(38)
     for (const item of allItems) {
-      expect(links.filter(l => l.startsWith(`- [${item.title}](https://${item.domain}): `)), item.title).toHaveLength(1)
+      expect(links.filter(l => l.startsWith(`- [${item.title}](${projectUrl(item)}): `)), item.title).toHaveLength(1)
     }
   })
 
@@ -64,6 +64,13 @@ describe('llms.txt', () => {
     ] }]).split('\n').filter(l => l.startsWith('- ['))
     expect(full).toBe('- [A](https://a.com): Does A. Written for work at ICJIA. In development. Source: https://g.com/a')
     expect(bare).toBe('- [B](https://b.com): Does B.')
+  })
+
+  it('links a project whose site is not live yet to its source, and says so', () => {
+    const [line] = buildLlmsTxt([{ ...zones[0]!, items: [
+      { ...allItems[0]!, title: 'C', domain: 'c.com', description: 'Does C.', repo: 'https://g.com/c', origin: undefined, status: undefined, notLive: true }
+    ] }]).split('\n').filter(l => l.startsWith('- ['))
+    expect(line).toBe('- [C](https://g.com/c): Does C. Its site, c.com, is not live yet. Source: https://g.com/c')
   })
 
   it('lists an umbrella project’s member tools under it', () => {

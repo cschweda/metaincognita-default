@@ -1,11 +1,12 @@
-import type { CatalogItem, Zone } from '~/data/catalog'
+import { projectUrl, type CatalogItem, type Zone } from '~/data/catalog'
 import { SITE_DESCRIPTION } from './siteDescription'
 
 function entry(item: CatalogItem) {
   const line = [
-    `- [${item.title}](https://${item.domain}): ${item.description}`,
+    `- [${item.title}](${projectUrl(item)}): ${item.description}`,
     item.origin === 'work' ? 'Written for work at ICJIA.' : '',
     item.status ? `${item.status}.` : '',
+    item.notLive ? `Its site, ${item.domain}, is not live yet.` : '',
     item.repo ? `Source: ${item.repo}` : ''
   ].filter(Boolean).join(' ')
   const members = (item.suite ?? []).map(({ name, note, repo }) =>

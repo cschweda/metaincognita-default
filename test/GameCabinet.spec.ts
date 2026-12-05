@@ -105,6 +105,15 @@ describe('GameCabinet', () => {
     expect(flagged.text()).not.toContain('In development')
   })
 
+  it('prints a domain that is not live yet without linking it, keeping the source link', async () => {
+    const w = await mountSuspended(GameCabinet, { props: { item: { ...shot, notLive: true } } })
+    expect(w.find('a.live').exists()).toBe(false)
+    expect(w.find('.soon').text()).toContain(shot.domain)
+    expect(w.find('.soon').text()).toContain('not live yet')
+    expect(w.findAll('a').map(a => a.attributes('href'))).not.toContain(`https://${shot.domain}`)
+    if (shot.repo) expect(w.find('a.src').attributes('href')).toBe(shot.repo)
+  })
+
   it('lists an umbrella project\'s suite, each tool with its own source link', async () => {
     const suite = [{ name: 'frotzsmith', note: 'A browser IDE.', repo: 'https://github.com/cschweda/frotzsmith' }]
     const w = await mountSuspended(GameCabinet, { props: { item: { ...shot, span: 'showcase', suite } } })

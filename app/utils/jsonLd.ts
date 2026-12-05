@@ -1,4 +1,4 @@
-import type { CatalogItem } from '~/data/catalog'
+import { projectUrl, type CatalogItem } from '~/data/catalog'
 import { SITE_DESCRIPTION } from './siteDescription'
 
 const SITE = 'https://metaincognita.com'
@@ -31,7 +31,7 @@ export function buildJsonLd(items: CatalogItem[], modified?: string) {
           item: {
             '@type': item.runsOn ? 'SoftwareApplication' : 'WebApplication',
             name: item.title,
-            url: `https://${item.domain}`,
+            url: projectUrl(item),
             description: item.description,
             applicationCategory: item.category ?? 'GameApplication',
             operatingSystem: item.runsOn ?? 'Web',
