@@ -81,6 +81,12 @@ export interface CatalogItem {
    * can carry one.
    */
   status?: string
+  /**
+   * The domain is the project's, but nothing is served there yet. The card prints the
+   * domain with "not live yet" and links nothing but the source; the structured data
+   * and llms.txt point at the repo instead. Drop it the day the site goes up.
+   */
+  notLive?: boolean
   /** schema.org applicationCategory. Defaults to `GameApplication`. */
   category?: string
   /**
@@ -99,7 +105,7 @@ export interface Zone {
    * given: it reads as the section's name. Renamed anchors stay reachable through
    * LEGACY_ANCHORS below.
    */
-  id: 'workshop' | 'vogeltronics' | 'casino-table-games' | 'casino-machines' | 'interactive-fiction' | 'retro-games-and-tools'
+  id: 'workshop' | 'vogeltronics' | 'casino-table-games' | 'casino-machines' | 'interactive-fiction' | 'retro-games-tools-and-simulations'
   /** The zone's name, shown above its title and in the page index. */
   sign: string
   /** Its label in the top navigation. */
@@ -667,13 +673,14 @@ export const zones: Zone[] = [
     ]
   },
   {
-    id: 'retro-games-and-tools',
-    sign: 'Retro Games and Tools',
-    nav: 'Retro Games and Tools',
+    id: 'retro-games-tools-and-simulations',
+    sign: 'Retro Games, Tools, and Simulations',
+    // The full name does not fit the top bar below ~1380px; this one does at 1200.
+    nav: 'Retro & Simulations',
     color: '#ff6a2b',
-    title: 'Retro Games and Tools.',
+    title: 'Retro Games, Tools, and Simulations.',
     titleAccent: 'Retro',
-    sub: 'No edge here, nothing to beat — just games and tools built for the joy of it. A slot car track from 1971, a TRS-80 toolkit and a model railroad to plan and run; more on the way.',
+    sub: 'No edge here, nothing to beat — just games, tools and simulations built for the joy of it. A slot car track from 1971, a TRS-80 toolkit and a model railroad to plan and run; a 1980s radio station and a comic book reader on the way.',
     unit: 'project',
     items: [
       {
@@ -713,6 +720,40 @@ export const zones: Zone[] = [
         badgeNote: 'plan it, then run the trains',
         span: 'shot',
         shot: '/workshop/railjoiner.webp'
+      },
+      // Finished projects above, A to Z. Cabinets flagged "In development" always go
+      // last in the zone (a test holds it), under the "In development" rule. Drop
+      // `status` when one ships and move it up into the run.
+      {
+        // In development: the design is done; the build starts with the audio core.
+        title: 'KV103',
+        description: 'A 1980s small-town radio station simulator: cue 45s on two turntables, fire spots from the cart machines, read the transmitter and give the legal ID, then take home an aircheck tape of your shift.',
+        domain: 'kv103.com',
+        repo: 'https://github.com/cschweda/kv103',
+        icon: 'radio',
+        accent: '#ffc83d',
+        badge: 'Classic rock radio',
+        badgeNote: 'KVCA, Canton, Missouri, 1982',
+        span: 'shot',
+        shot: '/workshop/kv103.webp',
+        status: 'In development',
+        notLive: true
+      },
+      {
+        // In development: planning; a technical spike comes first.
+        title: 'PulpFrame',
+        description: 'A comic book library and reader that runs in your browser: point it at your folders of comics and old pulp magazines and read them page by page, or panel by panel. Your files never leave your computer.',
+        domain: 'pulpframe.com',
+        repo: 'https://github.com/cschweda/pulpframe',
+        icon: 'book-open',
+        accent: '#ef4a2f',
+        badge: 'Frame by frame',
+        badgeNote: 'CBZ, CBR, CB7 and PDF',
+        span: 'shot',
+        shot: '/workshop/pulpframe.webp',
+        status: 'In development',
+        notLive: true,
+        category: 'MultimediaApplication'
       }
     ]
   }
@@ -727,9 +768,14 @@ export const LEGACY_ANCHORS: Record<string, Zone['id']> = {
   pit: 'casino-table-games',
   machines: 'casino-machines',
   fiction: 'interactive-fiction',
-  arcade: 'retro-games-and-tools',
-  'retro-games': 'retro-games-and-tools'
+  arcade: 'retro-games-tools-and-simulations',
+  'retro-games': 'retro-games-tools-and-simulations',
+  'retro-games-and-tools': 'retro-games-tools-and-simulations'
 }
+
+/** Where a project is: its site, or its repo while the site is not live yet. */
+export const projectUrl = (item: CatalogItem) =>
+  item.notLive && item.repo ? item.repo : `https://${item.domain}`
 
 /** Every item on the floor, in floor order. Drives the JSON-LD ItemList. */
 export const allItems: CatalogItem[] = zones.flatMap(z => z.items)

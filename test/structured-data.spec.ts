@@ -32,7 +32,7 @@ describe('structured data (JSON-LD)', () => {
     const itemList = jsonLd['@graph'].find((node: any) => node['@type'] === 'ItemList')
     expect(itemList).toBeDefined()
     expect(itemList).toHaveProperty('numberOfItems', allItems.length)
-    expect(itemList.numberOfItems).toBe(36)
+    expect(itemList.numberOfItems).toBe(38)
   })
 
   it('has itemListElement with one entry per app', () => {
@@ -77,13 +77,13 @@ describe('structured data (JSON-LD)', () => {
     }
   })
 
-  it('ensures every url matches catalog domain with https prefix', () => {
+  it('ensures every url is the catalog domain with https prefix, or the repo while the site is not live', () => {
     const itemList = jsonLd['@graph'].find((node: any) => node['@type'] === 'ItemList')
 
     for (let i = 0; i < itemList.itemListElement.length; i++) {
       const listItem = itemList.itemListElement[i]
       const catalogItem = allItems[i]
-      expect(listItem.item.url).toBe(`https://${catalogItem.domain}`)
+      expect(listItem.item.url).toBe(catalogItem.notLive ? catalogItem.repo : `https://${catalogItem.domain}`)
     }
   })
 

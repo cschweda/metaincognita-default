@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Retro Games and Tools is now Retro Games, Tools, and Simulations**, at
+  `#retro-games-tools-and-simulations`. The old anchor `#retro-games-and-tools` still
+  lands on it.
 - **Work shows only the work.** Choosing Work in The Workshop's filter now hides every
   other section (VogelTronics, the casino, interactive fiction, the retro games), since
   they are all personal; only the ICJIA tools remain. All and Personal show them as
@@ -23,6 +26,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that look only at the top level of a block find the dates.
 
 ### Added
+- **KV103 and PulpFrame join Retro Games, Tools, and Simulations, in development.**
+  KV103 is a 1980s small-town radio station simulator (kv103.com); PulpFrame is a comic
+  book library and reader that runs in the browser (pulpframe.com). Each leads with its
+  own og:image and sits in the zone's In development group. Neither site is up yet,
+  so their cards say "not live yet" and link only the source. The catalog has
+  thirty-eight apps.
 - **`/llms.txt`**, for language models: every project with its link, description and
   source, built from the catalog ([llmstxt.org](https://llmstxt.org)).
 - **Published and modified dates** in the structured data. The modified date is the last

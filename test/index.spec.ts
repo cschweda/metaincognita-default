@@ -102,12 +102,16 @@ describe('index page', () => {
       expect(ids()).toEqual(['workshop'])
       expect(w.findAll('article.cab')).toHaveLength(14)
       expect(w.find('#workshop .count-n').text()).toBe('21')
+      expect(w.text()).not.toContain('KV103')
+      expect(w.text()).not.toContain('PulpFrame')
       expect(w.find('#workshop-h').exists()).toBe(true)
 
       await w.find('#workshop input[value="personal"]').setValue(true)
       expect(ids()).toEqual(zones.map(z => z.id))
       const others = zones.filter(z => z.id !== 'workshop').reduce((n, z) => n + z.items.length, 0)
       expect(w.findAll('article.cab')).toHaveLength(7 + others)
+      expect(w.text()).toContain('KV103')
+      expect(w.text()).toContain('PulpFrame')
 
       await w.find('#workshop input[value="all"]').setValue(true)
       expect(w.findAll('article.cab')).toHaveLength(allItems.length)
@@ -182,7 +186,7 @@ describe('index page', () => {
 
   it('draws no rule in a zone with nothing in development', async () => {
     const w = await mountSuspended(IndexPage)
-    expect(w.findAll('.bench')).toHaveLength(1)
+    expect(w.findAll('.bench')).toHaveLength(2)
     expect(w.find('#casino-table-games .bench').exists()).toBe(false)
   })
 
