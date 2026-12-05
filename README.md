@@ -12,7 +12,7 @@
 The landing page for the **Metaincognita Workshop**: the one place that gathers my
 open-source projects, **personal and work-related**. It began as a front door for a set
 of casino simulations. Those are still here, but they are now two of the page's six sections, and it
-covers everything I build and share, thirty-six projects in all:
+covers everything I build and share, thirty-eight projects in all:
 
 | Section | Projects | What is in it |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ covers everything I build and share, thirty-six projects in all:
 | **Casino Table Games** | 4 simulations | Hold’em, blackjack, craps and roulette, rebuilt to show their math. |
 | **Casino Machines** | 4 simulations | Slots, video poker, pachinko and a crash game, on the same terms. |
 | **Interactive Fiction** | 1 suite | frotz, Inc.: browser tools for 1980s Infocom-style text adventures. |
-| **Retro Games and Tools** | 3 projects | A slot car simulator, a TRS-80 reverse-engineering toolkit and a model railroad planner. |
+| **Retro Games, Tools, and Simulations** | 5 projects | A slot car simulator, a TRS-80 reverse-engineering toolkit and a model railroad planner; a 1980s radio station simulator and a comic book reader in development. |
 
 Everything is free and open source, with no sign-ups.
 
@@ -44,7 +44,7 @@ work (Omsett, v6blick and zoneblick).
 > for coding agents to run; they call no model themselves.)
 
 The page runs in floor order: **The Workshop**, **VogelTronics**, **Casino Table Games**,
-**Casino Machines**, **Interactive Fiction** and **Retro Games and Tools**. The top navigation
+**Casino Machines**, **Interactive Fiction** and **Retro Games, Tools, and Simulations**. The top navigation
 numbers them 01 to 06 and folds into a menu on narrow screens.
 
 Each section has a readable link, for sharing:
@@ -56,10 +56,11 @@ Each section has a readable link, for sharing:
 | Casino Table Games | `metaincognita.com/#casino-table-games` |
 | Casino Machines | `metaincognita.com/#casino-machines` |
 | Interactive Fiction | `metaincognita.com/#interactive-fiction` |
-| Retro Games and Tools | `metaincognita.com/#retro-games-and-tools` |
+| Retro Games, Tools, and Simulations | `metaincognita.com/#retro-games-tools-and-simulations` |
 
 The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
-`#arcade`) still work: the page swaps them for the new ones on load
+`#arcade`), and `#retro-games-and-tools` from before the retro section was renamed,
+still work: the page swaps them for the new ones on load
 (`LEGACY_ANCHORS` in `app/data/catalog.ts`).
 
 ## The collection
@@ -111,6 +112,11 @@ are: a finished tool is added above them, never below. A test holds the catalog 
 The page draws them as a group of their own, set apart from the live tools under a
 hairline rule labelled "In development". Any card with a `status` joins that group;
 nothing else is needed.
+
+A project whose site is not up yet carries `notLive: true`: its card prints the domain
+with "not live yet" and links only the source, and the structured data and `/llms.txt`
+point at the repo instead. KV103 and PulpFrame carry it. Drop the flag the day the
+site goes live.
 
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
@@ -177,13 +183,15 @@ Still to come: a debugger (frotztrace), a release packager (frotzpack), a linter
 (frotzlint) and a regression tester (frotzcheck). They join the frotz, Inc. card's
 suite list, not the floor.
 
-### Retro Games and Tools — just for fun
+### Retro Games, Tools, and Simulations — just for fun
 
 | Project | Live | Source | What it is |
 | --- | --- | --- | --- |
 | AFX Slot Car Simulator | `slotcar.netlify.app` | [source](https://github.com/cschweda/slotcarsim) | Photorealistic 1970s Aurora AFX HO slot cars — analog trigger throttle, real deslot physics, oval and figure-eight, race a fallible AI or practice solo. Open source. |
 | Fugløy | `fugloy.dev` | [source](https://github.com/cschweda/fugloy) | A TRS-80 Model I/III reverse-engineering toolkit: byte-exact disassembler, explaining workbench, emulator. |
 | railjoiner | `railjoiner.com` | [source](https://github.com/cschweda/railjoiner) | A free, open-source planner for N-scale model railroad layouts, in the browser: lay track, check the benchwork, shape the terrain, get a shopping list with real part numbers, then run trains on it. |
+| KV103 | `kv103.com` (not live yet) | [source](https://github.com/cschweda/kv103) | A 1980s small-town classic rock radio station simulator: turntables, cart machines, the program log and transmitter readings, and an aircheck tape of your shift at the end. **In development**; its card sits under an "In development" label. |
+| PulpFrame | `pulpframe.com` (not live yet) | [source](https://github.com/cschweda/pulpframe) | A comic book library and reader in the browser: CBZ, CBR, CB7 and PDF, page by page or panel by panel, and your files never leave your computer. **In development**; its card sits under an "In development" label. |
 
 ## Design
 

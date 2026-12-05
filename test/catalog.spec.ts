@@ -7,24 +7,24 @@ const SPANS: Span[] = ['std', 'wide', 'feature', 'banner', 'shot', 'showcase']
 
 describe('catalog', () => {
   it('has exactly six zones in floor order — the workshop first, then VogelTronics', () => {
-    expect(zones.map(z => z.id)).toEqual(['workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games-and-tools'])
+    expect(zones.map(z => z.id)).toEqual(['workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games-tools-and-simulations'])
   })
 
   // A section's anchor is a link people are given, so it reads as the section's name:
-  // lower case, words joined by hyphens.
+  // lower case, words joined by hyphens, punctuation dropped.
   it('names every anchor after its section, and keeps the old anchors pointing home', () => {
     for (const z of zones) {
       expect(z.id, z.sign).toMatch(/^[a-z]+(-[a-z]+)*$/)
-      expect(z.sign.toLowerCase().replace(/^the /, '').replace(/ /g, '-'), z.id).toBe(z.id)
+      expect(z.sign.toLowerCase().replace(/^the /, '').replace(/,/g, '').replace(/ /g, '-'), z.id).toBe(z.id)
     }
     for (const target of Object.values(LEGACY_ANCHORS)) {
       expect(zones.map(z => z.id)).toContain(target)
     }
   })
 
-  it('carries all thirty-six apps', () => {
-    expect(allItems).toHaveLength(36)
-    expect(zones.map(z => z.items.length)).toEqual([21, 3, 4, 4, 1, 3])
+  it('carries all thirty-eight apps', () => {
+    expect(allItems).toHaveLength(38)
+    expect(zones.map(z => z.items.length)).toEqual([21, 3, 4, 4, 1, 5])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -107,7 +107,17 @@ describe('catalog', () => {
     for (const item of allItems) {
       if (item.status) expect(Boolean(item.shot), item.domain).toBe(true)
     }
-    expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([['tirunculus.com', 'In development']])
+    expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([
+      ['tirunculus.com', 'In development'],
+      ['kv103.com', 'In development'],
+      ['pulpframe.com', 'In development']
+    ])
+  })
+
+  // A site that is not up yet is never linked, so the card needs its repo to link.
+  it('marks KV103 and PulpFrame not live yet, each with a repo', () => {
+    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['kv103.com', 'pulpframe.com'])
+    for (const item of allItems.filter(i => i.notLive)) expect(item.repo, item.domain).toBeTruthy()
   })
 
   // Standing rule: in-development cabinets sit at the bottom of their zone, however

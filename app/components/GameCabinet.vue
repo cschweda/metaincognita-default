@@ -61,7 +61,12 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
       <p v-if="item.suiteMore" class="suite-more">{{ item.suiteMore }}</p>
 
       <p class="dom">
+        <span v-if="item.notLive" class="soon">
+          <span class="truncate">{{ item.domain }}</span>
+          <span class="soon-note">not live yet</span>
+        </span>
         <a
+          v-else
           class="live"
           :href="href"
           target="_blank"
@@ -175,6 +180,14 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
   inset: 0;
   z-index: 1;
 }
+
+.soon {
+  display: inline-flex;
+  gap: 8px;
+  min-width: 0;
+  color: var(--color-mute);
+}
+.soon-note { flex: none; font-style: italic; }
 
 .src {
   position: relative;
