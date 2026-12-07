@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **The filter counts the whole page.** All is every project (38) and Personal is my
+  own across all six sections (24), not only the seven in The Workshop. Work is still
+  the fourteen ICJIA tools. The line beside it now says projects, not tools.
 - **PulpFrame is live** at `pulpframe.com`. Its card leaves the In development group
   for the finished run in Retro Games, Tools, and Simulations, and links the site.
   KV103 is the one project there still in development. The card carries PulpFrame's

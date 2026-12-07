@@ -70,8 +70,8 @@ describe('index page', () => {
       expect(radios.map(r => r.attributes('value'))).toEqual(['all', 'work', 'personal'])
       expect(new Set(radios.map(r => r.attributes('name'))).size).toBe(1)
       expect(radios.map(r => (r.element as HTMLInputElement).checked)).toEqual([true, false, false])
-      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 21', 'Work 14', 'Personal 7'])
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing all 21 tools: work and personal.')
+      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 38', 'Work 14', 'Personal 24'])
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing all 38 projects: work and personal.')
     })
 
     it('shows only the ICJIA tools on Work, with no in-development group', async () => {
@@ -82,7 +82,7 @@ describe('index page', () => {
         'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
       ])
       expect(w.find('#workshop .bench').exists()).toBe(false)
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 14 of 21 tools: written for work at ICJIA. The personal sections are hidden.')
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 14 of 38 projects: written for work at ICJIA. The personal sections are hidden.')
     })
 
     it('shows only my own tools on Personal, the one in development still last', async () => {
@@ -90,7 +90,7 @@ describe('index page', () => {
       await w.find('#workshop input[value="personal"]').setValue(true)
       expect(titles(w)).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
       expect(w.findAll('#workshop .bench .cab-title').map(t => t.text())).toEqual(['Tirunculus'])
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 7 of 21 tools: my own projects, written out of curiosity.')
+      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 24 of 38 projects: my own projects, written out of curiosity.')
     })
 
     // Every zone but the Workshop is personal: Work hides them, so nothing on the page

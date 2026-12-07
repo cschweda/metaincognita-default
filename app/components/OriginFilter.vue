@@ -7,9 +7,9 @@ export type OriginChoice = 'all' | Origin
 const props = defineProps<{
   /** Names the radio group, and prefixes its ids, so two filters never collide. */
   name: string
-  /** How many tools each choice shows, printed beside its label. */
+  /** How many projects each choice shows on the whole page, printed beside its label. */
   counts: Record<OriginChoice, number>
-  /** Singular noun for the status line ("tool"). */
+  /** Singular noun for the status line ("project"). */
   unit: string
 }>()
 

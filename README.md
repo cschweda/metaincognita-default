@@ -94,7 +94,8 @@ still work: the page swaps them for the new ones on load
 The section has an **All / Work / Personal** filter, on All by default. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
 ICJIA address, plus Omsett, v6blick and zoneblick (fourteen tools). Personal is my own, written
-out of curiosity (seven). Each card's `origin` in `app/data/catalog.ts` decides it, and a
+out of curiosity: seven tools here and everything in the other sections. The filter's
+counts are for the whole page (All 38, Work 14, Personal 24). Each card's `origin` in `app/data/catalog.ts` decides it, and a
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
 linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
 

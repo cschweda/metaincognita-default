@@ -11,18 +11,20 @@ import type { OriginChoice } from '~/components/OriginFilter.vue'
 // filter: All (the default), Work or Personal. Every other zone (VogelTronics, the
 // casino, the fiction, the retro games) is personal, so Work hides those zones
 // outright and shows only the ICJIA tools; Personal and All show them whole.
-// A zone's count stays its whole count.
+// A zone's count stays its whole count. The filter's own counts are for the whole
+// page, since that is what it filters: every project, the ICJIA tools, and my own
+// (the personal tools in The Workshop plus every other zone).
 const FILTERED_ZONE = 'workshop'
 const CHOICES: OriginChoice[] = ['all', 'work', 'personal']
 // Shared with the top bar (useOrigin). It starts on All; a filter the address asks
 // for is applied on mount, below, and leaving the page puts it back on All.
 const origin = useOrigin()
 
-const workshop = zones.find(z => z.id === FILTERED_ZONE)!.items
+const workCount = allItems.filter(i => i.origin === 'work').length
 const originCounts: Record<OriginChoice, number> = {
-  all: workshop.length,
-  work: workshop.filter(i => i.origin === 'work').length,
-  personal: workshop.filter(i => i.origin === 'personal').length
+  all: allItems.length,
+  work: workCount,
+  personal: allItems.length - workCount
 }
 
 /** Whether a zone is on the page under the current choice. */
@@ -145,7 +147,7 @@ onBeforeUnmount(() => {
           v-model="origin"
           :name="`${zone.id}-origin`"
           :counts="originCounts"
-          :unit="zone.unit"
+          unit="project"
         />
 
         <div v-if="open.length" class="g12 floor">
