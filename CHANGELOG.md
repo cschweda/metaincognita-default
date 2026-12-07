@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **PulpFrame is live** at `pulpframe.com`. Its card leaves the In development group
+  for the finished run in Retro Games, Tools, and Simulations, and links the site.
+  KV103 is the one project there still in development. The card carries PulpFrame's
+  new og:image and its copy follows the app: page by page, up close (frame view is
+  out of the app for now).
 - **Retro Games and Tools is now Retro Games, Tools, and Simulations**, at
   `#retro-games-tools-and-simulations`. The old anchor `#retro-games-and-tools` still
   lands on it.

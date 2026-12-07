@@ -21,7 +21,7 @@ covers everything I build and share, thirty-eight projects in all:
 | **Casino Table Games** | 4 simulations | Hold’em, blackjack, craps and roulette, rebuilt to show their math. |
 | **Casino Machines** | 4 simulations | Slots, video poker, pachinko and a crash game, on the same terms. |
 | **Interactive Fiction** | 1 suite | frotz, Inc.: browser tools for 1980s Infocom-style text adventures. |
-| **Retro Games, Tools, and Simulations** | 5 projects | A slot car simulator, a TRS-80 reverse-engineering toolkit and a model railroad planner; a 1980s radio station simulator and a comic book reader in development. |
+| **Retro Games, Tools, and Simulations** | 5 projects | A slot car simulator, a TRS-80 reverse-engineering toolkit, a comic book reader and a model railroad planner; a 1980s radio station simulator in development. |
 
 Everything is free and open source, with no sign-ups.
 
@@ -115,7 +115,7 @@ nothing else is needed.
 
 A project whose site is not up yet carries `notLive: true`: its card prints the domain
 with "not live yet" and links only the source, and the structured data and `/llms.txt`
-point at the repo instead. KV103 and PulpFrame carry it. Drop the flag the day the
+point at the repo instead. KV103 carries it. Drop the flag the day the
 site goes live.
 
 The Workshop's cards lead with each app's own og:image, copied into
@@ -189,9 +189,9 @@ suite list, not the floor.
 | --- | --- | --- | --- |
 | AFX Slot Car Simulator | `slotcar.netlify.app` | [source](https://github.com/cschweda/slotcarsim) | Photorealistic 1970s Aurora AFX HO slot cars — analog trigger throttle, real deslot physics, oval and figure-eight, race a fallible AI or practice solo. Open source. |
 | Fugløy | `fugloy.dev` | [source](https://github.com/cschweda/fugloy) | A TRS-80 Model I/III reverse-engineering toolkit: byte-exact disassembler, explaining workbench, emulator. |
+| PulpFrame | `pulpframe.com` | [source](https://github.com/cschweda/pulpframe) | A comic book library and reader in the browser: CBZ, CBR, CB7 and PDF, page by page with zoom as close as you like, and your files never leave your computer. |
 | railjoiner | `railjoiner.com` | [source](https://github.com/cschweda/railjoiner) | A free, open-source planner for N-scale model railroad layouts, in the browser: lay track, check the benchwork, shape the terrain, get a shopping list with real part numbers, then run trains on it. |
 | KV103 | `kv103.com` (not live yet) | [source](https://github.com/cschweda/kv103) | A 1980s small-town classic rock radio station simulator: turntables, cart machines, the program log and transmitter readings, and an aircheck tape of your shift at the end. **In development**; its card sits under an "In development" label. |
-| PulpFrame | `pulpframe.com` (not live yet) | [source](https://github.com/cschweda/pulpframe) | A comic book library and reader in the browser: CBZ, CBR, CB7 and PDF, page by page or panel by panel, and your files never leave your computer. **In development**; its card sits under an "In development" label. |
 
 ## Design
 
