@@ -109,14 +109,13 @@ describe('catalog', () => {
     }
     expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([
       ['tirunculus.com', 'In development'],
-      ['kv103.com', 'In development'],
-      ['pulpframe.com', 'In development']
+      ['kv103.com', 'In development']
     ])
   })
 
   // A site that is not up yet is never linked, so the card needs its repo to link.
-  it('marks KV103 and PulpFrame not live yet, each with a repo', () => {
-    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['kv103.com', 'pulpframe.com'])
+  it('marks KV103 not live yet, with a repo', () => {
+    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['kv103.com'])
     for (const item of allItems.filter(i => i.notLive)) expect(item.repo, item.domain).toBeTruthy()
   })
 

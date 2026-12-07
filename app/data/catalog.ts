@@ -680,7 +680,7 @@ export const zones: Zone[] = [
     color: '#ff6a2b',
     title: 'Retro Games, Tools, and Simulations.',
     titleAccent: 'Retro',
-    sub: 'No edge here, nothing to beat — just games, tools and simulations built for the joy of it. A slot car track from 1971, a TRS-80 toolkit and a model railroad to plan and run; a 1980s radio station and a comic book reader on the way.',
+    sub: 'No edge here, nothing to beat — just games, tools and simulations built for the joy of it. A slot car track from 1971, a TRS-80 toolkit and a comic book reader and a model railroad to plan and run; a 1980s radio station on the way.',
     unit: 'project',
     items: [
       {
@@ -707,6 +707,19 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/fugloy.webp',
         category: 'DeveloperApplication'
+      },
+      {
+        title: 'PulpFrame',
+        description: 'A comic book library and reader that runs in your browser: point it at your folders of comics and old pulp magazines and read them page by page in full color, zooming in as close as you like. Your files never leave your computer.',
+        domain: 'pulpframe.com',
+        repo: 'https://github.com/cschweda/pulpframe',
+        icon: 'book-open',
+        accent: '#ef4a2f',
+        badge: 'Up close',
+        badgeNote: 'CBZ, CBR, CB7 and PDF',
+        span: 'shot',
+        shot: '/workshop/pulpframe.webp',
+        category: 'MultimediaApplication'
       },
       {
         // The app writes its own name in lower case.
@@ -738,22 +751,6 @@ export const zones: Zone[] = [
         shot: '/workshop/kv103.webp',
         status: 'In development',
         notLive: true
-      },
-      {
-        // In development: planning; a technical spike comes first.
-        title: 'PulpFrame',
-        description: 'A comic book library and reader that runs in your browser: point it at your folders of comics and old pulp magazines and read them page by page, or panel by panel. Your files never leave your computer.',
-        domain: 'pulpframe.com',
-        repo: 'https://github.com/cschweda/pulpframe',
-        icon: 'book-open',
-        accent: '#ef4a2f',
-        badge: 'Frame by frame',
-        badgeNote: 'CBZ, CBR, CB7 and PDF',
-        span: 'shot',
-        shot: '/workshop/pulpframe.webp',
-        status: 'In development',
-        notLive: true,
-        category: 'MultimediaApplication'
       }
     ]
   }
