@@ -7,8 +7,8 @@ import type { OriginChoice } from '~/components/OriginFilter.vue'
 // The catalog already keeps flagged cards last (a test holds it to that); here they
 // become a group of their own under the grid, set apart by a labelled rule.
 //
-// The Workshop mixes code written for work at ICJIA with my own, so it carries a
-// filter: All (the default), Work or Personal. Every other zone (VogelTronics, the
+// The Workshop mixes code written for work at ICJIA with my own, so the page carries a
+// filter, above the sections: All (the default), Work or Personal. Every other zone (VogelTronics, the
 // casino, the fiction, the retro games) is personal, so Work hides those zones
 // outright and shows only the ICJIA tools; Personal and All show them whole.
 // A zone's count stays its whole count. The filter's own counts are for the whole
@@ -80,7 +80,7 @@ useHead({
 const { $plausible } = useNuxtApp()
 const router = useRouter()
 
-// Act on what a link asks for: an old anchor, or a Workshop filter.
+// Act on what a link asks for: an old anchor, or a filter.
 function applyAddress() {
   // The page is prerendered showing everything; a linked filter is applied once it
   // is in the browser, so the server's HTML and the first client render agree.
@@ -124,6 +124,16 @@ onBeforeUnmount(() => {
     <main>
       <TheHero />
 
+      <!-- Above the sections, not inside the first one: it filters the whole page. -->
+      <div id="show" class="wrap page-filter">
+        <OriginFilter
+          v-model="origin"
+          name="origin"
+          :counts="originCounts"
+          unit="project"
+        />
+      </div>
+
       <section
         v-for="{ zone, index, open, pending } in floors"
         :id="zone.id"
@@ -140,14 +150,6 @@ onBeforeUnmount(() => {
           :sub="zone.sub"
           :count="zone.items.length"
           :unit="zone.unit"
-        />
-
-        <OriginFilter
-          v-if="zone.id === FILTERED_ZONE"
-          v-model="origin"
-          :name="`${zone.id}-origin`"
-          :counts="originCounts"
-          unit="project"
         />
 
         <div v-if="open.length" class="g12 floor">
@@ -187,9 +189,11 @@ onBeforeUnmount(() => {
 <style scoped>
 .zone { margin-top: clamp(96px, 11vw, 160px); }
 
-/* under the filter, the grid sits closer: the filter has already made the gap */
-.filter + .floor,
-.filter + .bench { margin-top: 48px; }
+/* The filter sits between the opening and the first section, nearer the section's
+   rule than the opening, so it reads as the control for everything below it. */
+.page-filter { margin-top: clamp(72px, 8vw, 120px); }
+.page-filter :deep(.filter) { margin-top: 0; }
+.page-filter + .zone { margin-top: 40px; }
 
 .floor {
   margin-top: 72px;

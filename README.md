@@ -91,7 +91,7 @@ still work: the page swaps them for the new ones on load
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
-The section has an **All / Work / Personal** filter, on All by default. Work is code
+The page has an **All / Work / Personal** filter, above the first section and on All by default. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
 ICJIA address, plus Omsett, v6blick and zoneblick (fourteen tools). Personal is my own, written
 out of curiosity: seven tools here and everything in the other sections. The filter's
@@ -245,7 +245,7 @@ app/
     TheHeader.vue      # wordmark + numbered zone nav; folds into a Menu button
     TheHero.vue        # the thesis, the facts and the lede
     ZoneSign.vue       # a zone's number, name, count, title and sub
-    OriginFilter.vue   # The Workshop's All / Work / Personal filter
+    OriginFilter.vue   # the page's All / Work / Personal filter
     GameCabinet.vue    # a card: plate (og:image or pictogram), badge, copy, links
     TheFooter.vue      # the claims, the GitHub link, fine print
     CabinetArt.vue     # line-art scenes from the neon design; not drawn in v3
