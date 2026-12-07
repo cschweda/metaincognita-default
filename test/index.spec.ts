@@ -57,40 +57,43 @@ describe('index page', () => {
   })
 
   // The Workshop's filter: All (the default), Work (written for ICJIA) or Personal.
-  describe('the Workshop filter', () => {
+  describe('the page filter', () => {
     const titles = (w: Awaited<ReturnType<typeof mountSuspended>>) =>
       w.findAll('#workshop .cab-title').map(t => t.text())
 
-    it('is a radio group of three, on All by default, in The Workshop only', async () => {
+    it('is a radio group of three, on All by default, above the sections', async () => {
       const w = await mountSuspended(IndexPage)
       expect(w.findAll('.filter')).toHaveLength(1)
-      const set = w.find('#workshop fieldset')
+      // between the opening and the first section, inside none of them
+      expect(w.find('section .filter').exists()).toBe(false)
+      expect(w.find('main > #show + section.zone').attributes('id')).toBe('workshop')
+      const set = w.find('#show fieldset')
       expect(set.find('legend').text()).toBe('Show')
       const radios = set.findAll('input[type="radio"]')
       expect(radios.map(r => r.attributes('value'))).toEqual(['all', 'work', 'personal'])
       expect(new Set(radios.map(r => r.attributes('name'))).size).toBe(1)
       expect(radios.map(r => (r.element as HTMLInputElement).checked)).toEqual([true, false, false])
-      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 21', 'Work 14', 'Personal 7'])
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing all 21 tools: work and personal.')
+      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 38', 'Work 14', 'Personal 24'])
+      expect(w.find('#show [role="status"]').text()).toBe('Showing all 38 projects: work and personal.')
     })
 
     it('shows only the ICJIA tools on Work, with no in-development group', async () => {
       const w = await mountSuspended(IndexPage)
-      await w.find('#workshop input[value="work"]').setValue(true)
+      await w.find('#show input[value="work"]').setValue(true)
       expect(titles(w)).toEqual([
         'axecap', 'contrastcap', 'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
         'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
       ])
       expect(w.find('#workshop .bench').exists()).toBe(false)
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 14 of 21 tools: written for work at ICJIA. The personal sections are hidden.')
+      expect(w.find('#show [role="status"]').text()).toBe('Showing 14 of 38 projects: written for work at ICJIA. The personal sections are hidden.')
     })
 
     it('shows only my own tools on Personal, the one in development still last', async () => {
       const w = await mountSuspended(IndexPage)
-      await w.find('#workshop input[value="personal"]').setValue(true)
+      await w.find('#show input[value="personal"]').setValue(true)
       expect(titles(w)).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
       expect(w.findAll('#workshop .bench .cab-title').map(t => t.text())).toEqual(['Tirunculus'])
-      expect(w.find('#workshop [role="status"]').text()).toBe('Showing 7 of 21 tools: my own projects, written out of curiosity.')
+      expect(w.find('#show [role="status"]').text()).toBe('Showing 24 of 38 projects: my own projects, written out of curiosity.')
     })
 
     // Every zone but the Workshop is personal: Work hides them, so nothing on the page
@@ -98,7 +101,7 @@ describe('index page', () => {
     it('hides every other zone on Work, and shows them whole on Personal and All', async () => {
       const w = await mountSuspended(IndexPage)
       const ids = () => w.findAll('main > section.zone').map(s => s.attributes('id'))
-      await w.find('#workshop input[value="work"]').setValue(true)
+      await w.find('#show input[value="work"]').setValue(true)
       expect(ids()).toEqual(['workshop'])
       expect(w.findAll('article.cab')).toHaveLength(14)
       expect(w.find('#workshop .count-n').text()).toBe('21')
@@ -106,14 +109,14 @@ describe('index page', () => {
       expect(w.text()).not.toContain('PulpFrame')
       expect(w.find('#workshop-h').exists()).toBe(true)
 
-      await w.find('#workshop input[value="personal"]').setValue(true)
+      await w.find('#show input[value="personal"]').setValue(true)
       expect(ids()).toEqual(zones.map(z => z.id))
       const others = zones.filter(z => z.id !== 'workshop').reduce((n, z) => n + z.items.length, 0)
       expect(w.findAll('article.cab')).toHaveLength(7 + others)
       expect(w.text()).toContain('KV103')
       expect(w.text()).toContain('PulpFrame')
 
-      await w.find('#workshop input[value="all"]').setValue(true)
+      await w.find('#show input[value="all"]').setValue(true)
       expect(w.findAll('article.cab')).toHaveLength(allItems.length)
     })
 
@@ -122,16 +125,16 @@ describe('index page', () => {
     it('goes back to All when the address asks for a section Work hides', async () => {
       const w = await mountSuspended(IndexPage)
       try {
-        await w.find('#workshop input[value="work"]').setValue(true)
+        await w.find('#show input[value="work"]').setValue(true)
         expect(w.find('#interactive-fiction').exists()).toBe(false)
         history.replaceState(history.state, '', '#interactive-fiction')
         window.dispatchEvent(new HashChangeEvent('hashchange'))
         await nextTick()
         expect(w.find('#interactive-fiction').exists()).toBe(true)
-        expect((w.find('#workshop input[value="all"]').element as HTMLInputElement).checked).toBe(true)
+        expect((w.find('#show input[value="all"]').element as HTMLInputElement).checked).toBe(true)
 
         history.replaceState(history.state, '', '#workshop')
-        await w.find('#workshop input[value="work"]').setValue(true)
+        await w.find('#show input[value="work"]').setValue(true)
         window.dispatchEvent(new HashChangeEvent('hashchange'))
         await nextTick()
         expect(w.find('#interactive-fiction').exists()).toBe(false)
@@ -143,9 +146,9 @@ describe('index page', () => {
 
     it('keeps the choice in the address, and All as the bare address', async () => {
       const w = await mountSuspended(IndexPage)
-      await w.find('#workshop input[value="work"]').setValue(true)
+      await w.find('#show input[value="work"]').setValue(true)
       expect(new URLSearchParams(window.location.search).get('show')).toBe('work')
-      await w.find('#workshop input[value="all"]').setValue(true)
+      await w.find('#show input[value="all"]').setValue(true)
       expect(new URLSearchParams(window.location.search).has('show')).toBe(false)
     })
 
