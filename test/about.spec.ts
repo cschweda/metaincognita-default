@@ -27,6 +27,12 @@ describe('/about', () => {
     expect(text).not.toMatch(/ALERTS|web designer|built websites and software for Illinois state government since 1997/)
   })
 
+  it('tells the State Fair launch, after the website it launched', async () => {
+    const text = (await open()).find('#taught').text().replace(/\s+/g, ' ')
+    expect(text).toContain('McGruff the Crime Dog')
+    expect(text.indexOf('Illinois State Fair')).toBeGreaterThan(text.indexOf('launched in 1998'))
+  })
+
   it('publishes an address to write to', () => {
     expect(email).toMatch(/^[^@\s]+@[^@\s]+$/)
   })
