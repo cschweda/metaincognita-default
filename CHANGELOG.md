@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: the site is now a portfolio
+- **The home page opens on a person**: Christopher Schweda, "I write code. And fiction."
+  "Built out of curiosity. Given away." now introduces the catalog, at `#projects`.
+- **The accessibility tools have a section of their own, first.** ICJIA Accessibility
+  Audit leads it with its figures; the Accessibility Portal, voicecap, axecap and
+  contrastcap follow. The Workshop keeps sixteen tools, and the catalog is still 38.
+- **The filter covers the catalog, not the accessibility section**: All 33, Work 9,
+  Personal 24.
+- **The top bar has three links**, Case studies, Projects and About, that work from every
+  page. The numbered section links moved down to the catalog.
+- **The site is called Metaincognita**, and has a new social card.
+
+### Added
+- **`/about`**: background, and the people who taught me.
+- **`/work` and eight case studies**, linked from the matching cards.
+- Each page has its own title, description, canonical address and structured data, and
+  `/llms.txt` lists them.
+
 ### Changed
 - **The filter counts the whole page.** All is every project (38) and Personal is my
   own across all six sections (24), not only the seven in The Workshop. Work is still

@@ -1,6 +1,6 @@
-![metaincognita — open-source simulations, tools and games](public/og-image.png)
+![Christopher Schweda, web developer and writer. I write code. And fiction.](public/og-image.png)
 
-# Metaincognita Workshop
+# Metaincognita
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-d4af37.svg)](LICENSE)
 &nbsp;![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)
@@ -9,59 +9,57 @@
 &nbsp;![pnpm](https://img.shields.io/badge/pnpm-10-F69220?logo=pnpm&logoColor=white)
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
-The landing page for the **Metaincognita Workshop**: the one place that gathers my
-open-source projects, **personal and work-related**. It began as a front door for a set
-of casino simulations. Those are still here, but they are now two of the page's six sections, and it
-covers everything I build and share, thirty-eight projects in all:
-
-| Section | Projects | What is in it |
-| --- | --- | --- |
-| **The Workshop** | 21 tools | Software I wrote for my own use and for work: accessibility auditing, writing, photographs, networking, files and everyday office work. Fourteen were written for work at ICJIA, the Illinois Criminal Justice Information Authority; seven are my own. |
-| **VogelTronics** | 3 exhibits | Playable homages to a completely fictional Illinois toy company, invented so the retro-toy recreations step on no one's trademarks. |
-| **Casino Table Games** | 4 simulations | Hold’em, blackjack, craps and roulette, rebuilt to show their math. |
-| **Casino Machines** | 4 simulations | Slots, video poker, pachinko and a crash game, on the same terms. |
-| **Interactive Fiction** | 1 suite | frotz, Inc.: browser tools for 1980s Infocom-style text adventures. |
-| **Retro Games, Tools, and Simulations** | 5 projects | A slot car simulator, a TRS-80 reverse-engineering toolkit, a comic book reader and a model railroad planner; a 1980s radio station simulator in development. |
-
-Everything is free and open source, with no sign-ups.
-
-**Looking for the work code only?**
-[`metaincognita.com/?show=work#workshop`](https://metaincognita.com/?show=work#workshop)
-opens The Workshop on the tools written for ICJIA;
-[`?show=personal#workshop`](https://metaincognita.com/?show=personal#workshop) shows my own.
+The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
+accessibility tools I built, eight case studies, and everything else I make and share,
+thirty-eight free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
-This repository is *only* the landing page. Each project is its own deployment (or npm
-package) and its own repository; the page links out to them. Eleven of the work tools live
-under [`github.com/ICJIA`](https://github.com/ICJIA); everything else lives under
+| Page | What it is |
+| --- | --- |
+| `/` | An introduction, the accessibility tools, three case studies, then the whole catalog |
+| `/work` | Eight case studies: six made at ICJIA, the Illinois Criminal Justice Information Authority, and two of my own |
+| `/about` | Background, the people who taught me, and how to get in touch |
+
+The home page numbers its sections 01 to 07:
+
+| Section | Projects | Link |
+| --- | --- | --- |
+| **Accessibility** | 5 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
+| **The Workshop** | 16 tools: nine written for work, seven my own | `metaincognita.com/#workshop` |
+| **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
+| **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
+| **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
+| **Interactive Fiction** | 1 suite, frotz, Inc.: browser tools for Infocom-style text adventures | `metaincognita.com/#interactive-fiction` |
+| **Retro Games, Tools, and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
+
+The catalog (sections 02 to 07) starts at `metaincognita.com/#projects`. Its filter can be
+linked too: `metaincognita.com/?show=work` shows the nine ICJIA tools in the Workshop and
+`?show=personal` shows my own. The accessibility section sits above the filter and always
+shows. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
+`#retro-games-and-tools`) still work, through `LEGACY_ANCHORS` in `app/data/catalog.ts`.
+
+This repository is *only* this site. Each project is its own deployment (or npm package)
+and its own repository. Eleven of the work tools live under
+[`github.com/ICJIA`](https://github.com/ICJIA); everything else lives under
 [`github.com/cschweda`](https://github.com/cschweda), including three more written for
 work (Omsett, v6blick and zoneblick).
 
 > **Not a gambling site.** The casino games are simulations: no real money, nothing to
 > win or lose. (Some games ship a scripted AI opponent, such as poker bots or a rival slot
-> car, but no app here calls an LLM. axecap, contrastcap, lightcap and viewcap are made
-> for coding agents to run; they call no model themselves.)
+> car, but no casino or retro game here calls an LLM. axecap, contrastcap, lightcap and
+> viewcap are made for coding agents to run; they call no model themselves.)
 
-The page runs in floor order: **The Workshop**, **VogelTronics**, **Casino Table Games**,
-**Casino Machines**, **Interactive Fiction** and **Retro Games, Tools, and Simulations**. The top navigation
-numbers them 01 to 06 and folds into a menu on narrow screens.
+## Editing the site
 
-Each section has a readable link, for sharing:
-
-| Section | Link |
-| --- | --- |
-| The Workshop | `metaincognita.com/#workshop` |
-| VogelTronics | `metaincognita.com/#vogeltronics` |
-| Casino Table Games | `metaincognita.com/#casino-table-games` |
-| Casino Machines | `metaincognita.com/#casino-machines` |
-| Interactive Fiction | `metaincognita.com/#interactive-fiction` |
-| Retro Games, Tools, and Simulations | `metaincognita.com/#retro-games-tools-and-simulations` |
-
-The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
-`#arcade`), and `#retro-games-and-tools` from before the retro section was renamed,
-still work: the page swaps them for the new ones on load
-(`LEGACY_ANCHORS` in `app/data/catalog.ts`).
+- **My email address, role and availability line:** `app/data/site.ts`. While `email` is
+  empty, every email link is left out.
+- **A case study:** its facts are in `app/data/caseStudies.ts`, its text is
+  `app/pages/work/<slug>.vue`. To add one, add both, plus its route in `nuxt.config.ts`.
+  If an ICJIA address ever goes away, delete that study's `live` and the matching `see`
+  link; the page is built to read well without them.
+- **Figures** (checks run, tests and so on) are typed in with the date they were counted.
+  They are never fetched.
 
 ## The collection
 

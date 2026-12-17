@@ -128,8 +128,7 @@ body {
 .copy tbody td { font-weight: 700; color: var(--color-paper); }
 /* links on lines of their own: room for a finger */
 .copy .see li { border-bottom: 1px solid var(--color-rule); }
-.copy .see a { display: block; padding: 12px 0; text-decoration: none; }
-.copy .see a:hover { text-decoration: underline; }
+.copy .see a { display: block; padding: 12px 0; }
 .copy .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 20px 0; border-block: 1px solid var(--color-rule); }
 .copy .figures strong { display: block; font-size: clamp(32px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.03em; }
 .copy .figures span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--color-mute); }

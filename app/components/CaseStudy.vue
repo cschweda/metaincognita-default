@@ -38,7 +38,7 @@ const bare = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '')
       <div class="col-span-12 lg:col-span-4">
         <dl class="facts">
           <div><dt>Role</dt><dd>{{ study.role }}</dd></div>
-          <div><dt>Made at</dt><dd>{{ study.madeAt }}</dd></div>
+          <div><dt>{{ study.group === 'work' ? 'Made at' : 'Kind' }}</dt><dd>{{ study.madeAt }}</dd></div>
           <div><dt>Started</dt><dd>{{ month(study.started) }}<template v-if="study.rebuilt">, rebuilt {{ month(study.rebuilt) }}</template></dd></div>
           <div><dt>Built with</dt><dd>{{ study.stack }}</dd></div>
           <div v-if="study.live"><dt>Live</dt><dd><a :href="study.live">{{ bare(study.live) }}</a></dd></div>

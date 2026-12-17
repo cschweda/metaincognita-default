@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
   padding: 12px 0;
 }
 
-a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--color-signal); }
+nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--color-signal); }
 
 /* the row: wide screens only */
 .row { display: none; }
