@@ -1,0 +1,210 @@
+<script setup lang="ts">
+import { SITE } from '~/data/site'
+import { allItems, projectUrl } from '~/data/catalog'
+
+usePageMeta({
+  path: '/about',
+  title: 'About Christopher Schweda',
+  description: 'Christopher Schweda is a web developer and writer. Accessibility, Nuxt and Vue sites, small open-source tools, documentation and teaching.',
+  type: 'profile'
+})
+
+useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(personJsonLd()) }] })
+
+/** A project with no case study links to its own site, at the catalog's address. */
+const site = (title: string) => projectUrl(allItems.find(i => i.title === title)!)
+
+const selected = [
+  { title: 'ICJIA Accessibility Audit', to: '/work/accessibility-audit', text: 'Upload a PDF, Word, PowerPoint or Excel file. Get a grade, and a list of what to fix. It has run more than 13,000 checks. Built at ICJIA.' },
+  { title: 'ICJIA Accessibility Portal', to: '/work/accessibility-faqs', text: 'More than 100 questions about accessibility law and practice, answered for people who have other jobs to do. Written and built at ICJIA.' },
+  { title: 'voicecap', to: '/work/voicecap', text: 'Runs a real screen reader through a whole website and keeps every word it says. Built at ICJIA.' },
+  { title: 'Adult Redeploy Illinois', to: '/work/adult-redeploy', text: 'A state website I started in 2019 and rebuilt in 2026, without changing how it looked. Built at ICJIA.' },
+  { title: 'VogelTronics', to: '/work/vogeltronics', text: 'A toy company that never existed. I wrote its history, then started building its toys. This is my MFA at work.' },
+  { title: 'W1913', to: '/work/w1913', text: 'Webster’s 1913 dictionary, rebuilt for writers. Find a word by its meaning, its rhythm or who used it best.' },
+  { title: 'Drafter', to: site('Drafter'), text: 'A free editor for screenplays and stage plays in plain text. The formatted pages build as you type.' },
+  { title: 'Fugløy', to: site('Fugløy'), text: 'A workbench for taking apart TRS-80 programs, the machine I learned on.' }
+]
+
+const timeline = [
+  { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.' },
+  { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102 in Canton, Missouri. A radio station simulator is in the works.' },
+  { when: 'School', text: 'Knox College, an MA in English from Iowa State, and an MFA in fiction from Michigan.' },
+  { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.' },
+  { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
+  { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
+  { when: '2007', text: 'Left to be production editor at DeVry University Press.' },
+  // Worded to be true before and after retirement.
+  { when: '2009', text: 'Returned to ICJIA as a web developer, responsible for more than 15 state websites and for making them accessible.' }
+]
+</script>
+
+<template>
+  <main class="wrap">
+    <header class="g12 head">
+      <h1 class="col-span-12 page-title">Christopher Schweda</h1>
+      <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy intro">
+        <p>
+          I’ve worked for Illinois state government since 1997, first as a technical writer and
+          then as a web developer, apart from nearly two years as production editor at a university press. I spent a little over a year
+          as acting head of my agency’s Information Systems Unit. Before all that, I was a
+          technical writer at Clift Communications in Chicago, where I wrote user documentation
+          for Motorola cell phones. I also have an MFA in fiction from the University of Michigan.
+        </p>
+        <p v-if="SITE.availability" class="availability"><strong>{{ SITE.availability }}</strong></p>
+        <p v-if="SITE.email"><a :href="`mailto:${SITE.email}`">{{ SITE.email }}</a></p>
+      </div>
+    </header>
+
+    <section id="taught" class="g12 part" aria-labelledby="taught-h">
+      <h2 id="taught-h" class="col-span-12 lg:col-span-4 part-title">The people who taught me</h2>
+      <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
+        <p>I learned to write for a living, and then to code for one, because a few people were sure I could.</p>
+        <p>
+          <strong>Susan Clift</strong> ran Clift Communications, the Chicago firm Motorola hired to
+          write its phone documentation. She was my boss, she was brilliant, and she was a big
+          booster of my writing. She was also the link between us and Motorola, which is how I came
+          to work with Rudy Krolopp.
+        </p>
+        <p>
+          <strong>Rudy Krolopp</strong> was Motorola’s director of industrial design. We worked
+          together on the documentation for the MicroTAC and the StarTAC. He was a nice, gentle man,
+          I learned a lot from him, and what I know about the DynaTAC, the phone that came before
+          them, I learned from his stories.
+        </p>
+        <p>
+          For the StarTAC, he wanted a manual that was breezy, almost jokey, and still accurate. One
+          Friday afternoon, exhausted, I wrote this:
+        </p>
+        <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
+        <p>Rudy loved it. It went into <a href="https://archive.org/details/manualsbase-id-60621">the manual</a>.</p>
+        <p>
+          In 1997, I joined the Illinois Criminal Justice Information Authority as a technical
+          writer and editor. My first boss there was Terrance Gough, who ran the Information
+          Systems Unit. I wrote the documentation for two of the Authority’s police systems, the
+          Police Information Management System (PIMS) and the Automated Law Enforcement
+          Communications System (ALECS), and traveled to police departments across the state with
+          several colleagues to teach officers how to use them.
+          Both are named in state law, in the
+          <a href="https://ilga.gov/Legislation/PublicActs/View/094-0896">Illinois Public Safety Agency Network Act</a>.
+        </p>
+        <p>
+          Then <strong>Candice Kane</strong>, who ran the agency, asked if I wanted to be its web
+          developer. I knew nothing about it. Literally nothing. She figured I was smart enough to
+          learn, and sent me to work with <strong>J. David Coldren</strong>, a former head of the
+          Authority, at his new office at the University of Illinois at Chicago. I went there every
+          day for two years. He taught me HTML, CSS, JavaScript, ColdFusion and PHP. The Authority
+          had a tiny site then, all text. Together we built its first full website,
+          <a href="https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/">launched in 1998</a>.
+        </p>
+        <p>
+          We launched it twice. The first time was in August 1998, at the Illinois State Fair in
+          Springfield, and everything went well until it started to rain. The tent flooded, and we had to shut off
+          all of our computers. Then the giant inflatable McGruff the Crime Dog collapsed, and fell
+          on the side of the tent where the computers were. A few weeks later, we launched it again
+          at one of the Authority’s quarterly meetings. That time, all went well.
+        </p>
+      </div>
+    </section>
+
+    <section class="g12 part" aria-labelledby="help-h">
+      <h2 id="help-h" class="col-span-12 lg:col-span-4 part-title">What I can help with</h2>
+      <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
+        <ul>
+          <li><strong>Accessibility.</strong> I check websites and documents against WCAG 2.1 AA, fix the websites, and explain what’s left in plain language.</li>
+          <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly Nuxt, Vue, Astro and Strapi.</li>
+          <li><strong>Small, useful tools.</strong> Software that does one job, asks for no account and keeps your files private.</li>
+          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the Motorola StarTAC, and taught web development, technical communication and writing at DeVry University for more than ten years.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="selected" class="g12 part" aria-labelledby="selected-h">
+      <h2 id="selected-h" class="col-span-12 lg:col-span-4 part-title">Selected work</h2>
+      <div class="col-span-12 lg:col-start-6 lg:col-span-7">
+        <ul class="rows">
+          <li v-for="s in selected" :key="s.title">
+            <h3><NuxtLink :to="s.to">{{ s.title }}</NuxtLink></h3>
+            <p>{{ s.text }}</p>
+          </li>
+        </ul>
+        <p class="on"><NuxtLink to="/work">All case studies</NuxtLink> <NuxtLink to="/#projects">All projects</NuxtLink></p>
+      </div>
+    </section>
+
+    <section class="g12 part" aria-labelledby="how-h">
+      <h2 id="how-h" class="col-span-12 lg:col-span-4 part-title">How I got here</h2>
+      <dl class="col-span-12 lg:col-start-6 lg:col-span-7 rows timeline">
+        <div v-for="t in timeline" :key="t.when">
+          <dt>{{ t.when }}</dt>
+          <dd>{{ t.text }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="g12 part" aria-labelledby="years-h">
+      <h2 id="years-h" class="col-span-12 lg:col-span-4 part-title">More than twenty-five years of web development</h2>
+      <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
+        <p>
+          I started with ColdFusion. The site we launched in 1998 ran on a content management system
+          that David Coldren and I wrote ourselves, front end and back, in what was then Allaire
+          ColdFusion, before Macromedia and then Adobe owned it. David was the visionary, and I was
+          the coder. The content lived in a database, Microsoft Access at first and then SQL Server.
+          You could change the design without touching the content, and the system could be upgraded. It was WordPress before WordPress, which
+          came out in 2003.
+        </p>
+        <p>
+          This was before GitHub. Agencies around the country called to ask how we did it, and we
+          always sent them the source code, on 3.5-inch floppies or USB keys. We did warn them that
+          it only ran on ColdFusion. We kept upgrading it, and used it for many years. The Authority
+          uses Strapi now.
+        </p>
+        <p>After ColdFusion came jQuery, then Vue and Nuxt, and now Astro. I learned them by using them on working government websites.</p>
+        <p>Moving old sites forward has taught me more than any one framework. The tools get replaced every few years. The content, the addresses and the people who rely on them stay, so that’s what I build around.</p>
+        <p>Every case study here has a section called “Under the hood,” for anyone who’d like to see how the work was done.</p>
+      </div>
+    </section>
+
+    <section class="g12 part" aria-labelledby="off-h">
+      <h2 id="off-h" class="col-span-12 lg:col-span-4 part-title">Off the clock</h2>
+      <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
+        <p>I write plays, stories and screenplays. I design wargames, and I build tools for text adventures. I like things that show you how they work, which is why the slot machines here publish their reel weights.</p>
+      </div>
+    </section>
+
+    <section class="g12 part" aria-labelledby="touch-h">
+      <h2 id="touch-h" class="col-span-12 lg:col-span-4 part-title">Get in touch</h2>
+      <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
+        <p>Have a project, a question or a TRS-80 story? Write to me.</p>
+        <ul class="see">
+          <li v-if="SITE.email"><a :href="`mailto:${SITE.email}`">{{ SITE.email }}</a></li>
+          <li><a :href="SITE.linkedin">LinkedIn</a></li>
+          <li><a :href="SITE.github">GitHub</a></li>
+        </ul>
+        <p><em>This is my own site. It doesn’t speak for ICJIA.</em></p>
+      </div>
+    </section>
+  </main>
+</template>
+
+<style scoped>
+.head { padding-top: clamp(64px, 9vw, 128px); }
+.intro { margin-top: clamp(32px, 5vw, 72px); font-size: clamp(20px, 1.8vw, 25px); line-height: 1.5; }
+
+.part { margin-top: clamp(72px, 8vw, 120px); padding-top: 20px; border-top: 1px solid var(--color-paper); row-gap: 24px; }
+.part-title { font-size: clamp(28px, 3vw, 44px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+
+.rows > * { padding: 18px 0; border-bottom: 1px solid var(--color-rule); }
+.rows > :first-child { padding-top: 4px; }
+.rows h3 { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.rows h3 a { display: inline-block; padding: 8px 0; }
+.rows h3 a { text-decoration: underline; text-decoration-color: var(--color-mute); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.rows h3 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.rows p, .rows dd { max-width: 38em; font-size: 18px; line-height: 1.55; color: var(--color-body); }
+
+.timeline > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; }
+.timeline dt { font-weight: 700; line-height: 1.75; color: var(--color-paper); }
+.timeline dd { margin: 0; }
+
+.on { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-size: 18px; }
+.on a { padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
+</style>

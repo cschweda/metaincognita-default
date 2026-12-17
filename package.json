@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "The landing page for all my open-source projects, personal and work-related: tools, interactive fiction, retro games, VogelTronics and casino simulations.",
+  "description": "Christopher Schweda builds accessible websites and small, useful tools. Accessibility work, case studies, and 38 free, open-source projects.",
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",

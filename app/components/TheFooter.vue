@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { SITE } from '~/data/site'
+
 const year = new Date().getFullYear()
 </script>
 
 <template>
   <footer class="wrap foot">
     <div class="g12 top">
-      <p class="col-span-12 md:col-span-6 claim">All open source. No sign-ups. Always free.</p>
+      <p class="col-span-12 md:col-span-6 made">Made by <NuxtLink to="/about">{{ SITE.name }}</NuxtLink>, {{ SITE.role }}</p>
       <div class="col-span-12 md:col-span-6 actions">
+        <a v-if="SITE.email" class="gh" :href="`mailto:${SITE.email}`">{{ SITE.email }}</a>
         <a
           class="gh"
           href="https://github.com/cschweda?tab=repositories"
@@ -18,7 +21,7 @@ const year = new Date().getFullYear()
 
     <div class="g12 small">
       <p class="col-span-12 md:col-span-6">
-        © {{ year }} metaincognita. In the works, one way or another, since a video poker
+        © {{ year }} {{ SITE.name }}. All open source, always free. In the works, one way or another, since a video poker
         game I wrote on a TRS-80 Model III — sometime in the 1980s, in BASIC.
       </p>
       <!--
@@ -46,7 +49,13 @@ const year = new Date().getFullYear()
   row-gap: 16px;
   align-items: center;
 }
-.claim { font-size: 15px; font-weight: 700; }
+.made { font-size: 15px; font-weight: 700; }
+.made a {
+  display: inline-block;
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;

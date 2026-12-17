@@ -1,9 +1,8 @@
 import { execFileSync } from 'node:child_process'
-import { SITE_DESCRIPTION as DESCRIPTION } from './app/utils/siteDescription'
+import { SITE_DESCRIPTION as DESCRIPTION, SITE_TITLE as TITLE } from './app/utils/siteDescription'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 const SITE_URL = 'https://metaincognita.com'
-const TITLE = 'Metaincognita Workshop'
 
 // When the page itself last changed, from git: a README edit or a rebuild of the same
 // code does not count. Without git history there is no date, rather than a wrong one.
@@ -40,29 +39,30 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       // inline so the first paint is dark even before any stylesheet arrives
       bodyAttrs: { style: 'background-color:#111111' },
+      // Fallbacks, for the 404 page. Each real page sets its own title, description,
+      // address and social tags through usePageMeta.
       title: TITLE,
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: DESCRIPTION },
         { name: 'theme-color', content: '#111111' },
-        { name: 'author', content: 'metaincognita' },
+        { name: 'author', content: 'Christopher Schweda' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: 'Metaincognita Workshop' },
+        { property: 'og:site_name', content: 'Metaincognita' },
         { property: 'og:title', content: TITLE },
         { property: 'og:description', content: DESCRIPTION },
-        { property: 'og:url', content: SITE_URL },
         { property: 'og:image', content: `${SITE_URL}/og-image.png` },
         { property: 'og:image:type', content: 'image/png' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: 'Metaincognita Workshop — open-source simulations, tools and games' },
+        { property: 'og:image:alt', content: 'Christopher Schweda, web developer and writer. I write code. And fiction.' },
         { property: 'og:locale', content: 'en_US' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: TITLE },
         { name: 'twitter:description', content: DESCRIPTION },
         { name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
-        { name: 'twitter:image:alt', content: 'Metaincognita Workshop — open-source simulations, tools and games' }
+        { name: 'twitter:image:alt', content: 'Christopher Schweda, web developer and writer. I write code. And fiction.' }
       ],
       // Inter Tight is self-hosted at build time by @nuxt/fonts (see `fonts` below
       // and app/assets/css/main.css @theme), so there is no external stylesheet to
@@ -72,8 +72,7 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
         // full-bleed square — iOS masks its own corners; without this, share
         // sheets and home screens fall back to a page screenshot
-        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
-        { rel: 'canonical', href: SITE_URL }
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
       ]
     }
   },
@@ -96,8 +95,8 @@ export default defineNuxtConfig({
     ignoredHostnames: ['localhost'],
     // The module's automatic pageview fires on every URL that boots the app,
     // including the 404 fallback — so vulnerability scanners probing paths like
-    // /mt/mt.cgi showed up as page views. The one real page records its own
-    // view instead (see app/pages/index.vue).
+    // /mt/mt.cgi showed up as page views. Each real page records its own
+    // view instead (see app/composables/usePageMeta.ts).
     autoPageviews: false
   },
 
@@ -108,8 +107,15 @@ export default defineNuxtConfig({
   nitro: {
     // emits a fully static site into ./dist for Netlify
     preset: 'netlify_static',
-    // nothing links to it, so the crawler would not find it
-    prerender: { routes: ['/llms.txt'] }
+    // Every page by name, so none depends on the crawler finding a link to it.
+    // A new case study is added here too (a test checks).
+    prerender: {
+      routes: [
+        '/', '/llms.txt', '/about', '/work',
+        '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
+        '/work/document-search', '/work/squish', '/work/vogeltronics', '/work/w1913'
+      ]
+    }
   },
 
   compatibilityDate: '2025-01-15'

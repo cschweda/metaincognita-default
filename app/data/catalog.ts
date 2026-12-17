@@ -87,6 +87,15 @@ export interface CatalogItem {
    * and llms.txt point at the repo instead. Drop it the day the site goes up.
    */
   notLive?: boolean
+  /**
+   * Figures that back a project's claims, drawn under its description. Only a
+   * `showcase` has room. Counted by hand on `evidenceAsOf`, never fetched.
+   */
+  evidence?: { figure: string, label: string }[]
+  /** The slug of its case study on this site: the card then links /work/<slug>. */
+  caseStudy?: string
+  /** The day the evidence was counted, as printed ("December 17, 2026"). */
+  evidenceAsOf?: string
   /** schema.org applicationCategory. Defaults to `GameApplication`. */
   category?: string
   /**
@@ -95,7 +104,7 @@ export interface CatalogItem {
    * SoftwareApplication. Everything else is a WebApplication.
    */
   runsOn?: string
-  /** Work or personal. Every Workshop tool carries one, and no other card does. */
+  /** Work or personal. Every Accessibility and Workshop tool carries one, and no other card does. */
   origin?: Origin
 }
 
@@ -105,7 +114,7 @@ export interface Zone {
    * given: it reads as the section's name. Renamed anchors stay reachable through
    * LEGACY_ANCHORS below.
    */
-  id: 'workshop' | 'vogeltronics' | 'casino-table-games' | 'casino-machines' | 'interactive-fiction' | 'retro-games-tools-and-simulations'
+  id: 'accessibility' | 'workshop' | 'vogeltronics' | 'casino-table-games' | 'casino-machines' | 'interactive-fiction' | 'retro-games-tools-and-simulations'
   /** The zone's name, shown above its title and in the page index. */
   sign: string
   /** Its label in the top navigation. */
@@ -123,28 +132,72 @@ export interface Zone {
 
 export const zones: Zone[] = [
   {
-    id: 'workshop',
-    sign: 'The Workshop',
-    nav: 'Workshop',
-    color: '#00d6ff',
-    title: 'Tools I built and use.',
-    titleAccent: 'Tools I built',
-    sub: 'Software I wrote for my own use and for work. Free, open source, no sign-ups, and your files stay yours.',
+    // First, and outside the page's filter: the work an employer should meet first.
+    // The lead card runs the whole row; the other four run two to a row.
+    id: 'accessibility',
+    sign: 'Accessibility',
+    nav: 'Accessibility',
+    color: '#5aa67d',
+    title: 'Accessibility tools, built to be checked.',
+    titleAccent: 'Accessibility tools',
+    sub: 'Five tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
     unit: 'tool',
     items: [
       {
-        title: 'aiden-portal',
-        description: 'A dashboard for my Fellow Aiden coffee brewer: a live trace of every brew, profiles and schedules, a brew log and a descale tally. It runs on my own machine and is reachable only over Tailscale; the demo runs on invented data.',
-        domain: 'aiden-portal.netlify.app',
-        repo: 'https://github.com/cschweda/aiden-portal',
-        icon: 'coffee',
-        accent: '#fbbf24',
-        badge: 'Tailscale only',
-        badgeNote: 'no public address',
-        span: 'shot',
-        shot: '/workshop/aiden-portal.webp',
+        title: 'ICJIA Accessibility Audit',
+        description: 'Free accessibility checker for PDF, Word, PowerPoint, and Excel: an instant WCAG 2.1 AA score with fix-it guidance for ADA Title II and Illinois IITAA.',
+        domain: 'audit.icjia.app',
+        caseStudy: 'accessibility-audit',
+        repo: 'https://github.com/ICJIA/file-accessibility-audit',
+        icon: 'scan-search',
+        accent: '#19c9b4',
+        badge: 'Instant score',
+        badgeNote: 'with fix-it guidance',
+        span: 'showcase',
+        shot: '/workshop/accessibility-audit.webp',
+        evidence: [
+          { figure: '13,180', label: 'checks run' },
+          { figure: '6,766', label: 'automated tests' },
+          { figure: '325', label: 'documents built to fool it' },
+          { figure: '68', label: 'of its own bugs, listed in public' }
+        ],
+        evidenceAsOf: 'December 17, 2026',
         category: 'UtilitiesApplication',
-        origin: 'personal'
+        origin: 'work'
+      },
+      {
+        // The ICJIA Accessibility Portal: a countdown to the ADA Title II deadline,
+        // with FAQs and guidance for Illinois state agencies. Sits beside the Audit.
+        title: 'ICJIA Accessibility Portal',
+        description: 'Countdown to the WCAG 2.1 AA deadline (April 26, 2027, extended from April 24, 2026), with resources, FAQs and guidance for Illinois state agencies on digital accessibility and ADA Title II.',
+        domain: 'accessibility.icjia.app',
+        caseStudy: 'accessibility-faqs',
+        repo: 'https://github.com/ICJIA/icjia-accessibility-portal',
+        icon: 'accessibility',
+        accent: '#a47bff',
+        badge: 'Deadline countdown',
+        badgeNote: 'FAQs and guidance',
+        span: 'shot',
+        shot: '/workshop/accessibility-portal.webp',
+        category: 'ReferenceApplication',
+        origin: 'work'
+      },
+      {
+        // Written for ICJIA: it drives NVDA through a site's pages on a Windows PC and
+        // keeps what it says. The card links the site built from the shared reports.
+        title: 'voicecap',
+        description: 'A real screen reader, NVDA, reads each page of a website the way a blind visitor would, and voicecap saves every word it says as plain-text transcripts. Code checkers test the markup; this is the other half of an accessibility review, how the page sounds.',
+        domain: 'voicecap.icjia.app',
+        caseStudy: 'voicecap',
+        repo: 'https://github.com/ICJIA/voicecap',
+        icon: 'audio-lines',
+        accent: '#f6b73c',
+        badge: 'Screen reader audits',
+        badgeNote: 'every word NVDA says',
+        span: 'shot',
+        shot: '/workshop/voicecap.webp',
+        category: 'DeveloperApplication',
+        origin: 'work'
       },
       {
         // Written for ICJIA: an MCP server and command-line tool. It has no site of its
@@ -179,6 +232,32 @@ export const zones: Zone[] = [
         category: 'DeveloperApplication',
         runsOn: 'macOS, Linux',
         origin: 'work'
+      }
+    ]
+  },
+  {
+    id: 'workshop',
+    sign: 'The Workshop',
+    nav: 'Workshop',
+    color: '#00d6ff',
+    title: 'Tools I built and use.',
+    titleAccent: 'Tools I built',
+    sub: 'Software I wrote for my own use and for work. Free, open source, no sign-ups, and your files stay yours.',
+    unit: 'tool',
+    items: [
+      {
+        title: 'aiden-portal',
+        description: 'A dashboard for my Fellow Aiden coffee brewer: a live trace of every brew, profiles and schedules, a brew log and a descale tally. It runs on my own machine and is reachable only over Tailscale; the demo runs on invented data.',
+        domain: 'aiden-portal.netlify.app',
+        repo: 'https://github.com/cschweda/aiden-portal',
+        icon: 'coffee',
+        accent: '#fbbf24',
+        badge: 'Tailscale only',
+        badgeNote: 'no public address',
+        span: 'shot',
+        shot: '/workshop/aiden-portal.webp',
+        category: 'UtilitiesApplication',
+        origin: 'personal'
       },
       {
         title: 'Drafter',
@@ -207,36 +286,6 @@ export const zones: Zone[] = [
         shot: '/workshop/fotobogen.webp',
         category: 'MultimediaApplication',
         origin: 'personal'
-      },
-      {
-        title: 'ICJIA Accessibility Audit',
-        description: 'Free accessibility checker for PDF, Word, PowerPoint, and Excel: an instant WCAG 2.1 AA score with fix-it guidance for ADA Title II and Illinois IITAA.',
-        domain: 'audit.icjia.app',
-        repo: 'https://github.com/ICJIA/file-accessibility-audit',
-        icon: 'scan-search',
-        accent: '#19c9b4',
-        badge: 'Instant score',
-        badgeNote: 'with fix-it guidance',
-        span: 'shot',
-        shot: '/workshop/accessibility-audit.webp',
-        category: 'UtilitiesApplication',
-        origin: 'work'
-      },
-      {
-        // The ICJIA Accessibility Portal: a countdown to the ADA Title II deadline,
-        // with FAQs and guidance for Illinois state agencies. Sits beside the Audit.
-        title: 'ICJIA Accessibility Portal',
-        description: 'Countdown to the WCAG 2.1 AA deadline (April 26, 2027, extended from April 24, 2026), with resources, FAQs and guidance for Illinois state agencies on digital accessibility and ADA Title II.',
-        domain: 'accessibility.icjia.app',
-        repo: 'https://github.com/ICJIA/icjia-accessibility-portal',
-        icon: 'accessibility',
-        accent: '#a47bff',
-        badge: 'Deadline countdown',
-        badgeNote: 'FAQs and guidance',
-        span: 'shot',
-        shot: '/workshop/accessibility-portal.webp',
-        category: 'ReferenceApplication',
-        origin: 'work'
       },
       {
         title: 'ICJIA Markdown Editor 2.0',
@@ -330,6 +379,7 @@ export const zones: Zone[] = [
         title: 'Squish',
         description: 'Privacy-focused image compression for writers and developers. Compress images instantly in your browser with real-time preview. No uploads required.',
         domain: 'squish.icjia.app',
+        caseStudy: 'squish',
         repo: 'https://github.com/ICJIA/icjia-squish-2026',
         icon: 'shrink',
         accent: '#8be36a',
@@ -390,26 +440,11 @@ export const zones: Zone[] = [
         origin: 'work'
       },
       {
-        // Written for ICJIA: it drives NVDA through a site's pages on a Windows PC and
-        // keeps what it says. The card links the site built from the shared reports.
-        title: 'voicecap',
-        description: 'A real screen reader, NVDA, reads each page of a website the way a blind visitor would, and voicecap saves every word it says as plain-text transcripts. Code checkers test the markup; this is the other half of an accessibility review, how the page sounds.',
-        domain: 'voicecap.icjia.app',
-        repo: 'https://github.com/ICJIA/voicecap',
-        icon: 'audio-lines',
-        accent: '#f6b73c',
-        badge: 'Screen reader audits',
-        badgeNote: 'every word NVDA says',
-        span: 'shot',
-        shot: '/workshop/voicecap.webp',
-        category: 'DeveloperApplication',
-        origin: 'work'
-      },
-      {
         // The badge rule bans digits, so the year stays in the title and description.
         title: 'W1913',
         description: 'Webster’s Revised Unabridged Dictionary of 1913, read the way a writer reads it: more than a hundred thousand words, parsed from the public-domain text.',
         domain: 'w1913.com',
+        caseStudy: 'w1913',
         repo: 'https://github.com/cschweda/w1913',
         icon: 'book-a',
         accent: '#ff3b30',
@@ -475,6 +510,7 @@ export const zones: Zone[] = [
         title: 'VogelTronics: The Whole Story',
         description: 'The magazine-style corporate history — Elk Grove Village, 1961, to the crash of 1983, forever in the wrong place at the wrong time.',
         domain: 'vogeltronics.com',
+        caseStudy: 'vogeltronics',
         repo: 'https://github.com/cschweda/vogeltronics-history',
         icon: 'factory',
         accent: '#ff4436',
@@ -776,3 +812,6 @@ export const projectUrl = (item: CatalogItem) =>
 
 /** Every item on the floor, in floor order. Drives the JSON-LD ItemList. */
 export const allItems: CatalogItem[] = zones.flatMap(z => z.items)
+
+/** What the page's filter covers: everything outside the Accessibility section, which always shows. */
+export const filterableItems: CatalogItem[] = zones.filter(z => z.id !== 'accessibility').flatMap(z => z.items)

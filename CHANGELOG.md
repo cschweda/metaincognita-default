@@ -7,12 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: the site is now a portfolio
+- **The home page opens on a person**: Christopher Schweda, "I write code. And fiction."
+  "Built out of curiosity. Given away." now introduces the catalog, at `#projects`.
+- **The accessibility tools have a section of their own, first.** ICJIA Accessibility
+  Audit leads it with its figures; the Accessibility Portal, voicecap, axecap and
+  contrastcap follow. The Workshop keeps sixteen tools, and the catalog is still 38.
+- **The filter covers the catalog, not the accessibility section**: All 33, Work 9,
+  Personal 24.
+- **The top bar has three links**, Case studies, Projects and About, that work from every
+  page. The numbered section links moved down to the catalog.
+- **The site is called Metaincognita**, and has a new social card.
+
+### Added
+- **`/about`**: background, and the people who taught me.
+- **A "page not found" page** in the site's own design, and a phone menu that shows its
+  links without JavaScript.
+- **Changing page is announced to screen readers**, and focus moves to the new page.
+- **`/work` and eight case studies**, linked from the matching cards.
+- Each page has its own title, description, canonical address and structured data, and
+  `/llms.txt` lists them.
+
 ### Changed
-- **The filter counts the whole page.** All is every project (38) and Personal is my
-  own across all six sections (24), not only the seven in The Workshop. Work is still
-  the fourteen ICJIA tools. The line beside it now says projects, not tools.
-- **The filter sits above the sections**, between the opening and The Workshop, not
-  inside The Workshop: it filters the whole page.
 - **PulpFrame is live** at `pulpframe.com`. Its card leaves the In development group
   for the finished run in Retro Games, Tools, and Simulations, and links the site.
   KV103 is the one project there still in development. The card carries PulpFrame's
@@ -24,14 +40,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Work shows only the work.** Choosing Work in The Workshop's filter now hides every
   other section (VogelTronics, the casino, interactive fiction, the retro games), since
   they are all personal; only the ICJIA tools remain. All and Personal show them as
-  before. A link to a hidden section, from the top bar or an old anchor, switches the
+  before. A link to a hidden section, from an in-page link or an old anchor, switches the
   filter back to All so the section is there to land on.
-- **The top bar follows the filter.** Under Work it links only The Workshop; the links
-  to the personal sections come back on All and Personal.
-- **The README describes the site as it is now:** a workshop landing page for all of my
-  projects, personal and work-related, with a summary of the six sections up front.
-  The meta, Open Graph and Twitter descriptions, the structured data and
-  package.json say the same, in 154 characters (it was 185).
 - **The structured data is one JSON-LD block per node**, not one `@graph`, so readers
   that look only at the top level of a block find the dates.
 
