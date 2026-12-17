@@ -34,6 +34,14 @@ describe('/about', () => {
     expect(text.indexOf('Illinois State Fair')).toBeGreaterThan(text.indexOf('launched in 1998'))
   })
 
+  it('tells how we wrote our own content management system', async () => {
+    const text = (await open()).find('[aria-labelledby="years-h"]').text().replace(/\s+/g, ' ')
+    expect(text).toContain('a content management system we wrote ourselves')
+    expect(text).toContain('It was WordPress before WordPress, which came out in 2003.')
+    expect(text).toContain('it only ran on ColdFusion')
+    expect(text).toContain('The Authority uses Strapi now')
+  })
+
   it('publishes an address to write to', () => {
     expect(email).toMatch(/^[^@\s]+@[^@\s]+$/)
   })

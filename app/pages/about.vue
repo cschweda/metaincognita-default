@@ -144,7 +144,18 @@ const timeline = [
     <section class="g12 part" aria-labelledby="years-h">
       <h2 id="years-h" class="col-span-12 lg:col-span-4 part-title">More than twenty-five years of web development</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
-        <p>I started with ColdFusion. Then came jQuery, then Vue and Nuxt, and now Astro. I learned them by using them on working government websites.</p>
+        <p>
+          I started with ColdFusion. The site we launched in 1998 ran on a content management system
+          we wrote ourselves. The content lived in a database, you could change the design without
+          touching it, and the system could be upgraded. It was WordPress before WordPress, which
+          came out in 2003.
+        </p>
+        <p>
+          Agencies around the country asked us for the source code. We always gave it to them, and
+          told them it only ran on ColdFusion. We kept upgrading it, and used it for many years. The
+          Authority uses Strapi now.
+        </p>
+        <p>After ColdFusion came jQuery, then Vue and Nuxt, and now Astro. I learned them by using them on working government websites.</p>
         <p>Moving old sites forward has taught me more than any one framework. The tools get replaced every few years. The content, the addresses and the people who rely on them stay, so that’s what I build around.</p>
         <p>Every case study here has a section called “Under the hood,” for anyone who’d like to see how the work was done.</p>
       </div>
