@@ -58,6 +58,7 @@ describe('/about', () => {
     expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
     const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
     expect(hrefs).toEqual([
+      '/startac',
       '/startac.pdf',
       'https://ilga.gov/Legislation/PublicActs/View/094-0896',
       'https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/'

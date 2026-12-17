@@ -21,8 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The site is called Metaincognita**, and has a new social card.
 
 ### Added
-- **`/about`**: background, and the people who taught me, with the original StarTAC
-  manual as a PDF (`/startac.pdf`).
+- **`/about`**: background, and the people who taught me.
+- **`/startac`**: the opening pages of the 1997 StarTAC manual, as pictures and as text,
+  with the whole manual as a PDF (`/startac.pdf`).
 - **A "page not found" page** in the site's own design, and a phone menu that shows its
   links without JavaScript.
 - **Changing page is announced to screen readers**, and focus moves to the new page.

@@ -273,6 +273,7 @@ app/
   pages/
     index.vue          # the home page
     about.vue
+    startac.vue        # the StarTAC manual's opening pages, as pictures and as text
     work/              # the case study index, and one page per study
 server/
   routes/llms.txt.ts   # /llms.txt, prerendered to a static file
