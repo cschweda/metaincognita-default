@@ -30,6 +30,7 @@ describe('/about', () => {
   it('tells the State Fair launch, after the website it launched', async () => {
     const text = (await open()).find('#taught').text().replace(/\s+/g, ' ')
     expect(text).toContain('McGruff the Crime Dog')
+    expect(text).toContain('in August 1998, at the Illinois State Fair in Springfield')
     expect(text.indexOf('Illinois State Fair')).toBeGreaterThan(text.indexOf('launched in 1998'))
   })
 

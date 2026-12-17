@@ -97,8 +97,8 @@ const timeline = [
           <a href="https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/">launched in 1998</a>.
         </p>
         <p>
-          We launched it twice. The first time was at the Illinois State Fair in Springfield, and
-          everything went well until it started to rain. The tent flooded, and we had to shut off
+          We launched it twice. The first time was in August 1998, at the Illinois State Fair in
+          Springfield, and everything went well until it started to rain. The tent flooded, and we had to shut off
           all of our computers. Then the giant inflatable McGruff the Crime Dog collapsed, and fell
           on the side of the tent where the computers were. A few weeks later, we launched it again
           at one of the Authority’s quarterly meetings. That time, all went well.
