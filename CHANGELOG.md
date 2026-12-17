@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **`/about`**: background, and the people who taught me.
+- **A "page not found" page** in the site's own design, and a phone menu that shows its
+  links without JavaScript.
 - **Changing page is announced to screen readers**, and focus moves to the new page.
 - **`/work` and eight case studies**, linked from the matching cards.
 - Each page has its own title, description, canonical address and structured data, and

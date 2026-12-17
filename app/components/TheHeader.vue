@@ -7,6 +7,11 @@ const LINKS = [
   { to: '/about', label: 'About' }
 ]
 
+// Without JavaScript the button can do nothing, so a phone gets the links outright.
+useHead({
+  noscript: [{ innerHTML: '<style>@media (max-width: 639px) { #site-menu { display: block !important } .menu-btn { display: none !important } .site-header { position: static !important } }</style>' }]
+})
+
 const route = useRoute()
 // a prerendered folder can be served with a trailing slash
 const path = computed(() => route.path.replace(/(.)\/$/, '$1'))

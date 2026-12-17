@@ -36,7 +36,8 @@ describe('/about', () => {
 
   it('tells how we wrote our own content management system', async () => {
     const text = (await open()).find('[aria-labelledby="years-h"]').text().replace(/\s+/g, ' ')
-    expect(text).toContain('a content management system we wrote ourselves')
+    expect(text).toContain('David was the visionary, and I was the coder.')
+    expect(text).toContain('Allaire ColdFusion')
     expect(text).toContain('It was WordPress before WordPress, which came out in 2003.')
     expect(text).toContain('it only ran on ColdFusion')
     expect(text).toContain('This was before GitHub')

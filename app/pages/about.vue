@@ -146,7 +146,9 @@ const timeline = [
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>
           I started with ColdFusion. The site we launched in 1998 ran on a content management system
-          we wrote ourselves. The content lived in a database, you could change the design without
+          that David Coldren and I wrote ourselves, front end and back, in what was then Allaire
+          ColdFusion, before Macromedia and then Adobe owned it. David was the visionary, and I was
+          the coder. The content lived in a database, you could change the design without
           touching it, and the system could be upgraded. It was WordPress before WordPress, which
           came out in 2003.
         </p>
