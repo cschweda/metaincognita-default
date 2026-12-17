@@ -1,7 +1,11 @@
 import pkg from '../package.json'
 import { describe, it, expect } from 'vitest'
 import { allItems } from '~/data/catalog'
-import { buildJsonLd } from '~/utils/jsonLd'
+import { caseStudies } from '~/data/caseStudies'
+import { SITE } from '~/data/site'
+import { articleJsonLd, buildJsonLd, personJsonLd } from '~/utils/jsonLd'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 
 describe('structured data (JSON-LD)', () => {
   const jsonLd = buildJsonLd(allItems)
@@ -164,5 +168,38 @@ describe('structured data (JSON-LD)', () => {
     const itemList = jsonLd['@graph'].find((node: any) => node['@type'] === 'ItemList')
     // This will fail if someone adds an app to catalog.ts without adding to itemListElement
     expect(itemList.itemListElement.length).toBe(allItems.length)
+  })
+})
+
+describe('the person and the case studies', () => {
+  it('describes the About page as a profile of a person, without publishing an empty address', () => {
+    const page = personJsonLd()
+    expect(page['@type']).toBe('ProfilePage')
+    expect(page.url).toBe('https://metaincognita.com/about')
+    expect(page.mainEntity).toMatchObject({
+      '@type': 'Person', '@id': 'https://metaincognita.com/about#person', name: 'Christopher Schweda',
+      sameAs: [SITE.github, SITE.linkedin]
+    })
+    expect(JSON.stringify(page)).not.toMatch(/Motorola|DynaTAC|""/)
+  })
+
+  it('describes each case study as an article by that person', () => {
+    for (const s of caseStudies) {
+      expect(articleJsonLd(s)).toMatchObject({
+        '@type': 'Article', headline: s.title, url: `https://metaincognita.com/work/${s.slug}`,
+        author: { '@type': 'Person', name: 'Christopher Schweda', url: 'https://metaincognita.com/about' }
+      })
+    }
+  })
+
+  it('says VogelTronics is fiction, and passes off none of it as fact', () => {
+    const json = JSON.stringify(articleJsonLd(caseStudies.find(s => s.slug === 'vogeltronics')!))
+    expect(json).toContain('"genre":"Fiction"')
+    expect(json).not.toMatch(/Walter|1961|1984|Whirlwind|Larry|Oracle|Organization/)
+  })
+
+  it('prerenders every page', () => {
+    const config = readFileSync(resolve(__dirname, '../nuxt.config.ts'), 'utf8')
+    for (const route of ['/about', '/work', ...caseStudies.map(s => `/work/${s.slug}`)]) expect(config, route).toContain(`'${route}'`)
   })
 })

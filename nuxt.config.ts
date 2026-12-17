@@ -107,8 +107,15 @@ export default defineNuxtConfig({
   nitro: {
     // emits a fully static site into ./dist for Netlify
     preset: 'netlify_static',
-    // nothing links to it, so the crawler would not find it
-    prerender: { routes: ['/llms.txt'] }
+    // Every page by name, so none depends on the crawler finding a link to it.
+    // A new case study is added here too (a test checks).
+    prerender: {
+      routes: [
+        '/', '/llms.txt', '/about', '/work',
+        '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
+        '/work/document-search', '/work/squish', '/work/vogeltronics', '/work/w1913'
+      ]
+    }
   },
 
   compatibilityDate: '2025-01-15'

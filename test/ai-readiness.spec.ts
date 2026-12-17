@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { zones, allItems, projectUrl } from '~/data/catalog'
+import { caseStudies } from '~/data/caseStudies'
 import { SITE_DESCRIPTION } from '~/utils/siteDescription'
 import { buildJsonLd, jsonLdBlocks } from '~/utils/jsonLd'
 import { buildLlmsTxt } from '~/utils/llmsTxt'
@@ -44,13 +45,20 @@ describe('llms.txt', () => {
 
   it('has a heading per section, in page order', () => {
     expect(lines.filter(l => l.startsWith('## ')).map(l => l.slice(3))).toEqual([
+      'About', 'Case studies',
       'Accessibility', 'The Workshop', 'VogelTronics', 'Casino Table Games', 'Casino Machines',
       'Interactive Fiction', 'Retro Games, Tools, and Simulations'
     ])
   })
 
+  it('links the About page and every case study', () => {
+    expect(lines.filter(l => l.includes('](https://metaincognita.com/')).map(l => l.match(/\]\((.+?)\)/)![1])).toEqual([
+      'https://metaincognita.com/about', ...caseStudies.map(s => `https://metaincognita.com/work/${s.slug}`)
+    ])
+  })
+
   it('links every project once', () => {
-    const links = lines.filter(l => l.startsWith('- ['))
+    const links = lines.filter(l => l.startsWith('- [') && !l.includes('](https://metaincognita.com/'))
     expect(links).toHaveLength(38)
     for (const item of allItems) {
       expect(links.filter(l => l.startsWith(`- [${item.title}](${projectUrl(item)}): `)), item.title).toHaveLength(1)
@@ -61,7 +69,7 @@ describe('llms.txt', () => {
     const [full, bare] = buildLlmsTxt([{ ...zones[0]!, items: [
       { ...allItems[0]!, title: 'A', domain: 'a.com', description: 'Does A.', repo: 'https://g.com/a', origin: 'work', status: 'In development' },
       { ...allItems[0]!, title: 'B', domain: 'b.com', description: 'Does B.', repo: undefined, origin: undefined, status: undefined }
-    ] }]).split('\n').filter(l => l.startsWith('- ['))
+    ] }]).split('\n').filter(l => l.startsWith('- [') && !l.includes('](https://metaincognita.com/'))
     expect(full).toBe('- [A](https://a.com): Does A. Written for work at ICJIA. In development. Source: https://g.com/a')
     expect(bare).toBe('- [B](https://b.com): Does B.')
   })
@@ -69,7 +77,7 @@ describe('llms.txt', () => {
   it('links a project whose site is not live yet to its source, and says so', () => {
     const [line] = buildLlmsTxt([{ ...zones[0]!, items: [
       { ...allItems[0]!, title: 'C', domain: 'c.com', description: 'Does C.', repo: 'https://g.com/c', origin: undefined, status: undefined, notLive: true }
-    ] }]).split('\n').filter(l => l.startsWith('- ['))
+    ] }]).split('\n').filter(l => l.startsWith('- [') && !l.includes('](https://metaincognita.com/'))
     expect(line).toBe('- [C](https://g.com/c): Does C. Its site, c.com, is not live yet. Source: https://g.com/c')
   })
 

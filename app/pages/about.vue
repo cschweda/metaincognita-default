@@ -9,6 +9,8 @@ usePageMeta({
   type: 'profile'
 })
 
+useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(personJsonLd()) }] })
+
 /** A project with no case study links to its own site, at the catalog's address. */
 const site = (title: string) => projectUrl(allItems.find(i => i.title === title)!)
 

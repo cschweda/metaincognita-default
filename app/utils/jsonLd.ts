@@ -1,7 +1,9 @@
 import { projectUrl, type CatalogItem } from '~/data/catalog'
+import type { CaseStudy } from '~/data/caseStudies'
+import { SITE as ME } from '~/data/site'
 import { SITE_DESCRIPTION } from './siteDescription'
 
-const SITE = 'https://metaincognita.com'
+const SITE = ME.url
 
 /** When the landing page first went up (the first commit of the Nuxt site). */
 const PUBLISHED = '2026-06-14'
@@ -54,4 +56,41 @@ export function buildJsonLd(items: CatalogItem[], modified?: string) {
 export function jsonLdBlocks(items: CatalogItem[], modified?: string) {
   const { '@context': context, '@graph': nodes } = buildJsonLd(items, modified)
   return nodes.map(node => JSON.stringify({ '@context': context, ...node }))
+}
+
+/** The About page: a profile of one person. Only what the page itself says. */
+export function personJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${SITE}/about`,
+    name: `About ${ME.name}`,
+    inLanguage: 'en',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${SITE}/about#person`,
+      name: ME.name,
+      description: 'Web developer and writer',
+      url: `${SITE}/about`,
+      sameAs: [ME.github, ME.linkedin],
+      knowsAbout: ['Web accessibility', 'WCAG 2.1', 'Web development', 'Technical writing', 'Fiction']
+    }
+  }
+}
+
+/** A case study: an article about a project. VogelTronics is named as the fiction it is. */
+export function articleJsonLd(study: CaseStudy) {
+  const url = `${SITE}/work/${study.slug}`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: study.title,
+    description: study.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'en',
+    author: { '@type': 'Person', '@id': `${SITE}/about#person`, name: ME.name, url: `${SITE}/about` },
+    ...(study.image ? { image: SITE + study.image.src } : {}),
+    about: { '@type': 'CreativeWork', name: study.project, ...(study.slug === 'vogeltronics' ? { genre: 'Fiction' } : {}) }
+  }
 }

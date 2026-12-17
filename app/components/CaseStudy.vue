@@ -18,6 +18,8 @@ usePageMeta({
   type: 'article'
 })
 
+useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(articleJsonLd(study)) }] })
+
 const date = (iso: string, options: Intl.DateTimeFormatOptions) =>
   new Date(`${iso.length === 7 ? `${iso}-01` : iso}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...options })
 const month = (iso: string) => date(iso, { month: 'long', year: 'numeric' })
