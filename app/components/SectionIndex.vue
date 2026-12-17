@@ -2,11 +2,10 @@
 import { zones } from '~/data/catalog'
 
 // The catalog's sections by number. Bare hashes on purpose: this is only ever on the
-// page that has the sections, and a native jump keeps ?show= in the address.
-const origin = useOrigin()
-const links = computed(() => zones
+// page that has the sections.
+const links = zones
   .map((z, i) => ({ id: z.id, label: z.nav, n: String(i + 1).padStart(2, '0') }))
-  .filter(l => l.id !== 'accessibility' && (origin.value !== 'work' || l.id === 'workshop')))
+  .filter(l => l.id !== 'accessibility')
 </script>
 
 <template>

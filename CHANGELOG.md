@@ -13,8 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The accessibility tools have a section of their own, first.** ICJIA Accessibility
   Audit leads it with its figures; the Accessibility Portal, voicecap, axecap and
   contrastcap follow. The Workshop keeps sixteen tools, and the catalog is still 38.
-- **The filter covers the catalog, not the accessibility section**: All 33, Work 9,
-  Personal 24.
+- **The All / Work / Personal filter is gone, and everything shows.** The Workshop is
+  split under two headings instead: "For work, at ICJIA" (9 tools) and "On my own" (7),
+  at `#workshop-work` and `#workshop-personal`. Old `?show=` links open the whole page.
 - **The top bar has three links**, Case studies, Projects and About, that work from every
   page. The numbered section links moved down to the catalog.
 - **The site is called Metaincognita**, and has a new social card.
