@@ -1,0 +1,98 @@
+import { describe, it, expect, afterEach } from 'vitest'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import About from '~/pages/about.vue'
+import { SITE } from '~/data/site'
+import { allItems, projectUrl } from '~/data/catalog'
+
+const open = () => mountSuspended(About, { route: '/about' })
+const email = SITE.email
+afterEach(() => { SITE.email = email; SITE.availability = '' })
+
+describe('/about', () => {
+  it('has one h1 and headings in order', async () => {
+    const w = await open()
+    expect(w.findAll('h1').map(h => h.text())).toEqual(['Christopher Schweda'])
+    const levels = w.findAll('h1, h2, h3').map(h => Number(h.element.tagName[1]))
+    levels.forEach((l, i) => { if (i) expect(l - levels[i - 1]!).toBeLessThanOrEqual(1) })
+    expect(w.findAll('h2').map(h => h.text())[0]).toBe('The people who taught me')
+  })
+
+  it('tells the ICJIA story in order: technical writer first, web developer later', async () => {
+    const text = (await open()).text().replace(/\s+/g, ' ')
+    expect(text).toContain('Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor')
+    expect(text).toContain('Police Information Management System (PIMS)')
+    expect(text).toContain('a little over a year as acting head of my agency’s Information Systems Unit')
+    expect(text).toContain('acting associate director of the Information Systems Unit')
+    expect(text).toContain('Automated Law Enforcement Communications System (ALECS)')
+    expect(text).not.toMatch(/ALERTS|web designer|built websites and software for Illinois state government since 1997/)
+  })
+
+  it('tells the State Fair launch, after the website it launched', async () => {
+    const text = (await open()).find('#taught').text().replace(/\s+/g, ' ')
+    expect(text).toContain('McGruff the Crime Dog')
+    expect(text).toContain('in August 1998, at the Illinois State Fair in Springfield')
+    expect(text.indexOf('Illinois State Fair')).toBeGreaterThan(text.indexOf('launched in 1998'))
+  })
+
+  it('tells how we wrote our own content management system', async () => {
+    const text = (await open()).find('[aria-labelledby="years-h"]').text().replace(/\s+/g, ' ')
+    expect(text).toContain('David was the visionary, and I was the coder.')
+    expect(text).toContain('Allaire ColdFusion')
+    expect(text).toContain('Microsoft Access at first and then SQL Server')
+    expect(text).toContain('It was WordPress before WordPress, which came out in 2003.')
+    expect(text).toContain('it only ran on ColdFusion')
+    expect(text).toContain('This was before GitHub')
+    expect(text).toContain('on 3.5-inch floppies or USB keys')
+    expect(text).toContain('The Authority uses Strapi now')
+  })
+
+  it('publishes an address to write to', () => {
+    expect(email).toMatch(/^[^@\s]+@[^@\s]+$/)
+  })
+
+  it('credits the four people who taught me, and quotes the StarTAC manual', async () => {
+    const w = await open()
+    const names = w.findAll('#taught strong').map(s => s.text())
+    expect(names).toEqual(['Susan Clift', 'Rudy Krolopp', 'Candice Kane', 'J. David Coldren'])
+    expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
+    const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
+    expect(hrefs).toEqual([
+      'https://archive.org/details/manualsbase-id-60621',
+      'https://ilga.gov/Legislation/PublicActs/View/094-0896',
+      'https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/'
+    ])
+  })
+
+  // Facts an employer could check: see the design's anti-goals.
+  it('claims nothing it should not', async () => {
+    const text = (await open()).text()
+    expect(text).toContain('technical writer at Clift Communications')
+    expect(text).toContain('first full website')
+    expect(text).not.toMatch(/enterprise-grade|first website/i)
+    expect(text.match(/DynaTAC/g)).toHaveLength(1)
+    expect(text).toContain('what I know about the DynaTAC')
+    expect(text).toContain('It doesn’t speak for ICJIA.')
+  })
+
+  it('links each project to its case study, or to its address in the catalog', async () => {
+    const w = await open()
+    expect(w.findAll('#selected h3 a').map(a => a.attributes('href'))).toEqual([
+      '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
+      '/work/vogeltronics', '/work/w1913',
+      ...['Drafter', 'Fugløy'].map(t => projectUrl(allItems.find(i => i.title === t)!))
+    ])
+  })
+
+  it('shows availability and the email address only once there is something to show', async () => {
+    let w = await open()
+    expect(w.find('.availability').exists()).toBe(false)
+    SITE.email = ''
+    w = await open()
+    expect(w.find('a[href^="mailto:"]').exists()).toBe(false)
+    SITE.email = 'someone@example.com'
+    SITE.availability = 'Open to work.'
+    w = await open()
+    expect(w.find('a[href^="mailto:"]').attributes('href')).toBe('mailto:someone@example.com')
+    expect(w.find('.availability').text()).toBe('Open to work.')
+  })
+})

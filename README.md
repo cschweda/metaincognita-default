@@ -1,6 +1,6 @@
-![metaincognita — open-source simulations, tools and games](public/og-image.png)
+![Christopher Schweda, web developer and writer. I write code. And fiction.](public/og-image.png)
 
-# Metaincognita Workshop
+# Metaincognita
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-d4af37.svg)](LICENSE)
 &nbsp;![Nuxt](https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white)
@@ -9,73 +9,80 @@
 &nbsp;![pnpm](https://img.shields.io/badge/pnpm-10-F69220?logo=pnpm&logoColor=white)
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
-The landing page for the **Metaincognita Workshop**: the one place that gathers my
-open-source projects, **personal and work-related**. It began as a front door for a set
-of casino simulations. Those are still here, but they are now two of the page's six sections, and it
-covers everything I build and share, thirty-eight projects in all:
-
-| Section | Projects | What is in it |
-| --- | --- | --- |
-| **The Workshop** | 21 tools | Software I wrote for my own use and for work: accessibility auditing, writing, photographs, networking, files and everyday office work. Fourteen were written for work at ICJIA, the Illinois Criminal Justice Information Authority; seven are my own. |
-| **VogelTronics** | 3 exhibits | Playable homages to a completely fictional Illinois toy company, invented so the retro-toy recreations step on no one's trademarks. |
-| **Casino Table Games** | 4 simulations | Hold’em, blackjack, craps and roulette, rebuilt to show their math. |
-| **Casino Machines** | 4 simulations | Slots, video poker, pachinko and a crash game, on the same terms. |
-| **Interactive Fiction** | 1 suite | frotz, Inc.: browser tools for 1980s Infocom-style text adventures. |
-| **Retro Games, Tools, and Simulations** | 5 projects | A slot car simulator, a TRS-80 reverse-engineering toolkit, a comic book reader and a model railroad planner; a 1980s radio station simulator in development. |
-
-Everything is free and open source, with no sign-ups.
-
-**Looking for the work code only?**
-[`metaincognita.com/?show=work#workshop`](https://metaincognita.com/?show=work#workshop)
-opens The Workshop on the tools written for ICJIA;
-[`?show=personal#workshop`](https://metaincognita.com/?show=personal#workshop) shows my own.
+The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
+accessibility tools I built, eight case studies, and everything else I make and share,
+thirty-eight free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
-This repository is *only* the landing page. Each project is its own deployment (or npm
-package) and its own repository; the page links out to them. Eleven of the work tools live
-under [`github.com/ICJIA`](https://github.com/ICJIA); everything else lives under
+| Page | What it is |
+| --- | --- |
+| `/` | An introduction, the accessibility tools, three case studies, then the whole catalog |
+| `/work` | Eight case studies: six made at ICJIA, the Illinois Criminal Justice Information Authority, and two of my own |
+| `/about` | Background, the people who taught me, and how to get in touch |
+
+The home page numbers its sections 01 to 07:
+
+| Section | Projects | Link |
+| --- | --- | --- |
+| **Accessibility** | 5 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
+| **The Workshop** | 16 tools: nine written for work, seven my own | `metaincognita.com/#workshop` |
+| **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
+| **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
+| **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
+| **Interactive Fiction** | 1 suite, frotz, Inc.: browser tools for Infocom-style text adventures | `metaincognita.com/#interactive-fiction` |
+| **Retro Games, Tools, and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
+
+The catalog (sections 02 to 07) starts at `metaincognita.com/#projects`. Its filter can be
+linked too: `metaincognita.com/?show=work` shows the nine ICJIA tools in the Workshop and
+`?show=personal` shows my own. The accessibility section sits above the filter and always
+shows. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
+`#retro-games-and-tools`) still work, through `LEGACY_ANCHORS` in `app/data/catalog.ts`.
+
+This repository is *only* this site. Each project is its own deployment (or npm package)
+and its own repository. Eleven of the work tools live under
+[`github.com/ICJIA`](https://github.com/ICJIA); everything else lives under
 [`github.com/cschweda`](https://github.com/cschweda), including three more written for
 work (Omsett, v6blick and zoneblick).
 
 > **Not a gambling site.** The casino games are simulations: no real money, nothing to
 > win or lose. (Some games ship a scripted AI opponent, such as poker bots or a rival slot
-> car, but no app here calls an LLM. axecap, contrastcap, lightcap and viewcap are made
-> for coding agents to run; they call no model themselves.)
+> car, but no casino or retro game here calls an LLM. axecap, contrastcap, lightcap and
+> viewcap are made for coding agents to run; they call no model themselves.)
 
-The page runs in floor order: **The Workshop**, **VogelTronics**, **Casino Table Games**,
-**Casino Machines**, **Interactive Fiction** and **Retro Games, Tools, and Simulations**. The top navigation
-numbers them 01 to 06 and folds into a menu on narrow screens.
+## Editing the site
 
-Each section has a readable link, for sharing:
-
-| Section | Link |
-| --- | --- |
-| The Workshop | `metaincognita.com/#workshop` |
-| VogelTronics | `metaincognita.com/#vogeltronics` |
-| Casino Table Games | `metaincognita.com/#casino-table-games` |
-| Casino Machines | `metaincognita.com/#casino-machines` |
-| Interactive Fiction | `metaincognita.com/#interactive-fiction` |
-| Retro Games, Tools, and Simulations | `metaincognita.com/#retro-games-tools-and-simulations` |
-
-The old anchors from the casino-floor design (`#pit`, `#machines`, `#fiction`,
-`#arcade`), and `#retro-games-and-tools` from before the retro section was renamed,
-still work: the page swaps them for the new ones on load
-(`LEGACY_ANCHORS` in `app/data/catalog.ts`).
+- **My email address, role and availability line:** `app/data/site.ts`. While `email` is
+  empty, every email link is left out.
+- **A case study:** its facts are in `app/data/caseStudies.ts`, its text is
+  `app/pages/work/<slug>.vue`. To add one, add both, plus its route in `nuxt.config.ts`.
+  If an ICJIA address ever goes away, delete that study's `live` and the matching `see`
+  link; the page is built to read well without them.
+- **Figures** (checks run, tests and so on) are typed in with the date they were counted.
+  They are never fetched.
 
 ## The collection
+
+### Accessibility
+
+| Tool | Live | Source | What it is |
+| --- | --- | --- | --- |
+| ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
+| ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
+| voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
+| axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
+| contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
+
+ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
+`evidenceAsOf` in the catalog). The other four run two to a row.
 
 ### The Workshop — tools
 
 | Tool | Live | Source | What it is |
 | --- | --- | --- | --- |
 | aiden-portal | `aiden-portal.netlify.app` (demo) | [source](https://github.com/cschweda/aiden-portal) | A dashboard for a Fellow Aiden coffee brewer — live brew trace, profiles, schedules, brew log, descale tally — reachable only over Tailscale. The link is the demo, on invented data. |
-| axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
-| contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
 | Drafter | `drafter.dev` | [source](https://github.com/cschweda/drafter) | Screenplays and stage plays in plain-text Fountain, with the formatted pages building as you type; novels in Markdown. |
 | Fotobogen | `fotobogen.com` | [source](https://github.com/cschweda/fotobogen) | Free, open-source software for running your own photo website: install it, upload your pictures, publish them at your own address. |
-| ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
-| ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
 | ICJIA Markdown Editor 2.0 | `markdown.icjia.cloud` | [source](https://github.com/ICJIA/icjia-markdown-editor-2026) | An accessible Markdown editor for ICJIA researchers: write, preview and export. |
 | Ipsumify | `ipsumify.com` | [source](https://github.com/ICJIA/ipsumify-next-2026) | Lorem ipsum placeholder text with Markdown support, themed variants and a free public API. |
 | lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
@@ -86,18 +93,17 @@ still work: the page swaps them for the new ones on load
 | Utenat | `utenat.com` | [source](https://github.com/cschweda/utenat) | Free, open-source software for memorizing anything you need to say aloud: a monologue, a speech, a poem, a part in a scene. |
 | v6blick | `cschweda.github.io/v6blick` | [source](https://github.com/cschweda/v6blick) | An IPv6 readiness test for websites, written in Rust: it connects to a site over IPv4 and over IPv6 separately, compares the two, and says what breaks for a visitor without IPv4 and how to fix it. An early build, with no domain of its own, so the card links its GitHub Pages site. |
 | viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
-| voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
-The page has an **All / Work / Personal** filter, above the first section and on All by default. Work is code
+The page has an **All / Work / Personal** filter, above The Workshop and on All by default. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (fourteen tools). Personal is my own, written
-out of curiosity: seven tools here and everything in the other sections. The filter's
-counts are for the whole page (All 38, Work 14, Personal 24). Each card's `origin` in `app/data/catalog.ts` decides it, and a
+ICJIA address, plus Omsett, v6blick and zoneblick (nine tools in The Workshop). Personal is my own, written
+out of curiosity: seven tools here and everything in the sections after it. The filter's
+counts leave out the five accessibility tools, which always show (All 33, Work 9, Personal 24). Each card's `origin` in `app/data/catalog.ts` decides it, and a
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
-linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
+linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA tools in the Workshop.
 
 The eleven tools under the ICJIA organisation (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
 Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
@@ -122,8 +128,8 @@ site goes live.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are twenty-one tools, two to a row
-on a wide screen: twenty live, then the one in development.
+site), so its picture was made for this page. There are sixteen tools, two to a row
+on a wide screen: fifteen live, then the one in development.
 
 ### VogelTronics — A Fictional History
 
@@ -200,21 +206,22 @@ Swiss, and dark (v3.0.0; it replaced the neon casino-floor design).
 
 - **Grid:** twelve columns, 24px gutters, 1440px maximum width with 64px margins
   (`.wrap` and `.g12` in `main.css`). Cards run three to a row on a wide screen, two on a
-  tablet, one on a phone. The Workshop runs two to a row; the frotz, Inc. showcase takes a whole row.
+  tablet, one on a phone. Accessibility and The Workshop run two to a row; a showcase
+  (the Accessibility Audit, and frotz, Inc.) takes a whole row.
 - **Type:** one grotesque. **Helvetica Neue** where the system has it, then
   **Inter Tight** (self-hosted by `@nuxt/fonts`, the closest free match), then Arial.
 - **Colour:** an ink ground (`#111111`), paper-white headings, two greys for body text
   and captions, hairline rules, and **one accent, a muted signal green (`#5aa67d`)**,
-  used sparingly: "Given away." in the opening, the lead words of each section title
+  used sparingly: "And fiction." in the opening, "Given away." over the catalog, the lead words of each section title
   ("Tools I built", "VogelTronics:", "Casino Table Games", "Casino Machines",
   "Interactive Fiction", "Retro": a zone's optional `titleAccent`), and the focus ring.
   All tokens live in the `@theme` block of `app/assets/css/main.css`.
 - **Cards:** every card leads with its app's own og:image, copied into
   `public/workshop/` as WebP (the CSP is `img-src 'self'`). A card without one would
   show its lucide pictogram instead; none does today. Under the picture: the badge and its caption, the title, the description, then the live address
-  and the source link. The whole card is one click target (the live link stretches
-  over it); the source link sits above it.
-- **Navigation:** a sticky top bar with the six zones, numbered. Below 1200px wide it
+  and the source link, with a "Case study" link where there is one. The whole card is one
+  click target (the live link stretches over it); the other links sit above it.
+- **Navigation:** a sticky top bar with Case studies, Projects and About. Below 640px wide it
   folds into a **Menu** button (`aria-expanded`, closes on Escape or on a link).
 - **Accessibility:** WCAG 2.1 AA. Running text is at least 7.4:1 against the ground and
   the accent is 6.5:1; every interactive target is at least 44px; one visible focus
@@ -238,28 +245,43 @@ for reuse.
 
 ```
 app/
-  app.vue              # UApp wrapper + the sticky header
+  app.vue              # UApp wrapper, the sticky header and the footer
   app.config.ts        # Nuxt UI theme (green primary, neutral greys)
   assets/css/main.css  # design tokens, the 12-column grid, focus ring
   components/
-    TheHeader.vue      # wordmark + numbered zone nav; folds into a Menu button
-    TheHero.vue        # the thesis, the facts and the lede
+    TheHeader.vue      # wordmark + three links; folds into a Menu button
+    TheHero.vue        # the home page's opening: name, headline, introduction
+    SelectedStudies.vue # three case studies on the home page
+    CatalogIntro.vue   # "Built out of curiosity. Given away.", over the catalog
+    SectionIndex.vue   # the catalog's sections, numbered
+    ProjectZone.vue    # one section: its sign and its cards
+    CaseStudy.vue      # the layout every case study shares
+    StudyPicture.vue   # a case study's picture
+    CodeBlock.vue      # code that scrolls inside its box, by keyboard too
     ZoneSign.vue       # a zone's number, name, count, title and sub
-    OriginFilter.vue   # the page's All / Work / Personal filter
+    OriginFilter.vue   # the catalog's All / Work / Personal filter
     GameCabinet.vue    # a card: plate (og:image or pictogram), badge, copy, links
-    TheFooter.vue      # the claims, the GitHub link, fine print
+    TheFooter.vue      # who made this, the GitHub link, fine print
     CabinetArt.vue     # line-art scenes from the neon design; not drawn in v3
-  data/catalog.ts      # zone-shaped data (zones, allItems)
+  composables/usePageMeta.ts # each page's title, description, canonical, pageview
+  data/
+    catalog.ts         # zone-shaped data (zones, allItems, filterableItems)
+    caseStudies.ts     # each case study's facts, in reading order
+    site.ts            # name, role, email, availability, links
   utils/
     countLabel.ts      # "14 tools", "1 suite"
     jsonLd.ts          # JSON-LD structured data builder
     llmsTxt.ts         # builds /llms.txt from the catalog
     siteDescription.ts # shared site description for meta tags and structured data
-  pages/index.vue      # composes hero + zones + footer
+  pages/
+    index.vue          # the home page
+    about.vue
+    work/              # the case study index, and one page per study
 server/
   routes/llms.txt.ts   # /llms.txt, prerendered to a static file
 public/
   og-image.png         # Swiss social share card (rendered from og-image.svg)
+  work/                # the case studies' pictures
   workshop/            # the cards' pictures (the apps' og:images), as WebP
   apple-touch-icon.png # 180×180, full-bleed — iOS masks its own corners
   favicon.svg
@@ -285,7 +307,7 @@ and add an item to a zone's `items` array (in The Workshop, in alphabetical orde
   span: 'shot',                          // see below
   shot: '/workshop/new-tool.webp',       // its og:image
   category: 'UtilitiesApplication',      // schema.org category; defaults to GameApplication
-  origin: 'personal',                    // The Workshop only: 'work' or 'personal'
+  origin: 'personal',                    // Accessibility ('work') and The Workshop only
   // runsOn: 'macOS, Linux'              // an npm package only: what it installs on
 }
 ```

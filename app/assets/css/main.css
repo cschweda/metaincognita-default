@@ -4,7 +4,7 @@
 /* ----------------------------------------------------------------------------
    metaincognita — Swiss, dark
    A 12-column grid, hairline rules, one grotesque, and a single signal colour
-   used sparingly: the section numbers, "Given away." and the focus ring.
+   used sparingly: the section numbers, "And fiction.", "Given away." and the focus ring.
    Type: Helvetica Neue where the system has it; Inter Tight (self-hosted by
    @nuxt/fonts) everywhere else — the closest free grotesque.
 ---------------------------------------------------------------------------- */
@@ -51,6 +51,8 @@ body {
   outline: 2px solid var(--color-signal);
   outline-offset: 3px;
 }
+/* headings and sections that take focus when the page changes are places, not controls */
+[tabindex="-1"]:focus-visible { outline: none; }
 
 /* ---- the grid --------------------------------------------------------------
    .wrap is the measure (1440 max, 64px margins on a wide screen); .g12 is the
@@ -71,6 +73,67 @@ body {
 
 /* sections clear the sticky header when jumped to */
 .zone { scroll-margin-top: 88px; }
+
+/* a page's own title, on every page but the home page */
+.page-title {
+  margin: 0;
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+/* ---- running copy -----------------------------------------------------------
+   The About page and the case studies: a readable measure, ruled lists and tables.
+---------------------------------------------------------------------------- */
+.copy {
+  font-size: clamp(18px, 1.4vw, 20px);
+  line-height: 1.6;
+  color: var(--color-body);
+}
+.copy p, .copy ul, .copy blockquote { max-width: 38em; }
+.copy > * + *, .copy section > * + * { margin-top: 1.2em; }
+.copy h2 {
+  max-width: 20em;
+  margin-top: 2.2em;
+  font-size: clamp(26px, 2.5vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-paper);
+  scroll-margin-top: 88px;
+}
+.copy h2 + * { margin-top: 0.8em; }
+.copy section > h2:first-child { margin-top: 20px; }
+.copy strong { color: var(--color-paper); }
+.copy a { color: var(--color-paper); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-signal); }
+.copy a:hover { text-decoration-thickness: 2px; }
+.copy ul:not([class]) { padding-left: 1.1em; list-style: disc; }
+.copy ul:not([class]) li + li { margin-top: 0.5em; }
+.copy ul:not([class]) li::marker { color: var(--color-mute); }
+.copy figure { margin-block: 2.4em; }
+.copy blockquote {
+  padding-left: 24px;
+  border-left: 2px solid var(--color-signal);
+  font-size: 1.2em;
+  line-height: 1.4;
+  color: var(--color-paper);
+}
+.copy code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; color: var(--color-paper); overflow-wrap: anywhere; }
+.copy pre { padding: 20px; overflow-x: auto; border: 1px solid var(--color-rule); background: var(--color-plate); line-height: 1.5; }
+.copy pre code { white-space: pre; overflow-wrap: normal; }
+.copy table { width: 100%; max-width: 38em; border-collapse: collapse; }
+.copy th, .copy td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--color-rule); text-align: left; vertical-align: top; }
+.copy thead th { font-size: 15px; color: var(--color-mute); }
+.copy tbody th { font-weight: 400; }
+.copy tbody td { font-weight: 700; color: var(--color-paper); }
+/* links on lines of their own: room for a finger */
+.copy .see li { border-bottom: 1px solid var(--color-rule); }
+.copy .see a { display: block; padding: 12px 0; }
+.copy .figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 20px 0; border-block: 1px solid var(--color-rule); }
+.copy .figures strong { display: block; font-size: clamp(32px, 3.4vw, 48px); line-height: 1; letter-spacing: -0.03em; }
+.copy .figures span { display: block; margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--color-mute); }
 
 /* ---- motion: the page has no animation; this keeps it that way for anyone who asks */
 @media (prefers-reduced-motion: reduce) {
