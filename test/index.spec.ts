@@ -1,9 +1,9 @@
-import { describe, it, expect, afterEach } from 'vitest'
+import { describe, it, expect, afterEach, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { enableAutoUnmount } from '@vue/test-utils'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import IndexPage from '~/pages/index.vue'
-import { zones, allItems } from '~/data/catalog'
+import { zones, allItems, LEGACY_ANCHORS } from '~/data/catalog'
 
 // The filter's choice is shared state (useOrigin); unmounting a page puts it back on
 // All, so each test starts from there.
@@ -93,9 +93,9 @@ describe('index page', () => {
     it('is a radio group of three, on All by default, above the sections it covers', async () => {
       const w = await mountSuspended(IndexPage)
       expect(w.findAll('.filter')).toHaveLength(1)
-      // between the opening and the first section, inside none of them
+      // above the sections it covers, inside none of them
       expect(w.find('section .filter').exists()).toBe(false)
-      expect(w.find('main > #show + section.zone').attributes('id')).toBe('workshop')
+      expect(w.find('main > #show + nav.index + section.zone').attributes('id')).toBe('workshop')
       const set = w.find('#show fieldset')
       expect(set.find('legend').text()).toBe('Show')
       const radios = set.findAll('input[type="radio"]')
@@ -221,9 +221,70 @@ describe('index page', () => {
     expect(w.find('#casino-table-games .bench').exists()).toBe(false)
   })
 
-  it('opens with the thesis, "Given away." in the signal colour', async () => {
+  it('opens with a person: the name, then "I write code. And fiction."', async () => {
     const w = await mountSuspended(IndexPage)
-    expect(w.find('h1').text()).toBe('Built out of curiosity.Given away.')
-    expect(w.find('h1 .signal').text()).toBe('Given away.')
+    expect(w.findAll('h1')).toHaveLength(1)
+    expect(w.find('h1').text()).toBe('I write code. And fiction.')
+    expect(w.find('h1 .signal').text()).toBe('And fiction.')
+    expect(w.find('.who').text()).toBe('Christopher Schweda')
+    expect(w.find('.hero').text()).toContain('since 1997, apart from nearly two years at a university press')
+    expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
+  })
+
+  it('runs in the approved order: person, accessibility, case studies, then the catalog', async () => {
+    const w = await mountSuspended(IndexPage)
+    expect(w.findAll('#intro, #accessibility, #case-studies, #projects, #show, nav.index, #workshop').map(e => e.attributes('id') ?? 'index'))
+      .toEqual(['intro', 'accessibility', 'case-studies', 'projects', 'show', 'index', 'workshop'])
+    expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual(['/work/adult-redeploy', '/work/w1913', '/work/vogeltronics'])
+    expect(w.find('#case-studies a.all').attributes('href')).toBe('/work')
+    expect(w.find('#projects h2').text()).toBe('Built out of curiosity. Given away.')
+    expect(w.find('#projects .facts').text()).toContain('33 more projects in 6 sections')
+  })
+
+  it('indexes the catalog\'s sections by number, and only the Workshop under Work', async () => {
+    const w = await mountSuspended(IndexPage)
+    const links = () => w.findAll('nav.index a').map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href')])
+    expect(links()).toEqual([
+      ['02 Workshop', '#workshop'], ['03 VogelTronics', '#vogeltronics'], ['04 Casino Table Games', '#casino-table-games'],
+      ['05 Casino Machines', '#casino-machines'], ['06 Interactive Fiction', '#interactive-fiction'],
+      ['07 Retro & Simulations', '#retro-games-tools-and-simulations']
+    ])
+    await w.find('#show input[value="work"]').setValue(true)
+    expect(links()).toEqual([['02 Workshop', '#workshop']])
+    history.replaceState(null, '', '/')
+  })
+
+  it.each(Object.entries(LEGACY_ANCHORS))('lands the old anchor #%s on its section', async (old, now) => {
+    history.replaceState(null, '', `/#${old}`)
+    const w = await mountSuspended(IndexPage)
+    await nextTick()
+    expect(window.location.hash).toBe(`#${now}`)
+    expect(w.find(`#${now}`).exists()).toBe(true)
+    history.replaceState(null, '', '/')
+  })
+
+  // Deliberate: a shared work link still opens on the person and the accessibility tools.
+  it('filters on ?show=work without scrolling past the accessibility tools', async () => {
+    const scroll = vi.spyOn(Element.prototype, 'scrollIntoView').mockImplementation(() => {})
+    history.replaceState(null, '', '/?show=work')
+    const w = await mountSuspended(IndexPage)
+    await nextTick()
+    expect((w.find('#show input[value="work"]').element as HTMLInputElement).checked).toBe(true)
+    expect(scroll).not.toHaveBeenCalled()
+    scroll.mockRestore()
+    history.replaceState(null, '', '/')
+  })
+
+  // The top bar's Projects link is /#projects: following it must not drop the filter from the address.
+  it('keeps a chosen filter in the address after a link on the page is followed', async () => {
+    const w = await mountSuspended(IndexPage)
+    await w.find('#show input[value="personal"]').setValue(true)
+    await useRouter().push('/#projects')
+    await nextTick()
+    expect(useOrigin().value).toBe('personal')
+    expect(window.location.search + window.location.hash).toBe('?show=personal#projects')
+    w.unmount()
+    await useRouter().replace('/')
+    history.replaceState(null, '', '/')
   })
 })

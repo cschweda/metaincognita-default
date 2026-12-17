@@ -44,12 +44,13 @@ const onHashChange = () => revealSection(window.location.hash.slice(1))
 // The choice lives in the address (?show=work), so a filtered view can be linked to:
 // an auditor can be sent straight to the ICJIA code. "All" is the bare address. It is
 // written with replaceState: a filter change is not a page to go back to.
-watch(origin, (value) => {
+function writeAddress(value: OriginChoice) {
   const url = new URL(window.location.href)
   if (value === 'all') url.searchParams.delete('show')
   else url.searchParams.set('show', value)
   history.replaceState(history.state, '', url)
-})
+}
+watch(origin, writeAddress)
 
 const { dateModified } = useRuntimeConfig().public
 useHead({
@@ -82,6 +83,7 @@ function applyAddress() {
 // has hydrated, then restores them with a router navigation. So the address is read
 // on mount and once more after the first navigation that follows.
 let stopWaiting: (() => void) | undefined
+let stopKeeping: (() => void) | undefined
 onMounted(() => {
   window.addEventListener('hashchange', onHashChange)
   applyAddress()
@@ -89,10 +91,15 @@ onMounted(() => {
     stopWaiting?.()
     applyAddress()
   })
+  // A link to this page (/#projects, in the top bar) carries no ?show=: put it back.
+  stopKeeping = router.afterEach((to) => {
+    if (to.path === '/' && origin.value !== 'all') writeAddress(origin.value)
+  })
 })
 onBeforeUnmount(() => {
   origin.value = 'all'
   stopWaiting?.()
+  stopKeeping?.()
   window.removeEventListener('hashchange', onHashChange)
 })
 </script>
@@ -102,7 +109,9 @@ onBeforeUnmount(() => {
     <main>
       <TheHero />
 
-      <ProjectZone :zone="accessibility" :index="1" />
+      <ProjectZone :zone="accessibility" :index="1" class="first" />
+      <SelectedStudies />
+      <CatalogIntro />
 
       <!-- Above the sections it covers, inside none of them. -->
       <div id="show" class="wrap page-filter">
@@ -114,6 +123,7 @@ onBeforeUnmount(() => {
           unit="project"
         />
       </div>
+      <SectionIndex />
 
       <ProjectZone
         v-for="{ zone, index, only } in floors"
@@ -128,7 +138,8 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /* The filter sits nearer the first section it covers than the section before it. */
-.page-filter { margin-top: clamp(96px, 11vw, 160px); }
+.first { margin-top: clamp(64px, 8vw, 112px); }
+.page-filter { margin-top: clamp(48px, 6vw, 80px); }
 .page-filter :deep(.filter) { margin-top: 0; }
-.page-filter + .zone { margin-top: 40px; }
+.index + .zone { margin-top: 24px; }
 </style>
