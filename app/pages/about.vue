@@ -151,9 +151,10 @@ const timeline = [
           came out in 2003.
         </p>
         <p>
-          Agencies around the country asked us for the source code. We always gave it to them, and
-          told them it only ran on ColdFusion. We kept upgrading it, and used it for many years. The
-          Authority uses Strapi now.
+          This was before GitHub. Agencies around the country called to ask how we did it, and we
+          always sent them the source code, on 3.5-inch floppies or USB keys. We did warn them that
+          it only ran on ColdFusion. We kept upgrading it, and used it for many years. The Authority
+          uses Strapi now.
         </p>
         <p>After ColdFusion came jQuery, then Vue and Nuxt, and now Astro. I learned them by using them on working government websites.</p>
         <p>Moving old sites forward has taught me more than any one framework. The tools get replaced every few years. The content, the addresses and the people who rely on them stay, so that’s what I build around.</p>

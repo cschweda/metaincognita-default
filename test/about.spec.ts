@@ -39,6 +39,8 @@ describe('/about', () => {
     expect(text).toContain('a content management system we wrote ourselves')
     expect(text).toContain('It was WordPress before WordPress, which came out in 2003.')
     expect(text).toContain('it only ran on ColdFusion')
+    expect(text).toContain('This was before GitHub')
+    expect(text).toContain('on 3.5-inch floppies or USB keys')
     expect(text).toContain('The Authority uses Strapi now')
   })
 
