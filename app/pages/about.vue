@@ -31,7 +31,7 @@ const timeline = [
   { when: 'School', text: 'Knox College, an MA in English from Iowa State, and an MFA in fiction from Michigan.' },
   { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.' },
   { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
-  { when: '2006', text: 'Became acting head of its information systems unit. A little over a year of that taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
+  { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
   { when: '2007', text: 'Left to be production editor at DeVry University Press.' },
   // Worded to be true before and after retirement.
   { when: '2009', text: 'Returned to ICJIA as a web developer, responsible for more than 15 state websites and for making them accessible.' }
@@ -45,7 +45,8 @@ const timeline = [
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy intro">
         <p>
           I’ve worked for Illinois state government since 1997, first as a technical writer and
-          then as a web developer, apart from nearly two years as production editor at a university press. Before that, I was a
+          then as a web developer, apart from nearly two years as production editor at a university press. I spent a little over a year
+          as acting head of my agency’s Information Systems Unit. Before all that, I was a
           technical writer at Clift Communications in Chicago, where I wrote user documentation
           for Motorola cell phones. I also have an MFA in fiction from the University of Michigan.
         </p>

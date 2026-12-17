@@ -21,6 +21,8 @@ describe('/about', () => {
     const text = (await open()).text().replace(/\s+/g, ' ')
     expect(text).toContain('Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor')
     expect(text).toContain('Police Information Management System (PIMS)')
+    expect(text).toContain('a little over a year as acting head of my agency’s Information Systems Unit')
+    expect(text).toContain('acting associate director of the Information Systems Unit')
     expect(text).toContain('Automated Law Enforcement Communications System (ALECS)')
     expect(text).not.toMatch(/ALERTS|web designer|built websites and software for Illinois state government since 1997/)
   })
