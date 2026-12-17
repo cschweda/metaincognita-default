@@ -19,7 +19,7 @@ export type ArtKey = 'blackjack' | 'holdem' | 'flameout' | 'roulette' | 'pachink
  * Who a Workshop tool was written for: `work` is code written for ICJIA (anything
  * under the ICJIA organisation or on an ICJIA address, and the few named so by hand:
  * Omsett, v6blick and zoneblick); `personal` is my own, written out of curiosity. The
- * Workshop's All / Work / Personal filter reads it.
+ * Workshop shows the two under headings of their own, work first.
  */
 export type Origin = 'work' | 'personal'
 
@@ -132,7 +132,7 @@ export interface Zone {
 
 export const zones: Zone[] = [
   {
-    // First, and outside the page's filter: the work an employer should meet first.
+    // First: the work an employer should meet first.
     // The lead card runs the whole row; the other four run two to a row.
     id: 'accessibility',
     sign: 'Accessibility',
@@ -813,5 +813,5 @@ export const projectUrl = (item: CatalogItem) =>
 /** Every item on the floor, in floor order. Drives the JSON-LD ItemList. */
 export const allItems: CatalogItem[] = zones.flatMap(z => z.items)
 
-/** What the page's filter covers: everything outside the Accessibility section, which always shows. */
-export const filterableItems: CatalogItem[] = zones.filter(z => z.id !== 'accessibility').flatMap(z => z.items)
+/** The catalog proper: everything after the Accessibility section, which leads the page. */
+export const catalogItems: CatalogItem[] = zones.filter(z => z.id !== 'accessibility').flatMap(z => z.items)

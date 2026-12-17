@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import type { CatalogItem } from '~/data/catalog'
 
-const props = defineProps<{ item: CatalogItem }>()
+const props = defineProps<{
+  item: CatalogItem
+  /** The title's heading level: 3 under a section, 4 under a group inside one. */
+  level?: 3 | 4
+}>()
 
 const href = computed(() => `https://${props.item.domain}`)
 
@@ -37,7 +41,7 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
 
     <div class="body">
       <p class="label"><span class="badge">{{ item.badge }}</span> · {{ item.badgeNote }}</p>
-      <h3 class="cab-title">{{ item.title }}</h3>
+      <component :is="`h${level ?? 3}`" class="cab-title">{{ item.title }}</component>
       <p class="cab-desc">{{ item.description }}</p>
 
       <!-- The figures behind a lead project's claims, with the day they were counted. -->

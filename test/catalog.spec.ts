@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { zones, allItems, filterableItems, LEGACY_ANCHORS, type Span } from '~/data/catalog'
+import { zones, allItems, catalogItems, LEGACY_ANCHORS, type Span } from '~/data/catalog'
 
 const SPANS: Span[] = ['std', 'wide', 'feature', 'banner', 'shot', 'showcase']
 
@@ -129,13 +129,15 @@ describe('catalog', () => {
     }
   })
 
-  it('runs The Workshop\'s finished tools in alphabetical order', () => {
+  it('runs The Workshop\'s finished tools in alphabetical order, in each of its two groups', () => {
     const fold = (t: string) => t.replace(/ø/g, 'o').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    const titles = zones.find(z => z.id === 'workshop')!.items.filter(i => !i.status).map(i => i.title)
-    expect(titles).toEqual([...titles].sort((a, b) => fold(a).localeCompare(fold(b))))
+    for (const origin of ['work', 'personal']) {
+      const titles = zones.find(z => z.id === 'workshop')!.items.filter(i => !i.status && i.origin === origin).map(i => i.title)
+      expect(titles, origin).toEqual([...titles].sort((a, b) => fold(a).localeCompare(fold(b))))
+    }
   })
 
-  // The Workshop's All / Work / Personal filter reads `origin`. Work is code written
+  // The Workshop's two groups, For work and On my own, read `origin`. Work is code written
   // for ICJIA: anything under the ICJIA organisation or on an ICJIA address, plus
   // Omsett, v6blick and zoneblick, which are named so by hand.
   it('marks every Accessibility tool as work, every Workshop tool as either, and nothing else', () => {
@@ -165,8 +167,8 @@ describe('catalog', () => {
     expect(zones[0]!.items.map(i => i.title)).toEqual([
       'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap'
     ])
-    expect(filterableItems).toHaveLength(33)
-    expect(filterableItems.some(i => zones[0]!.items.includes(i))).toBe(false)
+    expect(catalogItems).toHaveLength(33)
+    expect(catalogItems.some(i => zones[0]!.items.includes(i))).toBe(false)
   })
 
   it('carries evidence only on a showcase, and always with the day it was counted', () => {

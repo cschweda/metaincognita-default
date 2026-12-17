@@ -24,6 +24,7 @@ export function buildLlmsTxt(zones: Zone[]) {
     'Everything listed here is free and open source, with no sign-ups. The casino games are simulations: no real money, nothing to win or lose. VogelTronics is a fictional toy company. ICJIA is the Illinois Criminal Justice Information Authority.',
     '## About',
     `- [${SITE.name}](${SITE.url}/about): Web developer and writer. Background, the people who taught me, and how to get in touch.`,
+    `- [The StarTAC manual](${SITE.url}/startac): The opening pages of the 1997 Motorola StarTAC 3000 User’s Guide, written at Clift Communications, as pictures and as text, with the whole manual as a PDF.`,
     '## Case studies',
     caseStudies.map(s => `- [${s.title}](${SITE.url}/work/${s.slug}): ${s.description}`).join('\n'),
     ...zones.flatMap(zone => [`## ${zone.sign}`, zone.items.map(entry).join('\n')])

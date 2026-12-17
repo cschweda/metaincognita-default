@@ -76,7 +76,10 @@ const timeline = [
           Friday afternoon, exhausted, I wrote this:
         </p>
         <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
-        <p>Rudy loved it. It went into <a href="https://archive.org/details/manualsbase-id-60621">the manual</a>.</p>
+        <p>
+          Rudy loved it. It went into the manual: <NuxtLink to="/startac">see its opening pages</NuxtLink>,
+          or read <a href="/startac.pdf">the whole manual (PDF, 96 pages, 3.6 MB)</a>.
+        </p>
         <p>
           In 1997, I joined the Illinois Criminal Justice Information Authority as a technical
           writer and editor. My first boss there was Terrance Gough, who ran the Information

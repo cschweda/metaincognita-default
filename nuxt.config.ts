@@ -111,7 +111,7 @@ export default defineNuxtConfig({
     // A new case study is added here too (a test checks).
     prerender: {
       routes: [
-        '/', '/llms.txt', '/about', '/work',
+        '/', '/llms.txt', '/about', '/startac', '/work',
         '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
         '/work/document-search', '/work/squish', '/work/vogeltronics', '/work/w1913'
       ]

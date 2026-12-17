@@ -33,10 +33,9 @@ The home page numbers its sections 01 to 07:
 | **Interactive Fiction** | 1 suite, frotz, Inc.: browser tools for Infocom-style text adventures | `metaincognita.com/#interactive-fiction` |
 | **Retro Games, Tools, and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
 
-The catalog (sections 02 to 07) starts at `metaincognita.com/#projects`. Its filter can be
-linked too: `metaincognita.com/?show=work` shows the nine ICJIA tools in the Workshop and
-`?show=personal` shows my own. The accessibility section sits above the filter and always
-shows. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
+The catalog (sections 02 to 07) starts at `metaincognita.com/#projects`. The Workshop's two
+groups can be linked too: `metaincognita.com/#workshop-work` for the nine ICJIA tools and
+`#workshop-personal` for my own. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
 `#retro-games-and-tools`) still work, through `LEGACY_ANCHORS` in `app/data/catalog.ts`.
 
 This repository is *only* this site. Each project is its own deployment (or npm package)
@@ -97,13 +96,12 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
-The page has an **All / Work / Personal** filter, above The Workshop and on All by default. Work is code
+The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (nine tools in The Workshop). Personal is my own, written
-out of curiosity: seven tools here and everything in the sections after it. The filter's
-counts leave out the five accessibility tools, which always show (All 33, Work 9, Personal 24). Each card's `origin` in `app/data/catalog.ts` decides it, and a
-test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
-linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA tools in the Workshop.
+ICJIA address, plus Omsett, v6blick and zoneblick (nine tools). On my own is seven tools,
+written out of curiosity, like everything in the sections after it. Each card's `origin` in
+`app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Nothing on the page
+is hidden: there is no filter, and an old `?show=work` link opens the whole page.
 
 The eleven tools under the ICJIA organisation (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
 Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
@@ -259,13 +257,12 @@ app/
     StudyPicture.vue   # a case study's picture
     CodeBlock.vue      # code that scrolls inside its box, by keyboard too
     ZoneSign.vue       # a zone's number, name, count, title and sub
-    OriginFilter.vue   # the catalog's All / Work / Personal filter
     GameCabinet.vue    # a card: plate (og:image or pictogram), badge, copy, links
     TheFooter.vue      # who made this, the GitHub link, fine print
     CabinetArt.vue     # line-art scenes from the neon design; not drawn in v3
   composables/usePageMeta.ts # each page's title, description, canonical, pageview
   data/
-    catalog.ts         # zone-shaped data (zones, allItems, filterableItems)
+    catalog.ts         # zone-shaped data (zones, allItems, catalogItems)
     caseStudies.ts     # each case study's facts, in reading order
     site.ts            # name, role, email, availability, links
   utils/
@@ -276,6 +273,7 @@ app/
   pages/
     index.vue          # the home page
     about.vue
+    startac.vue        # the StarTAC manual's opening pages, as pictures and as text
     work/              # the case study index, and one page per study
 server/
   routes/llms.txt.ts   # /llms.txt, prerendered to a static file

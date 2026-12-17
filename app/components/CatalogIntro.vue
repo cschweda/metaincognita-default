@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { zones, filterableItems } from '~/data/catalog'
+import { zones, catalogItems } from '~/data/catalog'
 
 // The catalog's own opening: the site's old headline, over everything but the accessibility tools.
 </script>
@@ -9,7 +9,7 @@ import { zones, filterableItems } from '~/data/catalog'
     <div class="g12 top">
       <h2 id="projects-h" class="col-span-12 title">Built out of curiosity. <br><span class="signal">Given away.</span></h2>
       <ul class="col-span-12 md:col-span-4 lg:col-span-3 facts">
-        <li>{{ filterableItems.length }} more projects in {{ zones.length - 1 }} sections</li>
+        <li>{{ catalogItems.length }} more projects in {{ zones.length - 1 }} sections</li>
         <li>All open source</li>
         <li>Free</li>
         <li>No sign-ups</li>
