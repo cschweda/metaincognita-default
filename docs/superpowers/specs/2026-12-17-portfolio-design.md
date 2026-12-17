@@ -4,7 +4,7 @@ Date: 2026-12-17. Status: approved by Christopher, 2026-12-17.
 
 ## Intent
 
-Christopher is retiring from the Illinois Criminal Justice Information Authority (ICJIA) and wants one address to hand to people: accessibility work, other work projects, personal projects, and an About page with background. The reader who matters most is a **prospective employer** who has just been given the link. Today the site is an anonymous catalog of 38 projects. The name appears nowhere on it.
+Christopher works for the Illinois Criminal Justice Information Authority (ICJIA) and wants one address to hand to people: accessibility work, other work projects, personal projects, and an About page with background. The reader who matters most is a **prospective employer** who has just been given the link. Today the site is an anonymous catalog of 38 projects. The name appears nowhere on it.
 
 **Success:** within one screen a stranger knows who this is and what they do. The accessibility work is the next thing they see. An email address is never more than one click away.
 
@@ -127,7 +127,7 @@ Timeline, 1996 entry:
 
 > **1996.** Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola's MicroTAC and StarTAC phones.
 
-Timeline, last entry, worded to be true before and after retirement:
+Timeline, last entry:
 
 > **2009.** Returned to ICJIA as a web developer, responsible for more than 15 state websites and for making them accessible.
 
