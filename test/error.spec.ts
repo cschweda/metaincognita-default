@@ -7,6 +7,7 @@ describe('the page for an address that is not here', () => {
   it('says so in the site’s own page, with ways on', async () => {
     const w = await mountSuspended(ErrorPage, { props: { error: { statusCode: 404 } as any } })
     expect(w.findAll('h1').map(h => h.text())).toEqual(['That page isn’t here.'])
+    await expect.poll(() => document.title).toBe('That page isn’t here. | Christopher Schweda')
     expect(w.find('header.site-header').exists()).toBe(true)
     expect(w.findAll('main').length).toBe(1)
     expect(w.findAll('main a').map(a => a.attributes('href'))).toEqual(['/', '/work', '/#projects', '/about'])

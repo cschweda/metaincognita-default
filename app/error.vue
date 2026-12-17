@@ -6,7 +6,12 @@ import type { NuxtError } from '#app'
 const props = defineProps<{ error: NuxtError }>()
 const missing = computed(() => props.error.statusCode === 404)
 const title = computed(() => missing.value ? 'That page isn’t here.' : 'Something went wrong.')
-useHead({ title: () => `${title.value} | Christopher Schweda`, htmlAttrs: { lang: 'en' } })
+const tabTitle = computed(() => `${title.value} | Christopher Schweda`)
+useHead({ title: tabTitle })
+// When the error comes while the site is first loading, a title update already under way
+// puts the home page's title back over this one. Set it again once that has finished:
+// the title is the first thing a screen reader says.
+onMounted(() => setTimeout(() => { document.title = tabTitle.value }))
 </script>
 
 <template>

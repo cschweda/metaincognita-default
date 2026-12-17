@@ -38,6 +38,7 @@ describe('/about', () => {
     const text = (await open()).find('[aria-labelledby="years-h"]').text().replace(/\s+/g, ' ')
     expect(text).toContain('David was the visionary, and I was the coder.')
     expect(text).toContain('Allaire ColdFusion')
+    expect(text).toContain('Microsoft Access at first and then SQL Server')
     expect(text).toContain('It was WordPress before WordPress, which came out in 2003.')
     expect(text).toContain('it only ran on ColdFusion')
     expect(text).toContain('This was before GitHub')
