@@ -4,7 +4,7 @@
 /* ----------------------------------------------------------------------------
    metaincognita — Swiss, dark
    A 12-column grid, hairline rules, one grotesque, and a single signal colour
-   used sparingly: the section numbers, "Given away." and the focus ring.
+   used sparingly: the section numbers, "And fiction.", "Given away." and the focus ring.
    Type: Helvetica Neue where the system has it; Inter Tight (self-hosted by
    @nuxt/fonts) everywhere else — the closest free grotesque.
 ---------------------------------------------------------------------------- */
@@ -51,6 +51,8 @@ body {
   outline: 2px solid var(--color-signal);
   outline-offset: 3px;
 }
+/* headings and sections that take focus when the page changes are places, not controls */
+[tabindex="-1"]:focus-visible { outline: none; }
 
 /* ---- the grid --------------------------------------------------------------
    .wrap is the measure (1440 max, 64px margins on a wide screen); .g12 is the

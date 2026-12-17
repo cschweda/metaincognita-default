@@ -1,4 +1,4 @@
-import { projectUrl, type CatalogItem } from '~/data/catalog'
+import { projectUrl, zones, type CatalogItem } from '~/data/catalog'
 import type { CaseStudy } from '~/data/caseStudies'
 import { SITE as ME } from '~/data/site'
 import { SITE_DESCRIPTION } from './siteDescription'
@@ -7,6 +7,9 @@ const SITE = ME.url
 
 /** When the landing page first went up (the first commit of the Nuxt site). */
 const PUBLISHED = '2026-06-14'
+
+/** The VogelTronics exhibits: real software, from a company that never existed. */
+const isFiction = (item: CatalogItem) => zones.some(z => z.id === 'vogeltronics' && z.items.includes(item))
 
 /** Structured data: the site, plus every simulation/tool as a free web application (or, for a package, installed software). */
 export function buildJsonLd(items: CatalogItem[], modified?: string) {
@@ -34,7 +37,9 @@ export function buildJsonLd(items: CatalogItem[], modified?: string) {
             '@type': item.runsOn ? 'SoftwareApplication' : 'WebApplication',
             name: item.title,
             url: projectUrl(item),
-            description: item.description,
+            // these read as company history; a reader of this data sees no section title
+            description: isFiction(item) ? `From a fictional toy company: ${item.description}` : item.description,
+            ...(isFiction(item) ? { genre: 'Fiction' } : {}),
             applicationCategory: item.category ?? 'GameApplication',
             operatingSystem: item.runsOn ?? 'Web',
             isAccessibleForFree: true,

@@ -51,7 +51,8 @@ const groups = [
 .entry a::after { content: ""; position: absolute; inset: 0; }
 .entry a:focus-visible { outline: none; }
 .entry:has(a:focus-visible) { outline: 2px solid var(--color-signal); outline-offset: 3px; }
-.entry:hover a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.entry a { text-decoration: underline; text-decoration-color: var(--color-mute); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.entry:hover a { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .summary { margin-top: 10px; font-size: 18px; line-height: 1.5; color: var(--color-body); }
 .tags { margin-top: 10px; font-size: 14px; color: var(--color-mute); }
 </style>

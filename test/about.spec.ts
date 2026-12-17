@@ -17,10 +17,22 @@ describe('/about', () => {
     expect(w.findAll('h2').map(h => h.text())[0]).toBe('The people who taught me')
   })
 
+  it('tells the ICJIA story in order: technical writer first, web developer later', async () => {
+    const text = (await open()).text().replace(/\s+/g, ' ')
+    expect(text).toContain('Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor')
+    expect(text).toContain('Police Information Management System (PIMS)')
+    expect(text).toContain('Automated Law Enforcement Communications System (ALECS)')
+    expect(text).not.toMatch(/ALERTS|web designer|built websites and software for Illinois state government since 1997/)
+  })
+
+  it('publishes an address to write to', () => {
+    expect(email).toMatch(/^[^@\s]+@[^@\s]+$/)
+  })
+
   it('credits the four people who taught me, and quotes the StarTAC manual', async () => {
     const w = await open()
     const names = w.findAll('#taught strong').map(s => s.text())
-    expect(names).toEqual(['Susan Clift', 'Rudy Krolopp', 'J. David Coldren', 'Candice Kane'])
+    expect(names).toEqual(['Susan Clift', 'Rudy Krolopp', 'Candice Kane', 'J. David Coldren'])
     expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
     const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
     expect(hrefs).toEqual([

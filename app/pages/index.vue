@@ -32,7 +32,7 @@ const floors = computed(() => rest
   }))
   .filter(({ zone }) => shows(zone.id)))
 
-// A section asked for by the address (a link in the top bar, an old anchor) that Work
+// A section asked for by the address (a section link, an old anchor) that Work
 // has hidden: show everything again, so the link lands on its section, and go there.
 function revealSection(id: string) {
   if (!zones.some(z => z.id === id) || shows(id)) return

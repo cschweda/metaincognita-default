@@ -1,6 +1,6 @@
 import pkg from '../package.json'
 import { describe, it, expect } from 'vitest'
-import { allItems } from '~/data/catalog'
+import { allItems, zones } from '~/data/catalog'
 import { caseStudies } from '~/data/caseStudies'
 import { SITE } from '~/data/site'
 import { articleJsonLd, buildJsonLd, personJsonLd } from '~/utils/jsonLd'
@@ -131,7 +131,7 @@ describe('structured data (JSON-LD)', () => {
     for (let i = 0; i < itemList.itemListElement.length; i++) {
       const listItem = itemList.itemListElement[i]
       const catalogItem = allItems[i]
-      expect(listItem.item.description).toBe(catalogItem.description)
+      expect(listItem.item.description.endsWith(catalogItem.description)).toBe(true)
     }
   })
 
@@ -196,6 +196,13 @@ describe('the person and the case studies', () => {
     const json = JSON.stringify(articleJsonLd(caseStudies.find(s => s.slug === 'vogeltronics')!))
     expect(json).toContain('"genre":"Fiction"')
     expect(json).not.toMatch(/Walter|1961|1984|Whirlwind|Larry|Oracle|Organization/)
+  })
+
+  it('says so in the catalog too, for every VogelTronics item and nothing else', () => {
+    const list = buildJsonLd(allItems)['@graph'].find((n: any) => n['@type'] === 'ItemList') as any
+    const fiction = list.itemListElement.map((l: any) => l.item).filter((i: any) => i.genre === 'Fiction')
+    expect(fiction.map((i: any) => i.name)).toEqual(zones.find(z => z.id === 'vogeltronics')!.items.map(i => i.title))
+    for (const i of fiction) expect(i.description).toMatch(/^From a fictional toy company: /)
   })
 
   it('prerenders every page', () => {

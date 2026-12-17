@@ -19,8 +19,8 @@ import { SITE } from '~/data/site'
       </ul>
 
       <p class="col-span-12 md:col-start-6 md:col-span-7 lg:col-start-7 lg:col-span-6 lede">
-        I’ve built websites and software for Illinois state government since 1997, apart from
-        nearly two years at a university press. Most of my work now is accessibility: tools
+        I’ve worked for Illinois state government since 1997, first as a technical writer and
+        then as a web developer, apart from nearly two years at a university press. Most of my work now is accessibility: tools
         that check websites and documents, and plain answers about what to fix. The rest is
         whatever made me curious.
       </p>

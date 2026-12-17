@@ -70,7 +70,7 @@ Index of sections 02-07
 - **h1:** "I write code. / And fiction." with the name above it as an ordinary line of text. The current h1 becomes the h2 over the catalog; the current facts list and lede move with it, reworded so the counts stay true.
 - **Accessibility zone:** a new first zone, `id: 'accessibility'`, sign "Accessibility", nav "Accessibility", unit "tool". Title: "Accessibility tools, built to be checked." Five items move out of the Workshop in this order: ICJIA Accessibility Audit (`span: 'showcase'`), ICJIA Accessibility Portal, voicecap, axecap, contrastcap. The last four run two to a row. lightcap stays in the Workshop, since it audits performance and SEO as well.
 - **Home page copy** (drafted by Claude, approved with this document):
-  - Introduction: "I've built websites and software for Illinois state government since 1997, apart from nearly two years at a university press. Most of my work now is accessibility: tools that check websites and documents, and plain answers about what to fix. The rest is whatever made me curious."
+  - Introduction: "I've worked for Illinois state government since 1997, first as a technical writer and then as a web developer, apart from nearly two years at a university press. Most of my work now is accessibility: tools that check websites and documents, and plain answers about what to fix. The rest is whatever made me curious."
   - Accessibility section text: "Five tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source."
   - Catalog facts: "33 more projects in 6 sections / All open source / Free / No sign-ups". The current lede stays beneath, unchanged.
 - **Evidence on the lead card:** a new optional catalog field, `evidence: { figure, label }[]` plus `evidenceAsOf`, allowed only on a showcase. Values: 13,180 checks run; 6,766 automated tests; 325 documents built to fool it; 68 of its own bugs listed in public. Then "Counted December 17, 2026." Figures come from the case study draft; nothing is fetched live.
@@ -116,6 +116,8 @@ New section after the introduction:
 >
 > **J. David Coldren** taught me the web. In 1997, the Illinois Criminal Justice Information Authority asked me to be its web designer. I knew nothing about it. Literally nothing. **Candice Kane**, who ran the agency, figured I was smart enough to learn, and sent me to work with Coldren, a former head of the Authority, at his new office at the University of Illinois at Chicago. I went there every day for two years. He taught me HTML, CSS, ColdFusion and PHP, and together we built the Authority's first full website, [launched in 1998](https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/).
 
+**Corrected by Christopher, 2026-12-17:** they joined ICJIA in 1997 as a technical writer/editor in the Information Systems Unit, under Terrance Gough, documenting PIMS and ALECS (not ALERTS) and training police departments. The web developer job came later, from Kane. `app/pages/about.vue` has the corrected text.
+
 Two lines aligned with the Clift story (Claude's call):
 
 - Introduction: "Before that, I was a technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola cell phones."
@@ -160,9 +162,9 @@ Timeline, last entry, worded to be true before and after retirement:
 
 ## Needed from Christopher
 
-1. The email address to publish. Development can proceed without it; the PR cannot merge while `[EMAIL]` remains.
+1. The email address to publish. **Settled 2026-12-17**; it is in `app/data/site.ts`.
 
-2. Job title on joining ICJIA in 1997. The draft timeline says "web developer and technical writer"; the Coldren story says "web designer". The timeline stands unless corrected.
+2. Job title on joining ICJIA in 1997. **Settled 2026-12-17:** technical writer/editor.
 
 ## Left to the builder
 

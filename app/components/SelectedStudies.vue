@@ -18,6 +18,7 @@ const studies = SLUGS.map(slug => caseStudies.find(s => s.slug === slug)!)
         <img v-if="s.image" :src="s.image.src" alt="" :width="s.image.width" :height="s.image.height" loading="lazy" decoding="async">
         <h3><NuxtLink :to="`/work/${s.slug}`">{{ s.title }}</NuxtLink></h3>
         <p>{{ s.summary }}</p>
+        <p class="project">{{ s.project }}</p>
       </li>
     </ul>
   </section>
@@ -42,9 +43,11 @@ const studies = SLUGS.map(slug => caseStudies.find(s => s.slug === slug)!)
 .study img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; background: var(--color-plate); }
 .study h3 { margin-top: 20px; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
 .study p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--color-body); }
+.study .project { font-size: 14px; color: var(--color-mute); }
 /* the title's link is the whole card */
 .study a::after { content: ""; position: absolute; inset: 0; }
 .study a:focus-visible { outline: none; }
 .study:has(a:focus-visible) { outline: 2px solid var(--color-signal); outline-offset: 6px; }
-.study:hover a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.study a { text-decoration: underline; text-decoration-color: var(--color-mute); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.study:hover a { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 </style>

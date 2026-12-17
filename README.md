@@ -97,11 +97,11 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
-The page has an **All / Work / Personal** filter, above the first section and on All by default. Work is code
+The page has an **All / Work / Personal** filter, above The Workshop and on All by default. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (fourteen tools). Personal is my own, written
-out of curiosity: seven tools here and everything in the other sections. The filter's
-counts are for the whole page (All 38, Work 14, Personal 24). Each card's `origin` in `app/data/catalog.ts` decides it, and a
+ICJIA address, plus Omsett, v6blick and zoneblick (nine tools in The Workshop). Personal is my own, written
+out of curiosity: seven tools here and everything in the sections after it. The filter's
+counts leave out the five accessibility tools, which always show (All 33, Work 9, Personal 24). Each card's `origin` in `app/data/catalog.ts` decides it, and a
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
 linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA tools in the Workshop.
 

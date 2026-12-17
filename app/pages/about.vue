@@ -30,7 +30,7 @@ const timeline = [
   { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102 in Canton, Missouri. A radio station simulator is in the works.' },
   { when: 'School', text: 'Knox College, an MA in English from Iowa State, and an MFA in fiction from Michigan.' },
   { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.' },
-  { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a web developer and technical writer.' },
+  { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
   { when: '2006', text: 'Became acting head of its information systems unit. A little over a year of that taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
   { when: '2007', text: 'Left to be production editor at DeVry University Press.' },
   // Worded to be true before and after retirement.
@@ -44,8 +44,8 @@ const timeline = [
       <h1 class="col-span-12 page-title">Christopher Schweda</h1>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy intro">
         <p>
-          I’ve built websites and software for Illinois state government since 1997, apart from
-          nearly two years as production editor at a university press. Before that, I was a
+          I’ve worked for Illinois state government since 1997, first as a technical writer and
+          then as a web developer, apart from nearly two years as production editor at a university press. Before that, I was a
           technical writer at Clift Communications in Chicago, where I wrote user documentation
           for Motorola cell phones. I also have an MFA in fiction from the University of Michigan.
         </p>
@@ -77,13 +77,21 @@ const timeline = [
         <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
         <p>Rudy loved it. It went into <a href="https://archive.org/details/manualsbase-id-60621">the manual</a>.</p>
         <p>
-          <strong>J. David Coldren</strong> taught me the web. In 1997, the Illinois Criminal Justice
-          Information Authority asked me to be its web designer. I knew nothing about it. Literally
-          nothing. <strong>Candice Kane</strong>, who ran the agency, figured I was smart enough to
-          learn, and sent me to work with Coldren, a former head of the Authority, at his new office
-          at the University of Illinois at Chicago. I went there every day for two years. He taught
-          me HTML, CSS, ColdFusion and PHP, and together we built the Authority’s first full
-          website, <a href="https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/">launched in 1998</a>.
+          In 1997, I joined the Illinois Criminal Justice Information Authority as a technical
+          writer and editor. My first boss there was Terrance Gough, who ran the Information
+          Systems Unit. I wrote the documentation for two of the Authority’s police systems, the
+          Police Information Management System (PIMS) and the Automated Law Enforcement
+          Communications System (ALECS), and traveled to police departments across the state with
+          several colleagues to teach officers how to use them.
+        </p>
+        <p>
+          Then <strong>Candice Kane</strong>, who ran the agency, asked if I wanted to be its web
+          developer. I knew nothing about it. Literally nothing. She figured I was smart enough to
+          learn, and sent me to work with <strong>J. David Coldren</strong>, a former head of the
+          Authority, at his new office at the University of Illinois at Chicago. I went there every
+          day for two years. He taught me HTML, CSS, JavaScript, ColdFusion and PHP. The Authority
+          had a tiny site then, all text. Together we built its first full website,
+          <a href="https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/">launched in 1998</a>.
         </p>
       </div>
     </section>
@@ -124,7 +132,7 @@ const timeline = [
     </section>
 
     <section class="g12 part" aria-labelledby="years-h">
-      <h2 id="years-h" class="col-span-12 lg:col-span-4 part-title">Nearly thirty years of web development</h2>
+      <h2 id="years-h" class="col-span-12 lg:col-span-4 part-title">More than twenty-five years of web development</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>I started with ColdFusion. Then came jQuery, then Vue and Nuxt, and now Astro. I learned them by using them on working government websites.</p>
         <p>Moving old sites forward has taught me more than any one framework. The tools get replaced every few years. The content, the addresses and the people who rely on them stay, so that’s what I build around.</p>
@@ -165,7 +173,8 @@ const timeline = [
 .rows > :first-child { padding-top: 4px; }
 .rows h3 { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
 .rows h3 a { display: inline-block; padding: 8px 0; }
-.rows h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.rows h3 a { text-decoration: underline; text-decoration-color: var(--color-mute); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.rows h3 a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .rows p, .rows dd { max-width: 38em; font-size: 18px; line-height: 1.55; color: var(--color-body); }
 
 .timeline > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; }

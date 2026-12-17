@@ -227,7 +227,7 @@ describe('index page', () => {
     expect(w.find('h1').text()).toBe('I write code. And fiction.')
     expect(w.find('h1 .signal').text()).toBe('And fiction.')
     expect(w.find('.who').text()).toBe('Christopher Schweda')
-    expect(w.find('.hero').text()).toContain('since 1997, apart from nearly two years at a university press')
+    expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
 
@@ -286,5 +286,12 @@ describe('index page', () => {
     w.unmount()
     await useRouter().replace('/')
     history.replaceState(null, '', '/')
+  })
+})
+
+describe('the selected case studies', () => {
+  it('name the project each one is about', async () => {
+    const w = await mountSuspended(IndexPage)
+    expect(w.findAll('#case-studies .project').map(p => p.text())).toEqual(['Adult Redeploy Illinois website', 'W1913', 'VogelTronics'])
   })
 })
