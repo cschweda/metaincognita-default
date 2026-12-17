@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect, afterEach } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import About from '~/pages/about.vue'
@@ -57,10 +58,15 @@ describe('/about', () => {
     expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
     const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
     expect(hrefs).toEqual([
-      'https://archive.org/details/manualsbase-id-60621',
+      '/startac.pdf',
       'https://ilga.gov/Legislation/PublicActs/View/094-0896',
       'https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/'
     ])
+  })
+
+  it('serves the StarTAC manual it links to, and says what the link opens', async () => {
+    expect(readFileSync('public/startac.pdf').subarray(0, 5).toString()).toBe('%PDF-')
+    expect((await open()).find('a[href="/startac.pdf"]').text()).toMatch(/PDF, 96 pages/)
   })
 
   // Facts an employer could check: see the design's anti-goals.
