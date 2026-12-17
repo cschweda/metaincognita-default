@@ -1,46 +1,36 @@
 <script setup lang="ts">
-import { zones, allItems, LEGACY_ANCHORS } from '~/data/catalog'
+import { zones, allItems, filterableItems, LEGACY_ANCHORS, type Zone } from '~/data/catalog'
 import { buildJsonLd } from '~/utils/jsonLd'
 import type { OriginChoice } from '~/components/OriginFilter.vue'
 
-// A zone's finished cards, then the ones flagged with a status ("In development").
-// The catalog already keeps flagged cards last (a test holds it to that); here they
-// become a group of their own under the grid, set apart by a labelled rule.
-//
-// The Workshop mixes code written for work at ICJIA with my own, so the page carries a
-// filter, above the sections: All (the default), Work or Personal. Every other zone (VogelTronics, the
-// casino, the fiction, the retro games) is personal, so Work hides those zones
-// outright and shows only the ICJIA tools; Personal and All show them whole.
-// A zone's count stays its whole count. The filter's own counts are for the whole
-// page, since that is what it filters: every project, the ICJIA tools, and my own
-// (the personal tools in The Workshop plus every other zone).
-const FILTERED_ZONE = 'workshop'
+// The accessibility tools come first and always show. Everything after them is under a
+// filter: All (the default), Work or Personal. The Workshop mixes code written for work
+// at ICJIA with my own; every zone after it is personal, so Work hides those zones
+// outright and shows only the Workshop's ICJIA tools. A zone's count stays its whole
+// count. The filter's own counts are for everything it covers, not the whole page.
+const [accessibility, ...rest] = zones as [Zone, ...Zone[]]
 const CHOICES: OriginChoice[] = ['all', 'work', 'personal']
-// Shared with the top bar (useOrigin). It starts on All; a filter the address asks
+// Shared with the section links (useOrigin). It starts on All; a filter the address asks
 // for is applied on mount, below, and leaving the page puts it back on All.
 const origin = useOrigin()
 
-const workCount = allItems.filter(i => i.origin === 'work').length
+const workCount = filterableItems.filter(i => i.origin === 'work').length
 const originCounts: Record<OriginChoice, number> = {
-  all: allItems.length,
+  all: filterableItems.length,
   work: workCount,
-  personal: allItems.length - workCount
+  personal: filterableItems.length - workCount
 }
 
 /** Whether a zone is on the page under the current choice. */
-const shows = (zoneId: string) => origin.value !== 'work' || zoneId === FILTERED_ZONE
+const shows = (zoneId: string) => origin.value !== 'work' || zoneId === 'workshop' || zoneId === accessibility.id
 
-const floors = computed(() => zones.flatMap((zone, i) => {
-  if (!shows(zone.id)) return []
-  const filtered = zone.id === FILTERED_ZONE && origin.value !== 'all'
-  const items = filtered ? zone.items.filter(item => item.origin === origin.value) : zone.items
-  return [{
+const floors = computed(() => rest
+  .map((zone, i) => ({
     zone,
-    index: i + 1,
-    open: items.filter(item => !item.status),
-    pending: items.filter(item => item.status)
-  }]
-}))
+    index: i + 2,
+    only: zone.id === 'workshop' && origin.value !== 'all' ? origin.value : undefined
+  }))
+  .filter(({ zone }) => shows(zone.id)))
 
 // A section asked for by the address (a link in the top bar, an old anchor) that Work
 // has hidden: show everything again, so the link lands on its section, and go there.
@@ -60,15 +50,6 @@ watch(origin, (value) => {
   else url.searchParams.set('show', value)
   history.replaceState(history.state, '', url)
 })
-
-// Three to a row on a wide screen, two on a tablet, one on a phone. The showcase
-// (an umbrella project with a suite to list) takes the whole row. The Workshop runs
-// two to a row from the tablet up. A card left alone on its last row keeps its one
-// column and leaves the other empty: stretched across both, it reads as huge.
-const span = (zoneId: string, s: string) => {
-  if (s === 'showcase') return 'col-span-12'
-  return zoneId === 'workshop' ? 'col-span-12 md:col-span-6' : 'col-span-12 md:col-span-6 lg:col-span-4'
-}
 
 const { dateModified } = useRuntimeConfig().public
 useHead({
@@ -124,62 +105,26 @@ onBeforeUnmount(() => {
     <main>
       <TheHero />
 
-      <!-- Above the sections, not inside the first one: it filters the whole page. -->
+      <ProjectZone :zone="accessibility" :index="1" />
+
+      <!-- Above the sections it covers, inside none of them. -->
       <div id="show" class="wrap page-filter">
         <OriginFilter
           v-model="origin"
           name="origin"
           :counts="originCounts"
+          :above="accessibility.items.length"
           unit="project"
         />
       </div>
 
-      <section
-        v-for="{ zone, index, open, pending } in floors"
-        :id="zone.id"
+      <ProjectZone
+        v-for="{ zone, index, only } in floors"
         :key="zone.id"
-        class="zone wrap"
-        :aria-labelledby="`${zone.id}-h`"
-      >
-        <ZoneSign
-          :heading-id="`${zone.id}-h`"
-          :index="index"
-          :sign="zone.sign"
-          :title="zone.title"
-          :title-accent="zone.titleAccent"
-          :sub="zone.sub"
-          :count="zone.items.length"
-          :unit="zone.unit"
-        />
-
-        <div v-if="open.length" class="g12 floor">
-          <GameCabinet
-            v-for="item in open"
-            :key="item.domain"
-            :class="span(zone.id, item.span)"
-            :item="item"
-          />
-        </div>
-
-        <!-- Not open yet: the same cards, apart from the live ones under a rule of
-             their own. The label is the group's name, so it is announced once. -->
-        <div
-          v-if="pending.length"
-          class="bench"
-          role="group"
-          :aria-labelledby="`${zone.id}-pending`"
-        >
-          <p :id="`${zone.id}-pending`" class="bench-label">{{ pending[0]!.status }}</p>
-          <div class="g12 floor floor-pending">
-            <GameCabinet
-              v-for="item in pending"
-              :key="item.domain"
-              :class="span(zone.id, item.span)"
-              :item="item"
-            />
-          </div>
-        </div>
-      </section>
+        :zone="zone"
+        :index="index"
+        :only="only"
+      />
     </main>
 
     <TheFooter />
@@ -187,24 +132,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.zone { margin-top: clamp(96px, 11vw, 160px); }
-
-/* The filter sits between the opening and the first section, nearer the section's
-   rule than the opening, so it reads as the control for everything below it. */
-.page-filter { margin-top: clamp(72px, 8vw, 120px); }
+/* The filter sits nearer the first section it covers than the section before it. */
+.page-filter { margin-top: clamp(96px, 11vw, 160px); }
 .page-filter :deep(.filter) { margin-top: 0; }
 .page-filter + .zone { margin-top: 40px; }
-
-.floor {
-  margin-top: 72px;
-  row-gap: 64px;
-}
-
-.bench {
-  margin-top: 96px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-rule);
-}
-.bench-label { font-size: 15px; font-weight: 700; color: var(--color-mute); }
-.floor-pending { margin-top: 32px; }
 </style>

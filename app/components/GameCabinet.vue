@@ -40,6 +40,14 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
       <h3 class="cab-title">{{ item.title }}</h3>
       <p class="cab-desc">{{ item.description }}</p>
 
+      <!-- The figures behind a lead project's claims, with the day they were counted. -->
+      <template v-if="item.evidence?.length">
+        <ul class="evidence">
+          <li v-for="e in item.evidence" :key="e.label"><b>{{ e.figure }}</b> <span>{{ e.label }}</span></li>
+        </ul>
+        <p class="evidence-date">Counted {{ item.evidenceAsOf }}.</p>
+      </template>
+
       <!-- An umbrella project's tools. The card itself opens the umbrella site; each
            tool carries only its own source link, raised above the card's overlay. -->
       <ul v-if="item.suite?.length" class="suite">
@@ -214,6 +222,31 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
   .cab-showcase .label { margin-top: 0; }
 }
 .cab-showcase .cab-title { font-size: clamp(32px, 3vw, 44px); letter-spacing: -0.03em; }
+
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-rule);
+}
+.evidence b {
+  display: block;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-paper);
+  font-variant-numeric: tabular-nums;
+}
+.evidence span {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--color-mute);
+}
+.evidence-date { margin-top: 16px; font-size: 13px; color: var(--color-mute); }
 
 .suite {
   margin-top: 20px;

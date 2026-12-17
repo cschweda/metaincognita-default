@@ -9,12 +9,13 @@ describe('TheHeader', () => {
     const links = w.findAll('nav.row a')
     expect(links.map(a => a.attributes('href'))).toEqual(zones.map(z => `#${z.id}`))
     expect(links.map(a => a.text())).toEqual([
-      '01 Workshop',
-      '02 VogelTronics',
-      '03 Casino Table Games',
-      '04 Casino Machines',
-      '05 Interactive Fiction',
-      '06 Retro & Simulations'
+      '01 Accessibility',
+      '02 Workshop',
+      '03 VogelTronics',
+      '04 Casino Table Games',
+      '05 Casino Machines',
+      '06 Interactive Fiction',
+      '07 Retro & Simulations'
     ])
   })
 
@@ -25,8 +26,8 @@ describe('TheHeader', () => {
     try {
       origin.value = 'work'
       await w.vm.$nextTick()
-      expect(w.findAll('nav.row a').map(a => a.text())).toEqual(['01 Workshop'])
-      expect(w.findAll('#site-menu a').map(a => a.text())).toEqual(['01 Workshop'])
+      expect(w.findAll('nav.row a').map(a => a.text())).toEqual(['01 Accessibility', '02 Workshop'])
+      expect(w.findAll('#site-menu a').map(a => a.text())).toEqual(['01 Accessibility', '02 Workshop'])
       origin.value = 'personal'
       await w.vm.$nextTick()
       expect(w.findAll('nav.row a')).toHaveLength(zones.length)

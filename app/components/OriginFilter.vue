@@ -7,8 +7,10 @@ export type OriginChoice = 'all' | Origin
 const props = defineProps<{
   /** Names the radio group, and prefixes its ids, so two filters never collide. */
   name: string
-  /** How many projects each choice shows on the whole page, printed beside its label. */
+  /** How many projects each choice shows, printed beside its label. */
   counts: Record<OriginChoice, number>
+  /** How many accessibility tools sit above the filter, always shown: work too. */
+  above: number
   /** Singular noun for the status line ("project"). */
   unit: string
 }>()
@@ -25,7 +27,7 @@ const options: { value: OriginChoice, label: string }[] = [
 // means. It is a status region, so a screen reader hears it when the choice changes.
 const status = computed(() => {
   const all = countLabel(props.counts.all, props.unit)
-  if (choice.value === 'work') return `Showing ${props.counts.work} of ${all}: written for work at ICJIA. The personal sections are hidden.`
+  if (choice.value === 'work') return `Showing ${props.counts.work} of ${all}: written for work at ICJIA, along with the ${props.above} accessibility tools above. The personal sections are hidden.`
   if (choice.value === 'personal') return `Showing ${props.counts.personal} of ${all}: my own projects, written out of curiosity.`
   return `Showing all ${all}: work and personal.`
 })

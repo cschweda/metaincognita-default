@@ -1,13 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { zones, allItems, LEGACY_ANCHORS, type Span } from '~/data/catalog'
+import { zones, allItems, filterableItems, LEGACY_ANCHORS, type Span } from '~/data/catalog'
 
 const SPANS: Span[] = ['std', 'wide', 'feature', 'banner', 'shot', 'showcase']
 
 describe('catalog', () => {
-  it('has exactly six zones in floor order — the workshop first, then VogelTronics', () => {
-    expect(zones.map(z => z.id)).toEqual(['workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games-tools-and-simulations'])
+  it('has exactly seven zones in floor order — accessibility first, then the workshop', () => {
+    expect(zones.map(z => z.id)).toEqual(['accessibility', 'workshop', 'vogeltronics', 'casino-table-games', 'casino-machines', 'interactive-fiction', 'retro-games-tools-and-simulations'])
   })
 
   // A section's anchor is a link people are given, so it reads as the section's name:
@@ -24,7 +24,7 @@ describe('catalog', () => {
 
   it('carries all thirty-eight apps', () => {
     expect(allItems).toHaveLength(38)
-    expect(zones.map(z => z.items.length)).toEqual([21, 3, 4, 4, 1, 5])
+    expect(zones.map(z => z.items.length)).toEqual([5, 16, 3, 4, 4, 1, 5])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -70,8 +70,8 @@ describe('catalog', () => {
 
   // Every card leads with its app's own og:image. The frotz, Inc. umbrella is the one
   // showcase (a whole row, with its suite); everything else is a shot in the grid.
-  it('gives every app a picture card, with one showcase for the umbrella project', () => {
-    expect(allItems.filter(i => i.span === 'showcase').map(i => i.domain)).toEqual(['frotzinc.com'])
+  it('gives every app a picture card, with a showcase for the Audit and the umbrella project', () => {
+    expect(allItems.filter(i => i.span === 'showcase').map(i => i.domain)).toEqual(['audit.icjia.app', 'frotzinc.com'])
     for (const item of allItems) {
       expect(['shot', 'showcase'], item.domain).toContain(item.span)
       // a scene is drawn only where there is no picture, and now there always is one
@@ -138,10 +138,11 @@ describe('catalog', () => {
   // The Workshop's All / Work / Personal filter reads `origin`. Work is code written
   // for ICJIA: anything under the ICJIA organisation or on an ICJIA address, plus
   // Omsett, v6blick and zoneblick, which are named so by hand.
-  it('marks every Workshop tool as work or personal, and nothing else', () => {
+  it('marks every Accessibility tool as work, every Workshop tool as either, and nothing else', () => {
     for (const zone of zones) {
       for (const item of zone.items) {
-        if (zone.id === 'workshop') expect(['work', 'personal'], item.domain).toContain(item.origin)
+        if (zone.id === 'accessibility') expect(item.origin, item.domain).toBe('work')
+        else if (zone.id === 'workshop') expect(['work', 'personal'], item.domain).toContain(item.origin)
         else expect(item.origin, item.domain).toBeUndefined()
       }
     }
@@ -153,12 +154,28 @@ describe('catalog', () => {
       if (/icjia/i.test(`${item.title} ${item.domain} ${item.repo ?? ''}`)) expect(item.origin, item.domain).toBe('work')
     }
     expect(workshop.filter(i => i.origin === 'work').map(i => i.title)).toEqual([
-      'axecap', 'contrastcap', 'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
-      'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
+      'ICJIA Markdown Editor 2.0', 'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'zoneblick'
     ])
     expect(workshop.filter(i => i.origin === 'personal').map(i => i.title)).toEqual([
       'aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'
     ])
+  })
+
+  it('leads with the accessibility tools, the Audit first', () => {
+    expect(zones[0]!.items.map(i => i.title)).toEqual([
+      'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap'
+    ])
+    expect(filterableItems).toHaveLength(33)
+    expect(filterableItems.some(i => zones[0]!.items.includes(i))).toBe(false)
+  })
+
+  it('carries evidence only on a showcase, and always with the day it was counted', () => {
+    expect(allItems.filter(i => i.evidence).map(i => i.domain)).toEqual(['audit.icjia.app'])
+    for (const item of allItems) {
+      expect(Boolean(item.evidence), item.domain).toBe(Boolean(item.evidenceAsOf))
+      if (item.evidence) expect(item.span).toBe('showcase')
+    }
+    expect(zones[0]!.items[0]!.evidence!.map(e => e.figure)).toEqual(['13,180', '6,766', '325', '68'])
   })
 
   it('uses unique domains', () => {

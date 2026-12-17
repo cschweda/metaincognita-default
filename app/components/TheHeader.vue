@@ -8,7 +8,7 @@ const allLinks = zones.map((z, i) => ({ id: z.id, label: z.nav, n: String(i + 1)
 // Under the Workshop filter's Work choice the page shows only the Workshop, so the
 // bar links only there: every other section is personal and hidden.
 const origin = useOrigin()
-const links = computed(() => origin.value === 'work' ? allLinks.filter(l => l.id === 'workshop') : allLinks)
+const links = computed(() => origin.value === 'work' ? allLinks.filter(l => l.id === 'workshop' || l.id === 'accessibility') : allLinks)
 
 const open = ref(false)
 const button = ref<HTMLButtonElement | null>(null)

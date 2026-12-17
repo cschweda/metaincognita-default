@@ -121,6 +121,15 @@ describe('GameCabinet', () => {
     expect(w.find('.suite a.src').attributes('href')).toBe('https://github.com/cschweda/frotzsmith')
   })
 
+  it('draws a showcase\'s evidence, and the day it was counted', async () => {
+    const evidence = [{ figure: '325', label: 'documents built to fool it' }]
+    const w = await mountSuspended(GameCabinet, { props: { item: { ...shot, span: 'showcase', evidence, evidenceAsOf: 'December 17, 2026' } } })
+    expect(w.find('.evidence li').text().replace(/\s+/g, ' ')).toBe('325 documents built to fool it')
+    expect(w.find('.evidence-date').text()).toBe('Counted December 17, 2026.')
+    const plain = await mountSuspended(GameCabinet, { props: { item: shot } })
+    expect(plain.find('.evidence').exists()).toBe(false)
+  })
+
   // Every card link leaves the site: each click is a Plausible outbound-link event
   // naming the app and which of its links was followed.
   it('reports a click on the live link to Plausible', async () => {

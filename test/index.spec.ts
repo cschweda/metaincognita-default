@@ -35,7 +35,7 @@ describe('index page', () => {
     const workshop = w.find('#workshop')
 
     const live = workshop.find('.floor:not(.floor-pending)')
-    expect(live.findAll('.cab')).toHaveLength(20)
+    expect(live.findAll('.cab')).toHaveLength(15)
     expect(live.findAll('.cab-pending')).toHaveLength(0)
 
     const bench = workshop.find('.bench')
@@ -44,16 +44,45 @@ describe('index page', () => {
     expect(bench.find('#workshop-pending').text()).toBe('In development')
     expect(bench.findAll('.cab-title').map(t => t.text())).toEqual(['Tirunculus'])
     expect(bench.findAll('.cab').every(c => c.classes('cab-pending'))).toBe(true)
-    expect(live.findAll('.cab-title').map(t => t.text()).slice(-6)).toEqual(['Utenat', 'v6blick', 'viewcap', 'voicecap', 'W1913', 'zoneblick'])
+    expect(live.findAll('.cab-title').map(t => t.text()).slice(-6)).toEqual(['Squish', 'Utenat', 'v6blick', 'viewcap', 'W1913', 'zoneblick'])
   })
 
   // The Workshop runs two to a row. A card alone on its last row keeps one column.
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(21)
+    expect(cards).toHaveLength(16)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
+  })
+
+  it('leads with the Audit across the row, then the other accessibility tools two to a row', async () => {
+    const w = await mountSuspended(IndexPage)
+    const cards = w.findAll('#accessibility .cab')
+    expect(cards).toHaveLength(5)
+    expect(cards[0]!.classes()).toContain('cab-showcase')
+    expect(cards[0]!.find('.evidence').exists()).toBe(true)
+    expect(cards.slice(1).every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
+  })
+
+  // Under every choice: they are what an employer came to see.
+  it('always shows the accessibility tools, above the filter', async () => {
+    const w = await mountSuspended(IndexPage)
+    for (const choice of ['work', 'personal', 'all']) {
+      await w.find(`#show input[value="${choice}"]`).setValue(true)
+      expect(w.findAll('#accessibility .cab'), choice).toHaveLength(5)
+    }
+    const order = w.findAll('#accessibility, #show, #workshop').map(e => e.attributes('id'))
+    expect(order).toEqual(['accessibility', 'show', 'workshop'])
+  })
+
+  it('puts the filter back on All when the page is left', async () => {
+    const w = await mountSuspended(IndexPage)
+    await w.find('#show input[value="personal"]').setValue(true)
+    expect(useOrigin().value).toBe('personal')
+    w.unmount()
+    expect(useOrigin().value).toBe('all')
+    history.replaceState(null, '', '/')
   })
 
   // The Workshop's filter: All (the default), Work (written for ICJIA) or Personal.
@@ -61,7 +90,7 @@ describe('index page', () => {
     const titles = (w: Awaited<ReturnType<typeof mountSuspended>>) =>
       w.findAll('#workshop .cab-title').map(t => t.text())
 
-    it('is a radio group of three, on All by default, above the sections', async () => {
+    it('is a radio group of three, on All by default, above the sections it covers', async () => {
       const w = await mountSuspended(IndexPage)
       expect(w.findAll('.filter')).toHaveLength(1)
       // between the opening and the first section, inside none of them
@@ -73,19 +102,18 @@ describe('index page', () => {
       expect(radios.map(r => r.attributes('value'))).toEqual(['all', 'work', 'personal'])
       expect(new Set(radios.map(r => r.attributes('name'))).size).toBe(1)
       expect(radios.map(r => (r.element as HTMLInputElement).checked)).toEqual([true, false, false])
-      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 38', 'Work 14', 'Personal 24'])
-      expect(w.find('#show [role="status"]').text()).toBe('Showing all 38 projects: work and personal.')
+      expect(set.findAll('.segment').map(l => l.text().replace(/\s+/g, ' '))).toEqual(['All 33', 'Work 9', 'Personal 24'])
+      expect(w.find('#show [role="status"]').text()).toBe('Showing all 33 projects: work and personal.')
     })
 
     it('shows only the ICJIA tools on Work, with no in-development group', async () => {
       const w = await mountSuspended(IndexPage)
       await w.find('#show input[value="work"]').setValue(true)
       expect(titles(w)).toEqual([
-        'axecap', 'contrastcap', 'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Markdown Editor 2.0',
-        'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'voicecap', 'zoneblick'
+        'ICJIA Markdown Editor 2.0', 'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'zoneblick'
       ])
       expect(w.find('#workshop .bench').exists()).toBe(false)
-      expect(w.find('#show [role="status"]').text()).toBe('Showing 14 of 38 projects: written for work at ICJIA. The personal sections are hidden.')
+      expect(w.find('#show [role="status"]').text()).toBe('Showing 9 of 33 projects: written for work at ICJIA, along with the 5 accessibility tools above. The personal sections are hidden.')
     })
 
     it('shows only my own tools on Personal, the one in development still last', async () => {
@@ -93,7 +121,7 @@ describe('index page', () => {
       await w.find('#show input[value="personal"]').setValue(true)
       expect(titles(w)).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
       expect(w.findAll('#workshop .bench .cab-title').map(t => t.text())).toEqual(['Tirunculus'])
-      expect(w.find('#show [role="status"]').text()).toBe('Showing 24 of 38 projects: my own projects, written out of curiosity.')
+      expect(w.find('#show [role="status"]').text()).toBe('Showing 24 of 33 projects: my own projects, written out of curiosity.')
     })
 
     // Every zone but the Workshop is personal: Work hides them, so nothing on the page
@@ -102,17 +130,17 @@ describe('index page', () => {
       const w = await mountSuspended(IndexPage)
       const ids = () => w.findAll('main > section.zone').map(s => s.attributes('id'))
       await w.find('#show input[value="work"]').setValue(true)
-      expect(ids()).toEqual(['workshop'])
-      expect(w.findAll('article.cab')).toHaveLength(14)
-      expect(w.find('#workshop .count-n').text()).toBe('21')
+      expect(ids()).toEqual(['accessibility', 'workshop'])
+      expect(w.findAll('article.cab')).toHaveLength(5 + 9)
+      expect(w.find('#workshop .count-n').text()).toBe('16')
       expect(w.text()).not.toContain('KV103')
       expect(w.text()).not.toContain('PulpFrame')
       expect(w.find('#workshop-h').exists()).toBe(true)
 
       await w.find('#show input[value="personal"]').setValue(true)
       expect(ids()).toEqual(zones.map(z => z.id))
-      const others = zones.filter(z => z.id !== 'workshop').reduce((n, z) => n + z.items.length, 0)
-      expect(w.findAll('article.cab')).toHaveLength(7 + others)
+      const others = zones.filter(z => z.id !== 'workshop' && z.id !== 'accessibility').reduce((n, z) => n + z.items.length, 0)
+      expect(w.findAll('article.cab')).toHaveLength(5 + 7 + others)
       expect(w.text()).toContain('KV103')
       expect(w.text()).toContain('PulpFrame')
 
@@ -162,7 +190,7 @@ describe('index page', () => {
       history.replaceState(null, '', '/?show=everything')
       const unknown = await mountSuspended(IndexPage)
       await nextTick()
-      expect(titles(unknown)).toHaveLength(21)
+      expect(titles(unknown)).toHaveLength(16)
       history.replaceState(null, '', '/')
     })
 
@@ -173,10 +201,10 @@ describe('index page', () => {
       history.replaceState(null, '', '/')
       const w = await mountSuspended(IndexPage)
       try {
-        expect(titles(w)).toHaveLength(21)
+        expect(titles(w)).toHaveLength(16)
         await useRouter().replace('/?show=work#pit')
         await nextTick()
-        expect(titles(w)).toHaveLength(21)
+        expect(titles(w)).toHaveLength(16)
         expect(w.find('#casino-table-games').exists()).toBe(true)
         expect(window.location.hash).toBe('#casino-table-games')
       } finally {

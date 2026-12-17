@@ -44,7 +44,7 @@ describe('llms.txt', () => {
 
   it('has a heading per section, in page order', () => {
     expect(lines.filter(l => l.startsWith('## ')).map(l => l.slice(3))).toEqual([
-      'The Workshop', 'VogelTronics', 'Casino Table Games', 'Casino Machines',
+      'Accessibility', 'The Workshop', 'VogelTronics', 'Casino Table Games', 'Casino Machines',
       'Interactive Fiction', 'Retro Games, Tools, and Simulations'
     ])
   })
