@@ -63,17 +63,26 @@ work (Omsett, v6blick and zoneblick).
 
 ## The collection
 
+### Accessibility
+
+| Tool | Live | Source | What it is |
+| --- | --- | --- | --- |
+| ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
+| ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
+| voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
+| axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
+| contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
+
+ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
+`evidenceAsOf` in the catalog). The other four run two to a row.
+
 ### The Workshop — tools
 
 | Tool | Live | Source | What it is |
 | --- | --- | --- | --- |
 | aiden-portal | `aiden-portal.netlify.app` (demo) | [source](https://github.com/cschweda/aiden-portal) | A dashboard for a Fellow Aiden coffee brewer — live brew trace, profiles, schedules, brew log, descale tally — reachable only over Tailscale. The link is the demo, on invented data. |
-| axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
-| contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
 | Drafter | `drafter.dev` | [source](https://github.com/cschweda/drafter) | Screenplays and stage plays in plain-text Fountain, with the formatted pages building as you type; novels in Markdown. |
 | Fotobogen | `fotobogen.com` | [source](https://github.com/cschweda/fotobogen) | Free, open-source software for running your own photo website: install it, upload your pictures, publish them at your own address. |
-| ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
-| ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
 | ICJIA Markdown Editor 2.0 | `markdown.icjia.cloud` | [source](https://github.com/ICJIA/icjia-markdown-editor-2026) | An accessible Markdown editor for ICJIA researchers: write, preview and export. |
 | Ipsumify | `ipsumify.com` | [source](https://github.com/ICJIA/ipsumify-next-2026) | Lorem ipsum placeholder text with Markdown support, themed variants and a free public API. |
 | lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
@@ -84,7 +93,6 @@ work (Omsett, v6blick and zoneblick).
 | Utenat | `utenat.com` | [source](https://github.com/cschweda/utenat) | Free, open-source software for memorizing anything you need to say aloud: a monologue, a speech, a poem, a part in a scene. |
 | v6blick | `cschweda.github.io/v6blick` | [source](https://github.com/cschweda/v6blick) | An IPv6 readiness test for websites, written in Rust: it connects to a site over IPv4 and over IPv6 separately, compares the two, and says what breaks for a visitor without IPv4 and how to fix it. An early build, with no domain of its own, so the card links its GitHub Pages site. |
 | viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
-| voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
@@ -95,7 +103,7 @@ ICJIA address, plus Omsett, v6blick and zoneblick (fourteen tools). Personal is 
 out of curiosity: seven tools here and everything in the other sections. The filter's
 counts are for the whole page (All 38, Work 14, Personal 24). Each card's `origin` in `app/data/catalog.ts` decides it, and a
 test holds the ICJIA rule. The choice is kept in the address, so a filtered view can be
-linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA code.
+linked to: `metaincognita.com/?show=work#workshop` shows only the ICJIA tools in the Workshop.
 
 The eleven tools under the ICJIA organisation (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
 Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
@@ -120,8 +128,8 @@ site goes live.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are twenty-one tools, two to a row
-on a wide screen: twenty live, then the one in development.
+site), so its picture was made for this page. There are sixteen tools, two to a row
+on a wide screen: fifteen live, then the one in development.
 
 ### VogelTronics — A Fictional History
 
@@ -198,21 +206,22 @@ Swiss, and dark (v3.0.0; it replaced the neon casino-floor design).
 
 - **Grid:** twelve columns, 24px gutters, 1440px maximum width with 64px margins
   (`.wrap` and `.g12` in `main.css`). Cards run three to a row on a wide screen, two on a
-  tablet, one on a phone. The Workshop runs two to a row; the frotz, Inc. showcase takes a whole row.
+  tablet, one on a phone. Accessibility and The Workshop run two to a row; a showcase
+  (the Accessibility Audit, and frotz, Inc.) takes a whole row.
 - **Type:** one grotesque. **Helvetica Neue** where the system has it, then
   **Inter Tight** (self-hosted by `@nuxt/fonts`, the closest free match), then Arial.
 - **Colour:** an ink ground (`#111111`), paper-white headings, two greys for body text
   and captions, hairline rules, and **one accent, a muted signal green (`#5aa67d`)**,
-  used sparingly: "Given away." in the opening, the lead words of each section title
+  used sparingly: "And fiction." in the opening, "Given away." over the catalog, the lead words of each section title
   ("Tools I built", "VogelTronics:", "Casino Table Games", "Casino Machines",
   "Interactive Fiction", "Retro": a zone's optional `titleAccent`), and the focus ring.
   All tokens live in the `@theme` block of `app/assets/css/main.css`.
 - **Cards:** every card leads with its app's own og:image, copied into
   `public/workshop/` as WebP (the CSP is `img-src 'self'`). A card without one would
   show its lucide pictogram instead; none does today. Under the picture: the badge and its caption, the title, the description, then the live address
-  and the source link. The whole card is one click target (the live link stretches
-  over it); the source link sits above it.
-- **Navigation:** a sticky top bar with the six zones, numbered. Below 1200px wide it
+  and the source link, with a "Case study" link where there is one. The whole card is one
+  click target (the live link stretches over it); the other links sit above it.
+- **Navigation:** a sticky top bar with Case studies, Projects and About. Below 640px wide it
   folds into a **Menu** button (`aria-expanded`, closes on Escape or on a link).
 - **Accessibility:** WCAG 2.1 AA. Running text is at least 7.4:1 against the ground and
   the accent is 6.5:1; every interactive target is at least 44px; one visible focus
@@ -236,28 +245,43 @@ for reuse.
 
 ```
 app/
-  app.vue              # UApp wrapper + the sticky header
+  app.vue              # UApp wrapper, the sticky header and the footer
   app.config.ts        # Nuxt UI theme (green primary, neutral greys)
   assets/css/main.css  # design tokens, the 12-column grid, focus ring
   components/
-    TheHeader.vue      # wordmark + numbered zone nav; folds into a Menu button
-    TheHero.vue        # the thesis, the facts and the lede
+    TheHeader.vue      # wordmark + three links; folds into a Menu button
+    TheHero.vue        # the home page's opening: name, headline, introduction
+    SelectedStudies.vue # three case studies on the home page
+    CatalogIntro.vue   # "Built out of curiosity. Given away.", over the catalog
+    SectionIndex.vue   # the catalog's sections, numbered
+    ProjectZone.vue    # one section: its sign and its cards
+    CaseStudy.vue      # the layout every case study shares
+    StudyPicture.vue   # a case study's picture
+    CodeBlock.vue      # code that scrolls inside its box, by keyboard too
     ZoneSign.vue       # a zone's number, name, count, title and sub
-    OriginFilter.vue   # the page's All / Work / Personal filter
+    OriginFilter.vue   # the catalog's All / Work / Personal filter
     GameCabinet.vue    # a card: plate (og:image or pictogram), badge, copy, links
-    TheFooter.vue      # the claims, the GitHub link, fine print
+    TheFooter.vue      # who made this, the GitHub link, fine print
     CabinetArt.vue     # line-art scenes from the neon design; not drawn in v3
-  data/catalog.ts      # zone-shaped data (zones, allItems)
+  composables/usePageMeta.ts # each page's title, description, canonical, pageview
+  data/
+    catalog.ts         # zone-shaped data (zones, allItems, filterableItems)
+    caseStudies.ts     # each case study's facts, in reading order
+    site.ts            # name, role, email, availability, links
   utils/
     countLabel.ts      # "14 tools", "1 suite"
     jsonLd.ts          # JSON-LD structured data builder
     llmsTxt.ts         # builds /llms.txt from the catalog
     siteDescription.ts # shared site description for meta tags and structured data
-  pages/index.vue      # composes hero + zones + footer
+  pages/
+    index.vue          # the home page
+    about.vue
+    work/              # the case study index, and one page per study
 server/
   routes/llms.txt.ts   # /llms.txt, prerendered to a static file
 public/
   og-image.png         # Swiss social share card (rendered from og-image.svg)
+  work/                # the case studies' pictures
   workshop/            # the cards' pictures (the apps' og:images), as WebP
   apple-touch-icon.png # 180×180, full-bleed — iOS masks its own corners
   favicon.svg
@@ -283,7 +307,7 @@ and add an item to a zone's `items` array (in The Workshop, in alphabetical orde
   span: 'shot',                          // see below
   shot: '/workshop/new-tool.webp',       // its og:image
   category: 'UtilitiesApplication',      // schema.org category; defaults to GameApplication
-  origin: 'personal',                    // The Workshop only: 'work' or 'personal'
+  origin: 'personal',                    // Accessibility ('work') and The Workshop only
   // runsOn: 'macOS, Linux'              // an npm package only: what it installs on
 }
 ```
