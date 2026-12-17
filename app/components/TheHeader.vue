@@ -1,14 +1,26 @@
 <script setup lang="ts">
-import { zones } from '~/data/catalog'
+// The top bar: the wordmark and three places. Root-relative links, so they work from
+// every page. From a small tablet up they sit in a row; below, behind a button.
+const LINKS = [
+  { to: '/work', label: 'Case studies' },
+  { to: '/#projects', label: 'Projects' },
+  { to: '/about', label: 'About' }
+]
 
-// The top bar: the wordmark and the six rooms, numbered in floor order. On a wide
-// screen the rooms sit in a row; below 1200px they fold into a menu behind a button.
-const allLinks = zones.map((z, i) => ({ id: z.id, label: z.nav, n: String(i + 1).padStart(2, '0') }))
+const route = useRoute()
+// a prerendered folder can be served with a trailing slash
+const path = computed(() => route.path.replace(/(.)\/$/, '$1'))
 
-// Under the Workshop filter's Work choice the page shows only the Workshop, so the
-// bar links only there: every other section is personal and hidden.
-const origin = useOrigin()
-const links = computed(() => origin.value === 'work' ? allLinks.filter(l => l.id === 'workshop' || l.id === 'accessibility') : allLinks)
+/** `page` for the page itself, `true` for the section it belongs to. Projects is part of a page, so never. */
+function current(to: string) {
+  if (path.value === to) return 'page' as const
+  return path.value.startsWith(`${to}/`) ? 'true' as const : undefined
+}
+
+// The router does nothing for a link to the page it is already on.
+function toTop() {
+  if (path.value === '/') window.scrollTo({ top: 0 })
+}
 
 const open = ref(false)
 const button = ref<HTMLButtonElement | null>(null)
@@ -31,7 +43,7 @@ function onWide(e: MediaQueryListEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKey)
-  wide = window.matchMedia('(min-width: 1200px)')
+  wide = window.matchMedia('(min-width: 640px)')
   wide.addEventListener('change', onWide)
 })
 onBeforeUnmount(() => {
@@ -43,12 +55,14 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <div class="wrap bar">
-      <a href="#top" class="wm">metaincognita</a>
+      <NuxtLink to="/" class="wm" @click="toTop">metaincognita</NuxtLink>
 
-      <nav class="row" aria-label="Sections">
+      <nav class="row" aria-label="Main">
         <ul>
-          <li v-for="l in links" :key="l.id">
-            <a :href="`#${l.id}`"><span class="n">{{ l.n }}</span> {{ l.label }}</a>
+          <li v-for="l in LINKS" :key="l.to">
+            <NuxtLink v-slot="{ href, navigate }" :to="l.to" custom>
+              <a :href="href" :aria-current="current(l.to)" @click="navigate">{{ l.label }}</a>
+            </NuxtLink>
           </li>
         </ul>
       </nav>
@@ -66,10 +80,12 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <nav v-show="open" id="site-menu" class="panel" aria-label="Sections">
+    <nav v-show="open" id="site-menu" class="panel" aria-label="Main">
       <ul class="wrap">
-        <li v-for="l in links" :key="l.id">
-          <a :href="`#${l.id}`" @click="close()"><span class="n">{{ l.n }}</span> {{ l.label }}</a>
+        <li v-for="l in LINKS" :key="l.to">
+          <NuxtLink v-slot="{ href, navigate }" :to="l.to" custom>
+            <a :href="href" :aria-current="current(l.to)" @click="(e) => { close(); navigate(e) }">{{ l.label }}</a>
+          </NuxtLink>
         </li>
       </ul>
     </nav>
@@ -101,7 +117,7 @@ onBeforeUnmount(() => {
   padding: 12px 0;
 }
 
-.n { color: var(--color-mute); font-variant-numeric: tabular-nums; }
+a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--color-signal); }
 
 /* the row: wide screens only */
 .row { display: none; }
@@ -151,7 +167,7 @@ onBeforeUnmount(() => {
 }
 .panel a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-@media (min-width: 1200px) {
+@media (min-width: 640px) {
   .row { display: block; }
   .menu-btn { display: none; }
   /* the row is showing; a menu left open must not linger under it */

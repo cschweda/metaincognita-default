@@ -14,7 +14,7 @@ export function buildJsonLd(items: CatalogItem[], modified?: string) {
       {
         '@type': 'WebSite',
         '@id': `${SITE}/#website`,
-        name: 'Metaincognita Workshop',
+        name: 'Metaincognita',
         url: SITE,
         description: SITE_DESCRIPTION,
         inLanguage: 'en',
@@ -23,7 +23,7 @@ export function buildJsonLd(items: CatalogItem[], modified?: string) {
       },
       {
         '@type': 'ItemList',
-        name: 'Metaincognita Workshop: simulations, tools & games',
+        name: 'Metaincognita: simulations, tools & games',
         numberOfItems: items.length,
         itemListElement: items.map((item, i) => ({
           '@type': 'ListItem',

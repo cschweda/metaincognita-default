@@ -1,43 +1,36 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import TheHeader from '~/components/TheHeader.vue'
-import { zones } from '~/data/catalog'
+
+const at = (route: string) => mountSuspended(TheHeader, { route })
+type Wrapper = Awaited<ReturnType<typeof at>>
+const current = (w: Wrapper) => w.findAll('nav.row a[aria-current]').map(a => [a.text(), a.attributes('aria-current')])
+
+afterEach(async () => { await useRouter().replace('/') })
 
 describe('TheHeader', () => {
-  it('links every zone, numbered in floor order, by its nav label', async () => {
-    const w = await mountSuspended(TheHeader)
-    const links = w.findAll('nav.row a')
-    expect(links.map(a => a.attributes('href'))).toEqual(zones.map(z => `#${z.id}`))
-    expect(links.map(a => a.text())).toEqual([
-      '01 Accessibility',
-      '02 Workshop',
-      '03 VogelTronics',
-      '04 Casino Table Games',
-      '05 Casino Machines',
-      '06 Interactive Fiction',
-      '07 Retro & Simulations'
-    ])
+  // Root-relative, never bare hashes: a bare #projects goes nowhere from /about.
+  it.each(['/', '/about', '/work', '/work/squish'])('links the same three places from %s', async (route) => {
+    const w = await at(route)
+    for (const nav of ['nav.row', '#site-menu']) {
+      expect(w.findAll(`${nav} a`).map(a => [a.text(), a.attributes('href')])).toEqual([
+        ['Case studies', '/work'], ['Projects', '/#projects'], ['About', '/about']
+      ])
+    }
+    expect(w.find('a.wm').attributes('href')).toBe('/')
   })
 
-  // The Workshop filter on Work hides every personal section, and their links with them.
-  it('links only The Workshop while the Workshop filter is on Work', async () => {
-    const w = await mountSuspended(TheHeader)
-    const origin = useOrigin()
-    try {
-      origin.value = 'work'
-      await w.vm.$nextTick()
-      expect(w.findAll('nav.row a').map(a => a.text())).toEqual(['01 Accessibility', '02 Workshop'])
-      expect(w.findAll('#site-menu a').map(a => a.text())).toEqual(['01 Accessibility', '02 Workshop'])
-      origin.value = 'personal'
-      await w.vm.$nextTick()
-      expect(w.findAll('nav.row a')).toHaveLength(zones.length)
-    } finally {
-      origin.value = 'all'
-    }
+  it('marks the page you are on, and the section a case study belongs to', async () => {
+    expect(current(await at('/'))).toEqual([])
+    expect(current(await at('/about'))).toEqual([['About', 'page']])
+    expect(current(await at('/work'))).toEqual([['Case studies', 'page']])
+    expect(current(await at('/work/squish'))).toEqual([['Case studies', 'true']])
+    // Netlify can add a trailing slash to a prerendered folder
+    expect(current(await at('/about/'))).toEqual([['About', 'page']])
   })
 
   it('folds the links behind a real button that says whether it is open', async () => {
-    const w = await mountSuspended(TheHeader)
+    const w = await at('/')
     const btn = w.find('button.menu-btn')
     expect(btn.text()).toContain('Menu')
     expect(btn.attributes('aria-controls')).toBe('site-menu')
@@ -47,18 +40,17 @@ describe('TheHeader', () => {
     await btn.trigger('click')
     expect(btn.attributes('aria-expanded')).toBe('true')
     expect(w.find('#site-menu').attributes('style') ?? '').not.toContain('display: none')
-    expect(w.findAll('#site-menu a')).toHaveLength(zones.length)
   })
 
   it('closes when a link in the menu is followed', async () => {
-    const w = await mountSuspended(TheHeader)
+    const w = await at('/')
     await w.find('button.menu-btn').trigger('click')
     await w.find('#site-menu a').trigger('click')
     expect(w.find('button.menu-btn').attributes('aria-expanded')).toBe('false')
   })
 
   it('closes on Escape', async () => {
-    const w = await mountSuspended(TheHeader, { attachTo: document.body })
+    const w = await mountSuspended(TheHeader, { attachTo: document.body, route: '/' })
     await w.find('button.menu-btn').trigger('click')
     window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     await w.vm.$nextTick()

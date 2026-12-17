@@ -38,7 +38,7 @@ describe('llms.txt', () => {
   const lines = buildLlmsTxt(zones).split('\n')
 
   it('opens with the title and summary the format asks for', () => {
-    expect(lines[0]).toBe('# Metaincognita Workshop')
+    expect(lines[0]).toBe('# Metaincognita')
     expect(lines[2]).toBe(`> ${SITE_DESCRIPTION}`)
   })
 

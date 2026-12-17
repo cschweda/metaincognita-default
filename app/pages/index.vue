@@ -56,9 +56,7 @@ useHead({
   script: jsonLdBlocks(allItems, dateModified).map(innerHTML => ({ type: 'application/ld+json', innerHTML }))
 })
 
-// Pageviews are recorded here rather than automatically (autoPageviews is off in
-// nuxt.config.ts), so unknown URLs that land on the 404 page are never counted.
-const { $plausible } = useNuxtApp()
+usePageMeta({ path: '/', title: SITE_TITLE, description: SITE_DESCRIPTION })
 const router = useRouter()
 
 // Act on what a link asks for: an old anchor, or a filter.
@@ -91,7 +89,6 @@ onMounted(() => {
     stopWaiting?.()
     applyAddress()
   })
-  $plausible?.trackPageview()
 })
 onBeforeUnmount(() => {
   origin.value = 'all'
@@ -126,8 +123,6 @@ onBeforeUnmount(() => {
         :only="only"
       />
     </main>
-
-    <TheFooter />
   </div>
 </template>
 
