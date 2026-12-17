@@ -1,0 +1,64 @@
+import { describe, it, expect, afterEach } from 'vitest'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import About from '~/pages/about.vue'
+import { SITE } from '~/data/site'
+import { allItems, projectUrl } from '~/data/catalog'
+
+const open = () => mountSuspended(About, { route: '/about' })
+const email = SITE.email
+afterEach(() => { SITE.email = email; SITE.availability = '' })
+
+describe('/about', () => {
+  it('has one h1 and headings in order', async () => {
+    const w = await open()
+    expect(w.findAll('h1').map(h => h.text())).toEqual(['Christopher Schweda'])
+    const levels = w.findAll('h1, h2, h3').map(h => Number(h.element.tagName[1]))
+    levels.forEach((l, i) => { if (i) expect(l - levels[i - 1]!).toBeLessThanOrEqual(1) })
+    expect(w.findAll('h2').map(h => h.text())[0]).toBe('The people who taught me')
+  })
+
+  it('credits the four people who taught me, and quotes the StarTAC manual', async () => {
+    const w = await open()
+    const names = w.findAll('#taught strong').map(s => s.text())
+    expect(names).toEqual(['Susan Clift', 'Rudy Krolopp', 'J. David Coldren', 'Candice Kane'])
+    expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
+    const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
+    expect(hrefs).toEqual([
+      'https://archive.org/details/manualsbase-id-60621',
+      'https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/'
+    ])
+  })
+
+  // Facts an employer could check: see the design's anti-goals.
+  it('claims nothing it should not', async () => {
+    const text = (await open()).text()
+    expect(text).toContain('technical writer at Clift Communications')
+    expect(text).toContain('first full website')
+    expect(text).not.toMatch(/enterprise-grade|first website/i)
+    expect(text.match(/DynaTAC/g)).toHaveLength(1)
+    expect(text).toContain('what I know about the DynaTAC')
+    expect(text).toContain('It doesn’t speak for ICJIA.')
+  })
+
+  it('links each project to its case study, or to its address in the catalog', async () => {
+    const w = await open()
+    expect(w.findAll('#selected h3 a').map(a => a.attributes('href'))).toEqual([
+      '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
+      '/work/vogeltronics', '/work/w1913',
+      ...['Drafter', 'Fugløy'].map(t => projectUrl(allItems.find(i => i.title === t)!))
+    ])
+  })
+
+  it('shows availability and the email address only once there is something to show', async () => {
+    let w = await open()
+    expect(w.find('.availability').exists()).toBe(false)
+    SITE.email = ''
+    w = await open()
+    expect(w.find('a[href^="mailto:"]').exists()).toBe(false)
+    SITE.email = 'someone@example.com'
+    SITE.availability = 'Open to work.'
+    w = await open()
+    expect(w.find('a[href^="mailto:"]').attributes('href')).toBe('mailto:someone@example.com')
+    expect(w.find('.availability').text()).toBe('Open to work.')
+  })
+})

@@ -5,6 +5,8 @@ export const SITE = {
   role: 'web developer and writer',
   /** The published address. While it is empty, every email link on the site is left out. */
   email: '',
+  /** One line under the About introduction, such as "Open to contract work." Empty shows nothing. */
+  availability: '',
   linkedin: 'https://www.linkedin.com/in/cschweda/',
   github: 'https://github.com/cschweda'
 }
