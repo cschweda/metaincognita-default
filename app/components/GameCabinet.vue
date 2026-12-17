@@ -85,14 +85,17 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
           <span aria-hidden="true">↗</span>
           <span class="sr-only">{{ item.title }} — opens in a new tab</span>
         </a>
-        <a
-          v-if="item.repo"
-          class="src"
-          :href="item.repo"
-          target="_blank"
-          rel="noopener noreferrer"
-          @click="track(item.repo, 'source')"
-        >Source<span class="sr-only"> code for {{ item.title }} on GitHub — opens in a new tab</span></a>
+        <span class="more">
+          <NuxtLink v-if="item.caseStudy" class="src study" :to="`/work/${item.caseStudy}`">Case study<span class="sr-only">: {{ item.title }}</span></NuxtLink>
+          <a
+            v-if="item.repo"
+            class="src"
+            :href="item.repo"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click="track(item.repo, 'source')"
+          >Source<span class="sr-only"> code for {{ item.title }} on GitHub — opens in a new tab</span></a>
+        </span>
       </p>
     </div>
   </article>
@@ -197,6 +200,7 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
 }
 .soon-note { flex: none; font-style: italic; }
 
+.more { display: flex; flex: none; gap: 16px; }
 .src {
   position: relative;
   z-index: 2; /* above the live link's overlay, or it could never be clicked */
@@ -206,6 +210,7 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
   margin: -12px -8px;
   color: var(--color-mute);
 }
+.study { color: var(--color-paper); text-decoration: underline; text-underline-offset: 4px; }
 .src:hover { color: var(--color-paper); text-decoration: underline; text-underline-offset: 4px; }
 
 /* The showcase: one umbrella project across the whole row. The picture holds seven

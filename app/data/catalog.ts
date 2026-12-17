@@ -92,6 +92,8 @@ export interface CatalogItem {
    * `showcase` has room. Counted by hand on `evidenceAsOf`, never fetched.
    */
   evidence?: { figure: string, label: string }[]
+  /** The slug of its case study on this site: the card then links /work/<slug>. */
+  caseStudy?: string
   /** The day the evidence was counted, as printed ("December 17, 2026"). */
   evidenceAsOf?: string
   /** schema.org applicationCategory. Defaults to `GameApplication`. */
@@ -145,6 +147,7 @@ export const zones: Zone[] = [
         title: 'ICJIA Accessibility Audit',
         description: 'Free accessibility checker for PDF, Word, PowerPoint, and Excel: an instant WCAG 2.1 AA score with fix-it guidance for ADA Title II and Illinois IITAA.',
         domain: 'audit.icjia.app',
+        caseStudy: 'accessibility-audit',
         repo: 'https://github.com/ICJIA/file-accessibility-audit',
         icon: 'scan-search',
         accent: '#19c9b4',
@@ -168,6 +171,7 @@ export const zones: Zone[] = [
         title: 'ICJIA Accessibility Portal',
         description: 'Countdown to the WCAG 2.1 AA deadline (April 26, 2027, extended from April 24, 2026), with resources, FAQs and guidance for Illinois state agencies on digital accessibility and ADA Title II.',
         domain: 'accessibility.icjia.app',
+        caseStudy: 'accessibility-faqs',
         repo: 'https://github.com/ICJIA/icjia-accessibility-portal',
         icon: 'accessibility',
         accent: '#a47bff',
@@ -184,6 +188,7 @@ export const zones: Zone[] = [
         title: 'voicecap',
         description: 'A real screen reader, NVDA, reads each page of a website the way a blind visitor would, and voicecap saves every word it says as plain-text transcripts. Code checkers test the markup; this is the other half of an accessibility review, how the page sounds.',
         domain: 'voicecap.icjia.app',
+        caseStudy: 'voicecap',
         repo: 'https://github.com/ICJIA/voicecap',
         icon: 'audio-lines',
         accent: '#f6b73c',
@@ -374,6 +379,7 @@ export const zones: Zone[] = [
         title: 'Squish',
         description: 'Privacy-focused image compression for writers and developers. Compress images instantly in your browser with real-time preview. No uploads required.',
         domain: 'squish.icjia.app',
+        caseStudy: 'squish',
         repo: 'https://github.com/ICJIA/icjia-squish-2026',
         icon: 'shrink',
         accent: '#8be36a',
@@ -438,6 +444,7 @@ export const zones: Zone[] = [
         title: 'W1913',
         description: 'Webster’s Revised Unabridged Dictionary of 1913, read the way a writer reads it: more than a hundred thousand words, parsed from the public-domain text.',
         domain: 'w1913.com',
+        caseStudy: 'w1913',
         repo: 'https://github.com/cschweda/w1913',
         icon: 'book-a',
         accent: '#ff3b30',
@@ -503,6 +510,7 @@ export const zones: Zone[] = [
         title: 'VogelTronics: The Whole Story',
         description: 'The magazine-style corporate history — Elk Grove Village, 1961, to the crash of 1983, forever in the wrong place at the wrong time.',
         domain: 'vogeltronics.com',
+        caseStudy: 'vogeltronics',
         repo: 'https://github.com/cschweda/vogeltronics-history',
         icon: 'factory',
         accent: '#ff4436',

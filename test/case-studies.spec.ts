@@ -1,0 +1,108 @@
+import { describe, it, expect, afterEach } from 'vitest'
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import { caseStudies, nextStudy, type CaseStudy as Study } from '~/data/caseStudies'
+import { allItems } from '~/data/catalog'
+import CaseStudy from '~/components/CaseStudy.vue'
+import WorkIndex from '~/pages/work/index.vue'
+
+const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'adult-redeploy', 'document-search', 'squish', 'vogeltronics', 'w1913']
+const pages = import.meta.glob('../app/pages/work/*.vue')
+const open = async (slug: string) => {
+  const mod = await pages[`../app/pages/work/${slug}.vue`]!() as { default: Parameters<typeof mountSuspended>[0] }
+  return mountSuspended(mod.default, { route: `/work/${slug}` })
+}
+
+describe('the case study list', () => {
+  it('has eight, in reading order, each with a page', () => {
+    expect(caseStudies.map(s => s.slug)).toEqual(SLUGS)
+    for (const slug of SLUGS) expect(pages[`../app/pages/work/${slug}.vue`], slug).toBeTruthy()
+  })
+
+  it('leads each to the next, and the last to none', () => {
+    expect(nextStudy('squish')!.slug).toBe('vogeltronics')
+    expect(nextStudy('w1913')).toBeUndefined()
+  })
+
+  it('has local WebP pictures with alt text and a size', () => {
+    for (const { slug, image } of caseStudies) {
+      if (!image) continue
+      expect(image.src, slug).toMatch(/^\/work\/[a-z0-9-]+\.webp$/)
+      expect(existsSync(resolve(__dirname, '../public', image.src.slice(1))), slug).toBe(true)
+      expect(image.alt.length, slug).toBeGreaterThan(40)
+      expect(image.width * image.height, slug).toBeGreaterThan(0)
+    }
+    expect(caseStudies.filter(s => !s.image).map(s => s.slug)).toEqual(['document-search'])
+  })
+})
+
+describe.each(SLUGS)('/work/%s', (slug) => {
+  it('has one h1, ordered headings, its facts, its picture and a way on', async () => {
+    const w = await open(slug)
+    const study = caseStudies.find(s => s.slug === slug)!
+    expect(w.findAll('h1').map(h => h.text())).toEqual([study.title])
+    expect(w.findAll('h2, h3, h4').every(h => h.element.tagName === 'H2')).toBe(true)
+    expect(w.find('.facts').text()).toContain(study.role)
+    expect(w.find('.facts a[href="#under-the-hood"]').exists()).toBe(true)
+    expect(w.find('h2#under-the-hood').text()).toBe('Under the hood')
+    expect(w.findAll('figure img').map(i => i.attributes('src'))).toEqual(study.image ? [study.image.src] : [])
+    const next = nextStudy(slug)
+    expect(w.find('.next a').attributes('href')).toBe(next ? `/work/${next.slug}` : '/work')
+    // nothing of the Markdown left behind
+    expect(w.text()).not.toMatch(/\*\*|\]\(|\[EMAIL\]/)
+  })
+})
+
+describe('CaseStudy', () => {
+  const added: Study[] = []
+  afterEach(() => { for (const s of added.splice(0)) caseStudies.splice(caseStudies.indexOf(s), 1) })
+
+  // An ICJIA address may go away one day: the page must read well without it.
+  it('shows no empty row or dead link when there is no live address', async () => {
+    const { live: _live, ...rest } = caseStudies[0]!
+    const study = { ...rest, slug: 'gone', see: [] }
+    caseStudies.push(study)
+    added.push(study)
+    const w = await mountSuspended(CaseStudy, { props: { slug: 'gone' } })
+    expect(w.findAll('.facts dt').map(d => d.text())).not.toContain('Live')
+    expect(w.findAll('.facts dd').every(d => d.text().length > 0)).toBe(true)
+    expect(w.text()).not.toContain('See it')
+    expect(w.findAll('a').every(a => Boolean(a.attributes('href')))).toBe(true)
+  })
+
+  it('lets the keyboard reach and scroll a block of code', async () => {
+    const pre = (await open('w1913')).find('pre')
+    expect(pre.attributes('tabindex')).toBe('0')
+    expect(pre.attributes('role')).toBe('region')
+    expect(pre.attributes('aria-label')).toBeTruthy()
+    expect(pre.text()).toBe('for (let w = 0; w < W; w++) h += POP[bits[o++]! ^ qb[w]!]!;')
+  })
+
+  it('says how the document checker runs at an agency', async () => {
+    expect((await open('accessibility-audit')).text()).toContain('It takes up to 25 files at a time, has an API so other programs can use it')
+  })
+})
+
+describe('/work', () => {
+  it('lists all eight in two groups', async () => {
+    const w = await mountSuspended(WorkIndex, { route: '/work' })
+    expect(w.findAll('h1').map(h => h.text())).toEqual(['Case studies'])
+    expect(w.findAll('h2').map(h => h.text())).toEqual(['For work', 'For the love of it'])
+    expect(w.findAll('h3 a').map(a => a.attributes('href'))).toEqual(SLUGS.map(s => `/work/${s}`))
+  })
+})
+
+describe('the catalog\'s case study links', () => {
+  it('are on exactly six cards, and each names a real study', () => {
+    expect(allItems.filter(i => i.caseStudy).map(i => [i.domain, i.caseStudy])).toEqual([
+      ['audit.icjia.app', 'accessibility-audit'],
+      ['accessibility.icjia.app', 'accessibility-faqs'],
+      ['voicecap.icjia.app', 'voicecap'],
+      ['squish.icjia.app', 'squish'],
+      ['w1913.com', 'w1913'],
+      ['vogeltronics.com', 'vogeltronics']
+    ])
+    for (const i of allItems) if (i.caseStudy) expect(SLUGS).toContain(i.caseStudy)
+  })
+})

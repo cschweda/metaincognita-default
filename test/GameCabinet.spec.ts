@@ -121,6 +121,17 @@ describe('GameCabinet', () => {
     expect(w.find('.suite a.src').attributes('href')).toBe('https://github.com/cschweda/frotzsmith')
   })
 
+  // Raised above the card's own overlay, like the source link, or it could not be clicked.
+  it('links a case study on this site, in the same tab', async () => {
+    const w = await mountSuspended(GameCabinet, { props: { item: { ...item, caseStudy: 'squish' } } })
+    const a = w.find('a.study')
+    expect(a.attributes('href')).toBe('/work/squish')
+    expect(a.attributes('target')).toBeUndefined()
+    expect(a.classes()).toContain('src')
+    expect(a.text()).toMatch(/^Case study/)
+    expect(a.find('.sr-only').text()).toContain('Blackjack Trainer')
+  })
+
   it('draws a showcase\'s evidence, and the day it was counted', async () => {
     const evidence = [{ figure: '325', label: 'documents built to fool it' }]
     const w = await mountSuspended(GameCabinet, { props: { item: { ...shot, span: 'showcase', evidence, evidenceAsOf: 'December 17, 2026' } } })
