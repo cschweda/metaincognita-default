@@ -83,6 +83,8 @@ const timeline = [
           Police Information Management System (PIMS) and the Automated Law Enforcement
           Communications System (ALECS), and traveled to police departments across the state with
           several colleagues to teach officers how to use them.
+          Both are named in state law, in the
+          <a href="https://ilga.gov/Legislation/PublicActs/View/094-0896">Illinois Public Safety Agency Network Act</a>.
         </p>
         <p>
           Then <strong>Candice Kane</strong>, who ran the agency, asked if I wanted to be its web

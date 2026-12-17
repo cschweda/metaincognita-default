@@ -37,6 +37,7 @@ describe('/about', () => {
     const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
     expect(hrefs).toEqual([
       'https://archive.org/details/manualsbase-id-60621',
+      'https://ilga.gov/Legislation/PublicActs/View/094-0896',
       'https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/'
     ])
   })
