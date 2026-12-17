@@ -12,7 +12,7 @@ Christopher is retiring from the Illinois Criminal Justice Information Authority
 
 1. A home page that introduces a person, then the accessibility tools, then everything else.
 2. An Accessibility section of its own, first, led by ICJIA Accessibility Audit (Christopher's explicit request).
-3. `/about`, with the Krolopp and Coldren stories.
+3. `/about`, with the stories of Susan Clift, Rudy Krolopp, J. David Coldren and Candice Kane.
 4. `/work` and eight case studies, from the drafts in `docs/content-drafts/`.
 
 ## Non-goals
@@ -100,9 +100,13 @@ Index of sections 02-07
 
 New section after the introduction:
 
-> ## Two people who taught me
+> ## The people who taught me
 >
-> **Rudy Krolopp** was Motorola's director of industrial design. I was a technical writer at Clift Communications, the Chicago firm Motorola hired to write its phone documentation. We worked together on the documentation for the MicroTAC and the StarTAC. He was a nice, gentle man, I learned a lot from him, and what I know about the DynaTAC, the phone that came before them, I learned from his stories.
+> I learned to write for a living, and then to code for one, because a few people were sure I could.
+>
+> **Susan Clift** ran Clift Communications, the Chicago firm Motorola hired to write its phone documentation. She was my boss, she was brilliant, and she was a big booster of my writing. She was also the link between us and Motorola, which is how I came to work with Rudy Krolopp.
+>
+> **Rudy Krolopp** was Motorola's director of industrial design. We worked together on the documentation for the MicroTAC and the StarTAC. He was a nice, gentle man, I learned a lot from him, and what I know about the DynaTAC, the phone that came before them, I learned from his stories.
 >
 > For the StarTAC, he wanted a manual that was breezy, almost jokey, and still accurate. One Friday afternoon, exhausted, I wrote this:
 >
@@ -110,7 +114,7 @@ New section after the introduction:
 >
 > Rudy loved it. It went into [the manual](https://archive.org/details/manualsbase-id-60621).
 >
-> **J. David Coldren** taught me the web. In 1997, the Illinois Criminal Justice Information Authority asked me to be its web designer. I knew nothing about it. Literally nothing. Candice Kane, who ran the agency, figured I was smart enough to learn, and sent me to work with Coldren, a former head of the Authority, at his new office at the University of Illinois at Chicago. I went there every day for two years. He taught me HTML, CSS, ColdFusion and PHP, and together we built the Authority's first full website, [launched in 1998](https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/).
+> **J. David Coldren** taught me the web. In 1997, the Illinois Criminal Justice Information Authority asked me to be its web designer. I knew nothing about it. Literally nothing. **Candice Kane**, who ran the agency, figured I was smart enough to learn, and sent me to work with Coldren, a former head of the Authority, at his new office at the University of Illinois at Chicago. I went there every day for two years. He taught me HTML, CSS, ColdFusion and PHP, and together we built the Authority's first full website, [launched in 1998](https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/).
 
 Two lines aligned with the Clift story (Claude's call):
 
