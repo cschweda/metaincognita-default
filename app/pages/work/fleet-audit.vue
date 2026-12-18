@@ -68,15 +68,13 @@
     <template #under-the-hood>
       <p>The report is plain HTML, CSS and JavaScript, with no framework. A Node.js program builds it. It walks each server’s folders, writes one line of JSON for every file, and builds the pages and spreadsheets from those lines.</p>
 
-      <p>Some of the servers are too old to run it. For those, it copies the files to another machine and scans them there. Then it rewrites the paths, so the spreadsheet still says where each file really lives.</p>
-
       <p>Every file gets a SHA-256 fingerprint. That’s how the same document is found on two servers.</p>
 
-      <p>The search page runs the code that was tested, copied into the page as it is. There are 1,724 tests.</p>
+      <p>The search page runs the code that was tested, copied into the page as it is. There are 1,843 tests.</p>
 
       <p>It won’t publish a report it can’t stand behind. If a run comes back with no document scores, the build refuses to deploy.</p>
 
-      <p>It began in May 2026 as a small command-line tool called filecap. It has had more than 200 releases since.</p>
+      <p>It began in May 2026 as a small command-line tool called filecap. Version 1.71 is its 215th release.</p>
     </template>
   </CaseStudy>
 </template>
