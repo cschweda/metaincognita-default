@@ -8,8 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed: the site is now a portfolio
-- **The home page opens on a person**: Christopher Schweda, "I write code. And fiction."
-  "Built out of curiosity. Given away." now introduces the catalog, at `#projects`.
+- **The home page opens on "Built out of curiosity. Given away."**, under Christopher
+  Schweda's name, with the totals for the whole page beside it: 38 projects in 7
+  sections, all open source, free, no sign-ups. `#projects` is the top of the page.
+- **Sections 01 to 07 run one after another**, with nothing between them. The section
+  index lists all seven and sits above them; the selected case studies close the page.
 - **The accessibility tools have a section of their own, first.** ICJIA Accessibility
   Audit leads it with its figures; the Accessibility Portal, voicecap, axecap and
   contrastcap follow. The Workshop keeps sixteen tools, and the catalog is still 38.
@@ -17,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   split under two headings instead: "For work, at ICJIA" (9 tools) and "On my own" (7),
   at `#workshop-work` and `#workshop-personal`. Old `?show=` links open the whole page.
 - **The top bar has three links**, Case studies, Projects and About, that work from every
-  page. The numbered section links moved down to the catalog.
+  page. The numbered section links sit under the opening.
 - **The site is called Metaincognita**, and has a new social card.
 
 ### Added
@@ -27,7 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A "page not found" page** in the site's own design, and a phone menu that shows its
   links without JavaScript.
 - **Changing page is announced to screen readers**, and focus moves to the new page.
-- **`/work` and eight case studies**, linked from the matching cards.
+- **`/work` and thirteen case studies**, linked from the matching cards: six made at
+  ICJIA and seven of my own, among them Drafter, Fugløy and the three live frotz, Inc. tools
+  (frotzsmith, frotzplay, frotzlens), which `/work` sets apart as a group of their own.
 - Each page has its own title, description, canonical address and structured data, and
   `/llms.txt` lists them.
 

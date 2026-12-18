@@ -69,10 +69,11 @@ export interface CatalogItem {
   shot?: string
   /**
    * An umbrella project's member tools, each a name, a one-line note and its
-   * source repo (two tools may share one), listed under the description. Only a
+   * source repo (two tools may share one), and the slug of its case study if it has
+   * one, listed under the description. Only a
    * `showcase` cabinet has room for it.
    */
-  suite?: { name: string, note: string, repo?: string }[]
+  suite?: { name: string, note: string, repo?: string, caseStudy?: string }[]
   /** One closing line after the suite: what is still to come. */
   suiteMore?: string
   /**
@@ -271,6 +272,7 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/drafter.webp',
         category: 'DesignApplication',
+        caseStudy: 'drafter',
         origin: 'personal'
       },
       {
@@ -690,17 +692,20 @@ export const zones: Zone[] = [
           {
             name: 'frotzsmith',
             note: 'A browser IDE for Inform 6 and ZIL. The real compilers run as WebAssembly and build Z-machine or Glulx story files on your own machine; play them inline and test them with a skein.',
-            repo: 'https://github.com/cschweda/frotzsmith'
+            repo: 'https://github.com/cschweda/frotzsmith',
+            caseStudy: 'frotzsmith'
           },
           {
             name: 'frotzplay',
             note: 'A Z-machine player built for screen readers and strict security policies. Your story files are never uploaded. Ships as part of frotzlens.',
-            repo: 'https://github.com/cschweda/frotzlens'
+            repo: 'https://github.com/cschweda/frotzlens',
+            caseStudy: 'frotzplay'
           },
           {
             name: 'frotzlens',
             note: 'Opens a story file and shows what is inside: header, object tree, dictionary, grammar, strings and cross-referenced disassembly. Fully symbolic with Inform’s debug output.',
-            repo: 'https://github.com/cschweda/frotzlens'
+            repo: 'https://github.com/cschweda/frotzlens',
+            caseStudy: 'frotzlens'
           }
         ],
         suiteMore: 'Still to come: a debugger, a release packager, a linter and a regression tester.',
@@ -742,6 +747,7 @@ export const zones: Zone[] = [
         badgeNote: 'read faithfully',
         span: 'shot',
         shot: '/workshop/fugloy.webp',
+        caseStudy: 'fugloy',
         category: 'DeveloperApplication'
       },
       {

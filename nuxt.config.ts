@@ -56,13 +56,13 @@ export default defineNuxtConfig({
         { property: 'og:image:type', content: 'image/png' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: 'Christopher Schweda, web developer and writer. I write code. And fiction.' },
+        { property: 'og:image:alt', content: 'Christopher Schweda, web developer and writer. Built out of curiosity. Given away.' },
         { property: 'og:locale', content: 'en_US' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:title', content: TITLE },
         { name: 'twitter:description', content: DESCRIPTION },
         { name: 'twitter:image', content: `${SITE_URL}/og-image.png` },
-        { name: 'twitter:image:alt', content: 'Christopher Schweda, web developer and writer. I write code. And fiction.' }
+        { name: 'twitter:image:alt', content: 'Christopher Schweda, web developer and writer. Built out of curiosity. Given away.' }
       ],
       // Inter Tight is self-hosted at build time by @nuxt/fonts (see `fonts` below
       // and app/assets/css/main.css @theme), so there is no external stylesheet to
@@ -113,7 +113,8 @@ export default defineNuxtConfig({
       routes: [
         '/', '/llms.txt', '/about', '/startac', '/work',
         '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
-        '/work/document-search', '/work/squish', '/work/vogeltronics', '/work/w1913'
+        '/work/document-search', '/work/squish', '/work/vogeltronics', '/work/w1913', '/work/drafter',
+        '/work/fugloy', '/work/frotzsmith', '/work/frotzplay', '/work/frotzlens'
       ]
     }
   },
