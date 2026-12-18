@@ -5,7 +5,7 @@ export interface CaseStudy {
   title: string
   /** For search results and social cards. */
   description: string
-  /** One line, for the lists. */
+  /** One line, for the lists: what the thing is and the one thing that sets it apart. */
   summary: string
   tags: string[]
   group: 'work' | 'personal'
@@ -21,7 +21,9 @@ export interface CaseStudy {
   /** Year and month, `2026-03`. */
   started: string
   rebuilt?: string
-  /** The day the numbers in the text were counted. They are never fetched. */
+  /** The project's latest commit, ISO: the fallback for "Last commit", which the page fetches live from GitHub. */
+  updated: string
+  /** The day the numbers in the text were counted. They are never fetched. Not shown. */
   figuresAsOf: string
   stack: string
   /**
@@ -33,6 +35,8 @@ export interface CaseStudy {
   /** The links under "See it". Empty leaves the section out. */
   see: { label: string, href: string }[]
   image?: { src: string, width: number, height: number, alt: string }
+  /** Further screenshots, placed in the text with `<StudyPicture slug extra="0">`. */
+  more?: { src: string, width: number, height: number, alt: string }[]
 }
 
 /** In reading order: each page ends with a link to the next. */
@@ -41,13 +45,14 @@ export const caseStudies: CaseStudy[] = [
     slug: 'accessibility-audit',
     title: 'A document checker that shows its work',
     description: 'How Christopher Schweda built a free accessibility checker for PDF, Word, PowerPoint and Excel files at ICJIA, and how he tests whether its grades are right.',
-    summary: 'Grading documents fairly, and testing the grader.',
+    summary: 'An enterprise-grade accessibility audit for PDF and Office files, proven on 325 trap documents.',
     tags: ['Accessibility', 'product design', 'testing'],
     group: 'work',
     project: 'ICJIA Accessibility Audit',
     role: 'Designer and developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2026-03',
+    updated: '2026-12-18',
     figuresAsOf: '2026-12-17',
     stack: 'Nuxt 4, TypeScript, Express, SQLite, QPDF, pdf.js, veraPDF',
     live: 'https://audit.icjia.app',
@@ -62,19 +67,23 @@ export const caseStudies: CaseStudy[] = [
       width: 1104,
       height: 515,
       alt: 'The top of a report on a 51-page sample PDF. It has a grade of D and a score of 69 out of 100. The verdict reads: Not ready to publish. 4 fixes needed to meet WCAG 2.1 A/AA. Below are counts of 1 critical, 2 moderate and 1 minor issue.'
-    }
+    },
+    more: [
+      { src: '/work/accessibility-audit-fixes.webp', width: 1104, height: 1150, alt: 'Further down the same report. On the left, What to fix, in order: four numbered fixes, each marked critical, moderate or minor and Required by WCAG 2.1, with a Show how button. The first, Describe images with alt text, points to the pictures on pages 1 and 51. On the right, Where the points went: a score out of 100 for each of eight categories.' }
+    ]
   },
   {
     slug: 'accessibility-faqs',
     title: 'Accessibility law, in plain English',
     description: 'How Christopher Schweda wrote and built a public FAQ on digital accessibility for Illinois state employees, with answers tied to official sources.',
-    summary: 'More than 100 real questions, answered for people with other jobs to do.',
+    summary: 'More than 100 accessibility questions answered in plain English, with the law linked at its source.',
     tags: ['Writing', 'research'],
     group: 'work',
     project: 'ICJIA Accessibility Portal',
     role: 'Writer, designer and developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2025-12',
+    updated: '2026-12-15',
     figuresAsOf: '2026-12-17',
     stack: 'Nuxt 4, Vue 3, Vuetify, Markdown',
     live: 'https://accessibility.icjia.app',
@@ -93,15 +102,16 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'voicecap',
-    title: 'What a website sounds like',
-    description: 'How Christopher Schweda built voicecap, a free tool that runs a real screen reader through a whole website and keeps every word it says.',
-    summary: 'Sending a real screen reader through a whole site, and keeping every word.',
+    title: 'The NVDA review that WCAG checkers can’t do',
+    description: 'How Christopher Schweda built voicecap, a free tool that sends the NVDA screen reader through a whole website and keeps every word it says: the half of a WCAG 2.1 review that code checkers can’t do.',
+    summary: 'Runs NVDA through every page of a site, recording what WCAG 2.1 code checkers can’t hear.',
     tags: ['Automation', 'evidence for audits'],
     group: 'work',
     project: 'voicecap',
     role: 'Designer and developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2026-09',
+    updated: '2026-12-15',
     figuresAsOf: '2026-12-17',
     stack: 'Node.js, Playwright, Guidepup, NVDA, axe-core',
     live: 'https://voicecap.icjia.app',
@@ -115,20 +125,25 @@ export const caseStudies: CaseStudy[] = [
       width: 1600,
       height: 1366,
       alt: 'The top of a voicecap report. The verdict reads: 1 problem needs attention, on 32 pages. Below it are four figures: 32 of 32 pages read by NVDA, 1 problem to fix, 2,219 lines NVDA spoke, and 57 minutes 55 seconds of NVDA time.'
-    }
+    },
+    more: [
+      { src: '/work/voicecap-problem.webp', width: 1440, height: 1270, alt: 'The report’s one problem, opened. The graphic i2i Logo is read as Unlabeled graphic, on 32 pages, 65 times. The card quotes what NVDA said in the header and in the main content, then gives the likely cause, why it matters, the fix in the code, what NVDA should say afterward, and four steps to take next.' },
+      { src: '/work/voicecap-heard.webp', width: 1440, height: 439, alt: 'A panel headed Heard on this site, three ways. Three columns quote NVDA’s first lines on a page: line by line with the Down Arrow key, heading by heading with the H key, and control by control with the Tab key. Each line shows how long it took, 1.3 seconds.' }
+    ]
   },
   {
     slug: 'adult-redeploy',
     title: 'Same site, new engine',
     description: 'How Christopher Schweda rebuilt a seven-year-old Illinois government website without changing how it looked, and made it faster for readers and quicker to update.',
-    summary: 'Rebuilding a seven-year-old government website so that nobody had to learn it again.',
-    tags: ['Web development', 'long-term care'],
+    summary: 'A seven-year-old government site rebuilt underneath, with nothing changed on top.',
+    tags: ['Web development', 'long-term upkeep'],
     group: 'work',
     project: 'Adult Redeploy Illinois website',
     role: 'Developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2019-07',
     rebuilt: '2026-05',
+    updated: '2026-12-15',
     figuresAsOf: '2026-12-17',
     stack: 'Astro, Tailwind CSS, Alpine.js, Strapi, Netlify',
     live: 'https://icjia.illinois.gov/adultredeploy/',
@@ -146,15 +161,16 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'document-search',
-    title: 'Search that looks inside the documents',
-    description: 'How Christopher Schweda made PDFs and Office files searchable on small websites, without running a search server.',
-    summary: 'Making PDFs and Office files searchable without a search server.',
+    title: 'Document search without the search server',
+    description: 'How Christopher Schweda built a free package that adds search inside PDFs and Office files to an existing website, doing the job of a paid search server with no server, no Java and no fees.',
+    summary: 'Adds search inside PDFs and Office files to any website, with no search server and no fees.',
     tags: ['Software library', 'security'],
     group: 'work',
     project: '@icjia/pdf-search-index',
     role: 'Designer and developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2026-05',
+    updated: '2026-12-15',
     figuresAsOf: '2026-12-17',
     stack: 'TypeScript, Node.js, pdf.js, Astro, Nuxt',
     live: 'https://icjia-pdf-search.netlify.app',
@@ -162,19 +178,26 @@ export const caseStudies: CaseStudy[] = [
     see: [
       { label: 'Try the demo', href: 'https://icjia-pdf-search.netlify.app' },
       { label: 'Read the code', href: 'https://github.com/ICJIA/pdf-search-index' }
-    ]
+    ],
+    image: {
+      src: '/work/document-search.webp',
+      width: 1440,
+      height: 1130,
+      alt: 'The package’s live demo. Four of its 14 sample documents are listed, three PDFs and a Word file, each with its page count and how many characters of text were pulled out of it. A scanned PDF is flagged: needs OCR, title only. Below is a box to search all 14, with a choice of three search engines.'
+    }
   },
   {
     slug: 'squish',
     title: 'Pictures that never leave your computer',
     description: 'How Christopher Schweda built Squish, a free image compressor that works entirely in the browser, with nothing uploaded.',
-    summary: 'A small tool with a privacy promise you can test yourself.',
+    summary: 'An image compressor that uploads nothing, with a privacy promise you can test in airplane mode.',
     tags: ['Interface design', 'privacy'],
     group: 'work',
     project: 'Squish',
     role: 'Designer and developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2026-02',
+    updated: '2026-12-14',
     figuresAsOf: '2026-12-17',
     stack: 'Nuxt 4, Vue 3, TypeScript, Canvas API, Web Workers',
     live: 'https://squish.icjia.app',
@@ -192,16 +215,48 @@ export const caseStudies: CaseStudy[] = [
     }
   },
   {
+    slug: 'metapeek',
+    title: 'One link, seven previews',
+    description: 'How Christopher Schweda built MetaPeek at ICJIA, a free tool that shows how a link will look when it is shared on seven platforms, and gives the code to fix it.',
+    summary: 'Shows how one link will look on seven platforms at once, and hands you the code to fix it.',
+    tags: ['Web development', 'security', 'search'],
+    group: 'work',
+    project: 'MetaPeek',
+    role: 'Designer and developer',
+    madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
+    started: '2026-02',
+    updated: '2026-12-15',
+    figuresAsOf: '2026-12-18',
+    stack: 'Nuxt 4, Vue 3, TypeScript, Netlify Functions, headless Chromium, Supabase',
+    live: 'https://metapeek.icjia.app',
+    source: 'https://github.com/ICJIA/icjia-metapeek',
+    see: [
+      { label: 'Check a link', href: 'https://metapeek.icjia.app' },
+      { label: 'Read why it matters, with sources', href: 'https://metapeek.icjia.app/why' },
+      { label: 'Read the code', href: 'https://github.com/ICJIA/icjia-metapeek' }
+    ],
+    image: {
+      src: '/work/metapeek.webp',
+      width: 1100,
+      height: 1175,
+      alt: 'MetaPeek’s Platform Preview step, for a sample page. Six cards show the same link as it would appear on Google, Facebook, LinkedIn, X, WhatsApp and Slack. Each has the page’s title and description, and all but Google its picture, cropped and cut short the way that platform does it. The seventh, iMessage, is out of the picture.'
+    },
+    more: [
+      { src: '/work/metapeek-score.webp', width: 1100, height: 1003, alt: 'MetaPeek’s score for the sample page: 88 out of 100, grade B, with two issues to fix. The title is 68 characters, over the limit of 60, and the description is 185, over 160. Below, a bar for each of seven categories shows its weight and its score: two at 60 out of 100, five at 100.' }
+    ]
+  },
+  {
     slug: 'vogeltronics',
     title: 'The toy company that never was',
     description: 'How Christopher Schweda invented a failed Illinois toy company, wrote its history, and began building the toys.',
-    summary: 'I invented a failed toy company, wrote its history, and started building the toys.',
+    summary: 'A toy company I invented: I wrote its twenty-two-year history, and now I’m building its toys.',
     tags: ['Fiction', 'game design', 'sound'],
     group: 'personal',
     project: 'VogelTronics',
     role: 'Writer, designer and developer',
     madeAt: 'Personal project',
     started: '2026-07',
+    updated: '2026-07-29',
     figuresAsOf: '2026-12-17',
     stack: 'Fiction, HTML, TypeScript, Web Audio, SVG',
     live: 'https://vogeltronics.com',
@@ -223,13 +278,14 @@ export const caseStudies: CaseStudy[] = [
     slug: 'w1913',
     title: 'A dictionary worth reading',
     description: 'How Christopher Schweda turned a plain-text copy of Webster’s 1913 dictionary into a tool for writers.',
-    summary: 'Turning a million lines of plain text into a word-finder for writers.',
+    summary: 'The 1913 Webster’s, rebuilt so writers can find a word by meaning, by rhythm or by who used it.',
     tags: ['Language', 'data', 'search'],
     group: 'personal',
     project: 'W1913',
     role: 'Designer, developer and editor of the data',
     madeAt: 'Personal project',
     started: '2026-11',
+    updated: '2026-12-13',
     figuresAsOf: '2026-12-17',
     stack: 'Nuxt 4, TypeScript, SQLite, Node.js',
     live: 'https://w1913.com',
@@ -244,19 +300,23 @@ export const caseStudies: CaseStudy[] = [
       width: 1440,
       height: 1000,
       alt: 'The W1913 page for the word Dismay. The word is set very large, above a Say it button. Below are its syllables, with the stress on the second, its history, and two numbered senses. A column on the left lists neighboring words, from Dismarshal to Dismemberment.'
-    }
+    },
+    more: [
+      { src: '/work/w1913-home.webp', width: 1440, height: 900, alt: 'The W1913 home page. Under the heading Look up any word in the 1913 Webster’s is one large search box and a Look up button. Three numbered steps explain how to search, and six words are offered to try: sublime, saunter, petrichor, susurrus, gossamer and lambent.' }
+    ]
   },
   {
     slug: 'drafter',
-    title: 'A screenplay is a text file',
+    title: 'Professional screenwriting software, given away',
     description: 'How Christopher Schweda built Drafter, a free, open-source app for writing screenplays and stage plays in plain text, where the script never leaves the writer’s device.',
-    summary: 'A free screenwriting app, where the script is a plain text file that stays with its writer.',
+    summary: 'A free screenwriting app that types like the paid ones, and opens and saves their scripts.',
     tags: ['Writing tools', 'privacy', 'testing'],
     group: 'personal',
     project: 'Drafter',
     role: 'Designer and developer',
     madeAt: 'Personal project',
     started: '2026-10',
+    updated: '2026-12-15',
     figuresAsOf: '2026-12-18',
     stack: 'Nuxt 4, Vue 3, TypeScript, CodeMirror 6, Electron',
     live: 'https://drafter.dev',
@@ -271,19 +331,24 @@ export const caseStudies: CaseStudy[] = [
       width: 1440,
       height: 900,
       alt: 'Drafter with a screenplay open. On the left is the plain-text source: a scene heading, a synopsis, and character names in color. On the right, the same scene is laid out on a sheet of paper, the way a script page looks.'
-    }
+    },
+    more: [
+      { src: '/work/drafter-classic.webp', width: 1440, height: 900, alt: 'Drafter in Classic Mode with the same script. On the left, the scene is typed with no marks, each name and speech already in its place, under a bar of buttons for Scene, Action, Character, Dialogue and Transition. On the right is the finished script page.' },
+      { src: '/work/drafter-cards.webp', width: 1440, height: 900, alt: 'Drafter’s Cards tab beside the script. Twelve scenes are laid out as cards under the headings Act One, Act Two and Act Three. Each card has its scene number, its heading, a one-line summary, its length in eighths of a page, and a color along its top edge.' }
+    ]
   },
   {
     slug: 'fugloy',
     title: 'Take the game apart, then put it back',
     description: 'How Christopher Schweda built Fugløy, a free toolkit for reading TRS-80 programs from the 1980s, with a disassembler that proves its output rebuilds the original byte for byte.',
-    summary: 'Reading 1980s TRS-80 programs, and proving the reading is right, byte for byte.',
+    summary: 'A TRS-80 disassembler that proves its listing rebuilds the original program, byte for byte.',
     tags: ['Retro computing', 'reverse engineering', 'testing'],
     group: 'personal',
     project: 'Fugløy',
     role: 'Designer and developer',
     madeAt: 'Personal project',
     started: '2026-10',
+    updated: '2026-11-13',
     figuresAsOf: '2026-12-18',
     stack: 'TypeScript, Node.js, Nuxt 4, CodeMirror 6',
     live: 'https://app.fugloy.dev',
@@ -301,10 +366,105 @@ export const caseStudies: CaseStudy[] = [
     }
   },
   {
+    slug: 'pulpframe',
+    title: 'A comic library for the whole collection',
+    description: 'How Christopher Schweda built PulpFrame, a free comic book library and reader for large collections that runs in the browser, with no subscription, no account and nothing uploaded.',
+    summary: 'PulpFrame is a free comic book library and reader for large collections, with no subscription.',
+    tags: ['Reading', 'privacy', 'free software'],
+    group: 'personal',
+    project: 'PulpFrame',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-12',
+    updated: '2026-12-06',
+    figuresAsOf: '2026-12-18',
+    stack: 'Nuxt 4, TypeScript, SQLite and libarchive as WebAssembly, pdf.js, Tauri',
+    live: 'https://pulpframe.com',
+    source: 'https://github.com/cschweda/pulpframe',
+    see: [
+      { label: 'Try the demo comics', href: 'https://pulpframe.com' },
+      { label: 'Read what it keeps, and where', href: 'https://pulpframe.com/privacy' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/pulpframe' }
+    ],
+    image: {
+      src: '/work/pulpframe.webp',
+      width: 1440,
+      height: 900,
+      alt: 'PulpFrame’s home page. Under a banner drawn like a pulp magazine cover, a heading reads: Read your comics up close. Below it are two buttons, Add a library and Try the demo, and a note that the demo is four public-domain comics from 1940 to 1950.'
+    }
+  },
+  {
+    slug: 'holdem',
+    title: 'Twenty-seven opponents and no AI',
+    description: 'How Christopher Schweda built a free No-Limit Texas Hold’em simulator with the coach, live odds and hand review of a paid poker trainer, and 27 computer opponents written by hand.',
+    summary: 'A free Texas Hold’em simulator with the coach, live odds and hand review that paid trainers sell.',
+    tags: ['Games', 'simulation', 'testing'],
+    group: 'personal',
+    project: 'No-Limit Hold’em Simulator',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-03',
+    updated: '2026-12-12',
+    figuresAsOf: '2026-12-18',
+    stack: 'Nuxt 4, Vue 3, TypeScript, Pinia, Vitest',
+    live: 'https://holdem.metaincognita.com',
+    source: 'https://github.com/cschweda/metaincognita-holdem',
+    see: [
+      { label: 'Play a hand', href: 'https://holdem.metaincognita.com' },
+      { label: 'Read how the opponents decide', href: 'https://github.com/cschweda/metaincognita-holdem#how-the-bot-intelligence-works' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/metaincognita-holdem' }
+    ],
+    image: {
+      src: '/work/holdem.webp',
+      width: 1440,
+      height: 864,
+      alt: 'A poker table in the simulator, on the player’s turn with a pair of tens. On the right, the coach says to call 24 dollars and gives the reason, above the numbers behind it and a plain-words read on the opponent who bet. A running commentary is on the left.'
+    },
+    more: [{
+      src: '/work/holdem-tv.webp',
+      width: 1440,
+      height: 864,
+      alt: 'The same table in TV mode, with an opponent’s cards face up. On the left, two commentators take turns. Mon calls the action: Hero has 9 outs to the heart flush draw. Chorman answers: A draw! The most hopeful hand in poker. It’s like buying a lottery ticket, except you paid 50 dollars for it.'
+    }, {
+      src: '/work/holdem-analysis.webp',
+      width: 1440,
+      height: 712,
+      alt: 'The simulator’s Bot Analysis Report after a run of 3,000 hands. For a two-player table of 1,000 hands it gives the average pot and how often hands ended before the flop, then a table comparing each opponent’s observed numbers with its targets, and a list of interesting hands to open.'
+    }]
+  },
+  {
+    slug: 'video-poker',
+    title: 'What a mistake costs',
+    description: 'How Christopher Schweda built a video poker trainer that works out every possible draw for every hand, and tells the player what each mistake cost, to the cent.',
+    summary: 'A video poker trainer that works out every possible draw, and prices each mistake to the cent.',
+    tags: ['Games', 'probability', 'teaching'],
+    group: 'personal',
+    project: 'Video Poker Trainer',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-04',
+    updated: '2026-12-12',
+    figuresAsOf: '2026-12-18',
+    stack: 'Nuxt 4, Vue 3, TypeScript, Pinia, Web Workers',
+    live: 'https://videopoker.metaincognita.com',
+    source: 'https://github.com/cschweda/metaincognita-video-poker',
+    see: [
+      { label: 'Play a hand', href: 'https://videopoker.metaincognita.com' },
+      { label: 'Read the history of the players who beat it', href: 'https://github.com/cschweda/metaincognita-video-poker#the-brief-fascinating-era-of-professional-video-poker' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/metaincognita-video-poker' }
+    ],
+    image: {
+      src: '/work/video-poker.webp',
+      width: 1440,
+      height: 900,
+      alt: 'The Video Poker Trainer’s opening screen. Six games are listed, each with the percentage it pays back. Below them, Jacks or Better has five pay tables to pick from, labeled 9/6 down to 6/5, with returns from 99.54 percent down to 95 percent.'
+    }
+  },
+  {
     slug: 'frotzsmith',
     title: 'Write a text adventure in a browser tab',
     description: 'How Christopher Schweda built frotzsmith, a free browser workshop for writing text adventures in Inform 6 and ZIL, with the real compilers running on the writer’s own machine.',
-    summary: 'Two real compilers, running in the browser, with the game playable beside its source.',
+    summary: 'The real Inform 6 and ZIL compilers in a browser tab, with the game playable beside its source.',
     tags: ['Developer tools', 'WebAssembly', 'testing'],
     group: 'personal',
     project: 'frotzsmith',
@@ -312,6 +472,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Designer and developer',
     madeAt: 'Personal project',
     started: '2026-06',
+    updated: '2026-12-15',
     figuresAsOf: '2026-12-18',
     stack: 'Nuxt 4, TypeScript, CodeMirror 6, WebAssembly, Web Workers',
     live: 'https://frotzsmith.frotzinc.com',
@@ -332,7 +493,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'frotzplay',
     title: 'A game you can listen to',
     description: 'How Christopher Schweda built frotzplay, a free player for text adventures made for people who use screen readers, with its accessibility promises written down and tested.',
-    summary: 'A text adventure player for screen readers, with every promise written down and tested.',
+    summary: 'A text adventure player built for screen readers, with every accessibility promise tested.',
     tags: ['Accessibility', 'interpreter', 'testing'],
     group: 'personal',
     project: 'frotzplay',
@@ -340,6 +501,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Designer and developer',
     madeAt: 'Personal project',
     started: '2026-11',
+    updated: '2026-11-09',
     figuresAsOf: '2026-12-18',
     stack: 'TypeScript, Nuxt 4, Playwright, axe-core',
     live: 'https://frotzplay.frotzinc.com',
@@ -360,7 +522,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'frotzlens',
     title: 'What’s inside a story file',
     description: 'How Christopher Schweda built frotzlens, a free browser tool that opens a compiled text adventure and shows its rooms, words and code, with nothing uploaded.',
-    summary: 'Opening a compiled game to show its rooms, its words and its code.',
+    summary: 'Opens a compiled text adventure, and checks its decompiled source by compiling it again.',
     tags: ['Developer tools', 'reverse engineering', 'testing'],
     group: 'personal',
     project: 'frotzlens',
@@ -368,6 +530,7 @@ export const caseStudies: CaseStudy[] = [
     role: 'Designer and developer',
     madeAt: 'Personal project',
     started: '2026-11',
+    updated: '2026-12-15',
     figuresAsOf: '2026-12-18',
     stack: 'TypeScript, Nuxt 4, Web Workers, Playwright',
     live: 'https://frotzlens.frotzinc.com',
@@ -381,7 +544,10 @@ export const caseStudies: CaseStudy[] = [
       width: 1440,
       height: 900,
       alt: 'frotzlens showing one routine, Initialise, from a story file. Its five instructions are listed with their addresses. Below are the one place that refers to it and the five things it calls or uses, each a link. A menu on the left counts 133 objects, 722 dictionary words and 531 routines.'
-    }
+    },
+    more: [
+      { src: '/work/frotzlens-map.webp', width: 1440, height: 900, alt: 'frotzlens’s Map page for a story file. A note says the game has 19 rooms and starts in Wind-Scoured Mesa. Below, the rooms are drawn as boxes joined by lines for their exits, with the starting room outlined. Two exits worked out as the game runs are drawn dashed.' }
+    ]
   }
 ]
 

@@ -28,6 +28,14 @@ You said you’d call.</CodeBlock>
 
     <p>So Drafter has a second way to type, called Classic Mode. It works with Enter and Tab, and it hides the marks. The file underneath is still Fountain, and one click switches back. Drafter also opens and saves Final Draft files, so you can trade scripts with anyone who uses it.</p>
 
+    <StudyPicture slug="drafter" extra="0" />
+
+    <h2>More than pages</h2>
+
+    <p>Beside the script are tabs for an outline, scene cards and statistics. The cards lay the story out by act, one scene to a card, in the colors you’ve given the scenes.</p>
+
+    <StudyPicture slug="drafter" extra="1" />
+
     <h2>Nothing leaves your device</h2>
 
     <p>Writers worry about a script getting out before it’s ready. Drafter has no accounts, no database and nowhere to upload a script to. The website is a set of files that sends the app to your browser. After that, everything happens on your device, and it works offline.</p>
@@ -40,7 +48,7 @@ You said you’d call.</CodeBlock>
 
     <p>Scripts get passed around, so Drafter has to open files from strangers. It’s tested against 298 files that are broken or hostile on purpose. Each one has to end one of two ways: opened with its text, or refused with a plain message. Nothing may crash, run code or fetch anything.</p>
 
-    <p>Three more audits set one team to attack the app and a second to check and fix what it found. The findings and the fixes are published with the code.</p>
+    <p>Three more audits set one team of AI agents to attack the app and a second to check and fix what it found. The findings and the fixes are published with the code.</p>
 
     <h2>What it doesn’t do</h2>
 

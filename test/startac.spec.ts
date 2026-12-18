@@ -11,7 +11,7 @@ describe('/startac', () => {
   it('has one h1, and leads with the page that carries the line', async () => {
     const w = await open()
     expect(w.findAll('h1').map(h => h.text())).toEqual(['The StarTAC manual'])
-    expect(w.findAll('h2').map(h => h.text())).toEqual(['The opening page', 'The pages around it', 'The whole manual'])
+    expect(w.findAll('h2').map(h => h.text())).toEqual(['The overview page', 'The pages around it', 'The whole manual'])
     expect(w.findAll('figure img').map(i => i.attributes('src'))).toEqual(['/startac/page-2.webp', '/startac/page-1.webp', '/startac/page-3.webp'])
     expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
   })

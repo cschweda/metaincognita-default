@@ -28,6 +28,8 @@
 
     <p>The rooms and their exits are in the file, so frotzlens draws the map from them. A dead end or a one-way door shows up before you’ve played a turn.</p>
 
+    <StudyPicture slug="frotzlens" extra="0" />
+
     <p>It’s for authors who’d like to see what the compiler made of their game, for archivists who need to know what a file is, and for players who are stuck.</p>
 
     <h2>What it doesn’t do</h2>

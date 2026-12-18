@@ -24,6 +24,38 @@ const date = (iso: string, options: Intl.DateTimeFormatOptions) =>
   new Date(`${iso.length === 7 ? `${iso}-01` : iso}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...options })
 const month = (iso: string) => date(iso, { month: 'long', year: 'numeric' })
 const day = (iso: string) => date(iso, { month: 'long', day: 'numeric', year: 'numeric' })
+
+/**
+ * "Last commit" is live: once the page is open, it asks GitHub's public API for the
+ * newest commit in the study's repository (or in its folder, for a project that shares
+ * one). Until that answers, or if it can't, the typed date in caseStudies.ts shows.
+ * An answer is kept for an hour in the tab, so paging through studies asks once each.
+ */
+const updated = ref(study.updated)
+const live = ref(false)
+onMounted(async () => {
+  if (import.meta.test) return
+  const m = study.source.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)(?:\/tree\/[^/]+\/(.+))?$/)
+  if (!m) return
+  const key = `last-commit:${study.slug}`
+  try {
+    const kept = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+    if (kept && Date.now() - kept.at < 3_600_000) {
+      updated.value = kept.day
+      live.value = true
+      return
+    }
+    const url = `https://api.github.com/repos/${m[1]}/${m[2]}/commits?per_page=1${m[3] ? `&path=${encodeURIComponent(m[3])}` : ''}`
+    const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } })
+    if (!res.ok) return
+    const iso = (await res.json())[0]?.commit?.committer?.date
+    if (typeof iso !== 'string') return
+    updated.value = iso.slice(0, 10)
+    live.value = true
+    sessionStorage.setItem(key, JSON.stringify({ day: updated.value, at: Date.now() }))
+  }
+  catch { /* offline, rate-limited or storage blocked: the typed date stays */ }
+})
 const bare = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '')
 </script>
 
@@ -40,10 +72,10 @@ const bare = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '')
           <div><dt>Role</dt><dd>{{ study.role }}</dd></div>
           <div><dt>{{ study.group === 'work' ? 'Made at' : 'Kind' }}</dt><dd>{{ study.madeAt }}</dd></div>
           <div><dt>Started</dt><dd>{{ month(study.started) }}<template v-if="study.rebuilt">, rebuilt {{ month(study.rebuilt) }}</template></dd></div>
+          <div><dt>Last commit</dt><dd :data-live="live">{{ day(updated) }}</dd></div>
           <div><dt>Built with</dt><dd>{{ study.stack }}</dd></div>
           <div v-if="study.live"><dt>Live</dt><dd><a :href="study.live">{{ bare(study.live) }}</a></dd></div>
           <div><dt>Source</dt><dd><a :href="study.source">{{ bare(study.source) }}</a></dd></div>
-          <div><dt>Figures as of</dt><dd>{{ day(study.figuresAsOf) }}</dd></div>
           <div><dt>For developers</dt><dd><a href="#under-the-hood">Under the hood</a></dd></div>
         </dl>
       </div>

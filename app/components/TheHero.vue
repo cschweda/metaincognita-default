@@ -38,9 +38,9 @@ import { zones, allItems } from '~/data/catalog'
         <p>
           Tools for writing scripts, for taking apart TRS-80 programs, for putting your
           photos on the wall, and for watching the coffee brew, plus the everyday apps I
-          wrote for work. The reborn catalog of VogelTronics, out of Elk Grove Village,
-          Illinois. Casino simulations that show their math. frotz, Inc., for writing and
-          playing 1980s-style text adventures on the Z-machine. And a 1971 slot car track.
+          wrote for work. The catalog of VogelTronics, a toy company from Elk Grove Village,
+          Illinois, that I invented. Casino simulations that show their math. frotz, Inc., for writing and playing
+          1980s-style text adventures. And a 1971 slot car track.
         </p>
       </div>
     </div>

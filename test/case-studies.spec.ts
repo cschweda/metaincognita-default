@@ -8,7 +8,7 @@ import CaseStudy from '~/components/CaseStudy.vue'
 import GameCabinet from '~/components/GameCabinet.vue'
 import WorkIndex from '~/pages/work/index.vue'
 
-const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'adult-redeploy', 'document-search', 'squish', 'vogeltronics', 'w1913', 'drafter', 'fugloy', 'frotzsmith', 'frotzplay', 'frotzlens']
+const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'adult-redeploy', 'document-search', 'squish', 'metapeek', 'vogeltronics', 'w1913', 'drafter', 'fugloy', 'pulpframe', 'holdem', 'video-poker', 'frotzsmith', 'frotzplay', 'frotzlens']
 const pages = import.meta.glob('../app/pages/work/*.vue')
 const open = async (slug: string) => {
   const mod = await pages[`../app/pages/work/${slug}.vue`]!() as { default: Parameters<typeof mountSuspended>[0] }
@@ -16,39 +16,52 @@ const open = async (slug: string) => {
 }
 
 describe('the case study list', () => {
-  it('has thirteen, in reading order, each with a page', () => {
+  it('has seventeen, in reading order, each with a page', () => {
     expect(caseStudies.map(s => s.slug)).toEqual(SLUGS)
     for (const slug of SLUGS) expect(pages[`../app/pages/work/${slug}.vue`], slug).toBeTruthy()
   })
 
   it('leads each to the next, and the last to none', () => {
-    expect(nextStudy('squish')!.slug).toBe('vogeltronics')
+    expect(nextStudy('squish')!.slug).toBe('metapeek')
+    expect(nextStudy('metapeek')!.slug).toBe('vogeltronics')
     expect(nextStudy('w1913')!.slug).toBe('drafter')
     expect(nextStudy('frotzlens')).toBeUndefined()
   })
 
   it('has local WebP pictures with alt text and a size', () => {
-    for (const { slug, image } of caseStudies) {
+    for (const study of caseStudies) for (const image of [study.image, ...(study.more ?? [])]) {
+      const slug = study.slug
       if (!image) continue
       expect(image.src, slug).toMatch(/^\/work\/[a-z0-9-]+\.webp$/)
       expect(existsSync(resolve(__dirname, '../public', image.src.slice(1))), slug).toBe(true)
       expect(image.alt.length, slug).toBeGreaterThan(40)
       expect(image.width * image.height, slug).toBeGreaterThan(0)
     }
-    expect(caseStudies.filter(s => !s.image).map(s => s.slug)).toEqual(['document-search'])
+    // every study has at least one screenshot
+    expect(caseStudies.filter(s => !s.image).map(s => s.slug)).toEqual([])
   })
 })
 
 describe.each(SLUGS)('/work/%s', (slug) => {
+  it('lets each picture be enlarged', async () => {
+    const w = await open(slug)
+    const buttons = w.findAll('figure button.enlarge')
+    expect(buttons.length).toBeGreaterThan(0)
+    expect(buttons.length).toBe(w.findAll('dialog.viewer').length)
+    for (const b of buttons) expect(b.attributes('aria-haspopup')).toBe('dialog')
+  })
+
   it('has one h1, ordered headings, its facts, its picture and a way on', async () => {
     const w = await open(slug)
     const study = caseStudies.find(s => s.slug === slug)!
     expect(w.findAll('h1').map(h => h.text())).toEqual([study.title])
     expect(w.findAll('h2, h3, h4').every(h => h.element.tagName === 'H2')).toBe(true)
     expect(w.find('.facts').text()).toContain(study.role)
+    expect(w.find('.facts').text()).toContain('Last commit')
+    expect(w.find('.facts').text()).not.toContain('Figures as of')
     expect(w.find('.facts a[href="#under-the-hood"]').exists()).toBe(true)
     expect(w.find('h2#under-the-hood').text()).toBe('Under the hood')
-    expect(w.findAll('figure img').map(i => i.attributes('src'))).toEqual(study.image ? [study.image.src] : [])
+    expect(w.findAll('figure img').map(i => i.attributes('src'))).toEqual([study.image!.src, ...(study.more ?? []).map(m => m.src)])
     const next = nextStudy(slug)
     expect(w.find('.next a').attributes('href')).toBe(next ? `/work/${next.slug}` : '/work')
     // nothing of the Markdown left behind
@@ -86,13 +99,25 @@ describe('CaseStudy', () => {
   })
 })
 
+// A tagline says what the thing is and what sets it apart, in one line that fits a card.
+describe('the taglines', () => {
+  it('are one sentence each, short, and no two alike', () => {
+    for (const { slug, summary } of caseStudies) {
+      expect(summary.length, slug).toBeLessThanOrEqual(100)
+      expect(summary.length, slug).toBeGreaterThan(40)
+      expect(summary, slug).toMatch(/^[A-Z](?:[^.!?]|\.\d)*\.$/) // one sentence; a decimal such as 2.1 is allowed
+    }
+    expect(new Set(caseStudies.map(s => s.summary)).size).toBe(caseStudies.length)
+  })
+})
+
 describe('/work', () => {
-  it('lists all thirteen in two groups, in reading order', async () => {
+  it('lists all seventeen in two groups, in reading order', async () => {
     const w = await mountSuspended(WorkIndex, { route: '/work' })
     expect(w.findAll('h1').map(h => h.text())).toEqual(['Case studies'])
     expect(w.findAll('h2').map(h => h.text())).toEqual(['For work', 'For the love of it'])
     expect(w.findAll('.entry a').map(a => a.attributes('href'))).toEqual(SLUGS.map(s => `/work/${s}`))
-    expect(w.find('.lede').text()).toContain('Thirteen projects: six I made at the Illinois Criminal Justice Information Authority, and seven I made')
+    expect(w.find('.lede').text()).toContain('Seventeen projects: seven I made at the Illinois Criminal Justice Information Authority, and ten I made')
   })
 
   // The frotz, Inc. tools are one suite: a labelled box of their own inside the
@@ -108,22 +133,26 @@ describe('/work', () => {
     expect(family.findAll('h4 a').map(a => a.attributes('href'))).toEqual(['/work/frotzsmith', '/work/frotzplay', '/work/frotzlens'])
     expect(family.find('.family-note a').attributes('href')).toBe('https://frotzinc.com')
     // everything outside the box is a level up, and none of it is a frotz study
-    expect(w.findAll('.entry h3 a').map(a => a.attributes('href'))).toEqual(SLUGS.slice(0, 10).map(s => `/work/${s}`))
+    expect(w.findAll('.entry h3 a').map(a => a.attributes('href'))).toEqual(SLUGS.slice(0, 14).map(s => `/work/${s}`))
     expect(caseStudies.filter(s => s.family).map(s => s.slug)).toEqual(['frotzsmith', 'frotzplay', 'frotzlens'])
   })
 })
 
 describe('the catalog\'s case study links', () => {
-  it('are on exactly eight cards, and each names a real study', () => {
+  it('are on exactly twelve cards, and each names a real study', () => {
     expect(allItems.filter(i => i.caseStudy).map(i => [i.domain, i.caseStudy])).toEqual([
       ['audit.icjia.app', 'accessibility-audit'],
       ['accessibility.icjia.app', 'accessibility-faqs'],
       ['voicecap.icjia.app', 'voicecap'],
       ['drafter.dev', 'drafter'],
+      ['metapeek.icjia.app', 'metapeek'],
       ['squish.icjia.app', 'squish'],
       ['w1913.com', 'w1913'],
       ['vogeltronics.com', 'vogeltronics'],
-      ['fugloy.dev', 'fugloy']
+      ['holdem.metaincognita.com', 'holdem'],
+      ['videopoker.metaincognita.com', 'video-poker'],
+      ['fugloy.dev', 'fugloy'],
+      ['pulpframe.com', 'pulpframe']
     ])
     for (const i of allItems) if (i.caseStudy) expect(SLUGS).toContain(i.caseStudy)
   })

@@ -10,7 +10,7 @@
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
-accessibility tools I built, thirteen case studies, and everything else I make and share,
+accessibility tools I built, seventeen case studies, and everything else I make and share,
 thirty-eight free, open-source projects in all.
 
 **Live:** https://metaincognita.com
@@ -18,7 +18,7 @@ thirty-eight free, open-source projects in all.
 | Page | What it is |
 | --- | --- |
 | `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then three case studies |
-| `/work` | Thirteen case studies: six made at ICJIA, the Illinois Criminal Justice Information Authority, and seven of my own, the three frotz, Inc. tools grouped together |
+| `/work` | Seventeen case studies: seven made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
 | `/about` | Background, the people who taught me, and how to get in touch |
 
 The home page numbers its sections 01 to 07, one after another with nothing between them:
@@ -31,10 +31,10 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
 | **Interactive Fiction** | 1 suite, frotz, Inc.: browser tools for Infocom-style text adventures | `metaincognita.com/#interactive-fiction` |
-| **Retro Games, Tools, and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
+| **Retro Games, Tools and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
 
 `metaincognita.com/#projects` is the top of the home page. The Workshop's two
-groups can be linked too: `metaincognita.com/#workshop-work` for the nine ICJIA tools and
+groups can be linked too: `metaincognita.com/#workshop-work` for the seven finished ICJIA tools and
 `#workshop-personal` for my own. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
 `#retro-games-and-tools`) still work, through `LEGACY_ANCHORS` in `app/data/catalog.ts`.
 
@@ -54,10 +54,21 @@ work (Omsett, v6blick and zoneblick).
 - **My email address, role and availability line:** `app/data/site.ts`. While `email` is
   empty, every email link is left out.
 - **A case study:** its facts are in `app/data/caseStudies.ts`, its text is
-  `app/pages/work/<slug>.vue`. To add one, add both, plus its route in `nuxt.config.ts`.
+  `app/pages/work/<slug>.vue`. To add one, add both, plus its route in `nuxt.config.ts`,
+  its screenshot in `public/work/<slug>.webp` (every study has one; a test holds that; further screenshots go in its `more` list
+  and are placed with `<StudyPicture slug extra="0">`), and `caseStudy: '<slug>'` on its card in
+  `app/data/catalog.ts`.
+- **A case study's tagline** is its `summary` in `app/data/caseStudies.ts`: one sentence,
+  100 characters at most, that says what the thing is and the one thing that sets it
+  apart. It shows on `/work` and on the home page. A test holds the length.
   If an ICJIA address ever goes away, delete that study's `live` and the matching `see`
   link; the page is built to read well without them.
-- **Figures** (checks run, tests and so on) are typed in with the date they were counted.
+- **Each study shows a live "Last commit" date.** The page asks GitHub's public API for the
+  newest commit in the study's repository when it opens (`CaseStudy.vue`; `api.github.com` is
+  allowed in the CSP in `netlify.toml`). `updated` in `app/data/caseStudies.ts` is only the
+  fallback shown before the answer arrives, or when GitHub can't be reached.
+- **Each screenshot enlarges** in a dialog when selected (`StudyPicture.vue`).
+- **Figures** (checks run, tests and so on) are typed in with the date they were counted (`figuresAsOf`, not shown).
   They are never fetched.
 
 ## The collection
@@ -74,7 +85,7 @@ work (Omsett, v6blick and zoneblick).
 | lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
 
 ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
-`evidenceAsOf` in the catalog). The other four run two to a row.
+`evidenceAsOf` in the catalog). The other five run two to a row.
 
 ### The Workshop — tools
 
@@ -85,7 +96,7 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | Fotobogen | `fotobogen.com` | [source](https://github.com/cschweda/fotobogen) | Free, open-source software for running your own photo website: install it, upload your pictures, publish them at your own address. |
 | ICJIA Markdown Editor 2.0 | `markdown.icjia.cloud` | [source](https://github.com/ICJIA/icjia-markdown-editor-2026) | An accessible Markdown editor for ICJIA researchers: write, preview and export. |
 | Ipsumify | `ipsumify.com` | [source](https://github.com/ICJIA/ipsumify-next-2026) | Lorem ipsum placeholder text with Markdown support, themed variants and a free public API. |
-| MetaPeek | `metapeek.icjia.app` | [source](https://github.com/ICJIA/icjia-metapeek) | Inspect, preview and fix a page's HTML meta tags and Open Graph markup, with share previews for seven social platforms. |
+| MetaPeek | `metapeek.icjia.app` | [source](https://github.com/ICJIA/icjia-metapeek) | Inspect, preview and fix a page's HTML meta tags and Open Graph markup, with share previews for seven platforms. |
 | OpenMantel | `openmantel.com` | [source](https://github.com/cschweda/openmantel) | A self-hosted digital picture frame for every screen in the house. |
 | Squish | `squish.icjia.app` | [source](https://github.com/ICJIA/icjia-squish-2026) | Image compression in the browser, with a real-time preview and no uploads. |
 | Utenat | `utenat.com` | [source](https://github.com/cschweda/utenat) | Free, open-source software for memorizing anything you need to say aloud: a monologue, a speech, a poem, a part in a scene. |
@@ -105,9 +116,9 @@ development, or not live (Omsett and Tirunculus), leave their group for one "In 
 row at the bottom of the section. Nothing on the page
 is hidden: there is no filter, and an old `?show=work` link opens the whole page.
 
-The eleven tools under the ICJIA organisation (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
+The eleven tools under the ICJIA organization (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
 Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
-GitHub organisation.
+GitHub organization.
 
 axecap, contrastcap, lightcap and viewcap have no site of their own, so their cards link
 their npm pages. They carry a `runsOn` in the catalog, which makes the structured data
@@ -117,7 +128,7 @@ The Workshop's finished tools run **in alphabetical order by name** (case and
 accents aside), and a test holds the catalog to it. **In-development tools always go at the bottom of The Workshop**, however many there
 are: a finished tool is added above them, never below. A test holds the catalog to it.
 The page draws them as a group of their own, set apart from the live tools under a
-hairline rule labelled "In development". Any card with a `status` joins that group;
+hairline rule labeled "In development". Any card with a `status` joins that group;
 nothing else is needed.
 
 A project whose site is not up yet carries `notLive: true`: its card prints the domain
@@ -128,8 +139,8 @@ site goes live.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are sixteen tools, two to a row
-on a wide screen: fifteen live, then the one in development.
+site), so its picture was made for this page. There are fifteen tools, two to a row
+on a wide screen: thirteen finished, then the two in development.
 
 ### VogelTronics — A Fictional History
 
@@ -147,7 +158,7 @@ fine print says which real trademarks are not used.
 | Exhibit | Live | Source | What it is |
 | --- | --- | --- | --- |
 | VogelTronics: The Whole Story | `vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-history) | The magazine-style corporate history, era by era, 1961 to the 1983 crash. |
-| Rovacon Voice Bench | `vogelvox.vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-vogel-vox) | Votrax SC-01-class formant speech synthesis in TypeScript — type a phrase, hear 1980 arcade speech, export WAV. |
+| VogelVox | `vogelvox.vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-vogel-vox) | Votrax SC-01-class formant speech synthesis in TypeScript — type a phrase, hear 1980 arcade speech, export WAV. |
 | Gridiron | `gridiron.vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-gridiron-i) | The 1977 LED football handheld, solo — one bright blip against five tacklers, four downs, a kick on fourth. Keyboard-first. |
 
 ### Casino Table Games — simulations
@@ -190,7 +201,7 @@ Still to come: a debugger (frotztrace), a release packager (frotzpack), a linter
 (frotzlint) and a regression tester (frotzcheck). They join the frotz, Inc. card's
 suite list, not the floor.
 
-### Retro Games, Tools, and Simulations — just for fun
+### Retro Games, Tools and Simulations — just for fun
 
 | Project | Live | Source | What it is |
 | --- | --- | --- | --- |
@@ -210,7 +221,7 @@ Swiss, and dark (v3.0.0; it replaced the neon casino-floor design).
   (the Accessibility Audit, and frotz, Inc.) takes a whole row.
 - **Type:** one grotesque. **Helvetica Neue** where the system has it, then
   **Inter Tight** (self-hosted by `@nuxt/fonts`, the closest free match), then Arial.
-- **Colour:** an ink ground (`#111111`), paper-white headings, two greys for body text
+- **Color:** an ink ground (`#111111`), paper-white headings, two grays for body text
   and captions, hairline rules, and **one accent, a muted signal green (`#5aa67d`)**,
   used sparingly: "And fiction." in the opening, "Given away." over the catalog, the lead words of each section title
   ("Tools I built", "VogelTronics:", "Casino Table Games", "Casino Machines",
@@ -229,7 +240,7 @@ Swiss, and dark (v3.0.0; it replaced the neon casino-floor design).
   under `prefers-reduced-motion`.
 
 The neon design's line-art scenes (`CabinetArt.vue`) and the catalog's per-card
-`accent` colours are not drawn by this design; both are kept (the scenes still tested)
+`accent` colors are not drawn by this design; both are kept (the scenes still tested)
 for reuse.
 
 ## Tech stack
@@ -246,7 +257,7 @@ for reuse.
 ```
 app/
   app.vue              # UApp wrapper, the sticky header and the footer
-  app.config.ts        # Nuxt UI theme (green primary, neutral greys)
+  app.config.ts        # Nuxt UI theme (green primary, neutral grays)
   assets/css/main.css  # design tokens, the 12-column grid, focus ring
   components/
     TheHeader.vue      # wordmark, three links and GitHub; folds into a Menu button
@@ -366,7 +377,7 @@ meta tags in `nuxt.config.ts`. Edit `public/og-image.svg` and re-render it with
 
 ## Quality metrics
 
-Measured on the live site, 1 December 2026, with lightcap, axecap and contrastcap:
+Measured on the live site, December 1, 2026, with lightcap, axecap and contrastcap:
 
 **Lighthouse desktop:** Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100
 

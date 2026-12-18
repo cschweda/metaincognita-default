@@ -40,9 +40,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A "page not found" page** in the site's own design, and a phone menu that shows its
   links without JavaScript.
 - **Changing page is announced to screen readers**, and focus moves to the new page.
-- **`/work` and thirteen case studies**, linked from the matching cards: six made at
-  ICJIA and seven of my own, among them Drafter, Fugløy and the three live frotz, Inc. tools
+- **`/work` and seventeen case studies**, linked from the matching cards: seven made at
+  ICJIA (MetaPeek among them) and ten of my own, among them Drafter, Fugløy, PulpFrame,
+  No-Limit Hold’em, the Video Poker Trainer and the three live frotz, Inc. tools
   (frotzsmith, frotzplay, frotzlens), which `/work` sets apart as a group of their own.
+- **Every case study has a new tagline**: one sentence, 100 characters at most, that says
+  what the thing is and the one thing that sets it apart.
 - Each page has its own title, description, canonical address and structured data, and
   `/llms.txt` lists them.
 

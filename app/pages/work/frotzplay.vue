@@ -32,7 +32,7 @@
 
     <h2>What it doesn’t do</h2>
 
-    <p>It plays one kind of game: Z-machine story files, in versions 3, 4, 5 and 8. For everything else there’s Parchment, which Dannii Willis has maintained since 2008. frotzplay is new by comparison, and I think of it as Parchment’s sibling.</p>
+    <p>It plays one kind of game: Z-machine story files, in versions 3, 4, 5 and 8. For everything else there’s Parchment, which Dannii Willis maintains. frotzplay is new by comparison, and I think of it as Parchment’s sibling.</p>
 
     <p>The check by hand uses one screen reader. Other screen readers may behave differently.</p>
 

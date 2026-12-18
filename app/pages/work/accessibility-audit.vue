@@ -25,6 +25,8 @@
 
     <p>Early versions averaged the checks into a score. That seemed reasonable until someone compared two reports. Two Word files had exactly the same title problem. One got a B. The other got a C.</p>
 
+    <StudyPicture slug="accessibility-audit" extra="0" />
+
     <p>The average was the trouble. When a file has only a few things to check, one mistake counts for a lot. When it has many, the mistake disappears. Some files were earning an A with a real problem still in them.</p>
 
     <p>Accessibility law doesn’t average. If one image has no description, the document fails that rule, however good the rest is. So I capped the grade at the worst problem left in the file. A critical problem means a D at best. Of the 31 documents I tested it on, 11 got a lower grade and none got a higher one.</p>
@@ -33,7 +35,7 @@
 
     <h2>Who checks the checker?</h2>
 
-    <p>Real documents can’t prove that a checker is right, because nobody knows every flaw in them. So I made documents where I do know.</p>
+    <p>Real documents can’t prove that a checker is right, because nobody knows every flaw in them. I made documents where I do know.</p>
 
     <p>There are 325 of them, each with one right answer worked out ahead of time. One has a perfect title and a declared language, but every page is a photograph. One has image descriptions made of blank spaces. One has an internal structure that loops forever. Many come in pairs, one broken and one repaired, and the repaired file must never be accused.</p>
 
@@ -51,7 +53,7 @@
 
     <h2>What it can’t do</h2>
 
-    <p>Software can check only part of accessibility: roughly 30 to 40 percent, by the estimate the reports use. It can tell that an image has a description, but not whether the description is any good.</p>
+    <p>Software can check only part of accessibility: roughly 30 to 40 percent, by the estimate the reports use. It can find a missing image description, but it can’t judge a bad one.</p>
 
     <p>Every report says so beside the grade, even when the grade is an A. Each one ends with a list of things a person still has to check.</p>
 
@@ -64,7 +66,7 @@
     <template #under-the-hood>
       <p>A PDF can say the same thing in many legal ways. A table header might be marked directly, through a reference, or through a named class. Every program that makes PDFs picks its own. Five times in two days, an author told me the checker was wrong, and the cause was the same each time: a correct file, written in a way I hadn’t expected.</p>
 
-      <p>So I stopped waiting for the next one. A script takes one document and rewrites it in every legal form I know of, and the build fails unless all of them get the same verdict. It found a new bug the first time it ran.</p>
+      <p>I stopped waiting for the next one. A script takes one document and rewrites it in every legal form I know of, and the build fails unless all of them get the same verdict. It found a new bug the first time it ran.</p>
 
       <p>Every score is also pinned in a ledger of 437 rows. If a change to the code moves one, the build stops until somebody writes down why.</p>
 

@@ -18,7 +18,7 @@ const selected = [
   { title: 'VogelTronics', to: '/work/vogeltronics', text: 'A toy company that never existed. I wrote its history, then started building its toys. This is my MFA at work.' },
   { title: 'W1913', to: '/work/w1913', text: 'Webster’s 1913 dictionary, rebuilt for writers. Find a word by its meaning, its rhythm or who used it best.' },
   { title: 'Drafter', to: '/work/drafter', text: 'A free editor for screenplays and stage plays in plain text. The formatted pages build as you type.' },
-  { title: 'Fugløy', to: '/work/fugloy', text: 'A workbench for taking apart TRS-80 programs, the machine I learned on.' }
+  { title: 'Fugløy', to: '/work/fugloy', text: 'A workbench for taking apart programs for the TRS-80, the machine I learned on.' }
 ]
 
 const timeline = [
@@ -41,7 +41,7 @@ const timeline = [
         <p>
           I’ve worked for Illinois state government since 1997, first as a technical writer and
           then as a web developer, apart from nearly two years as production editor at a university press. I spent a little over a year
-          as acting head of my agency’s Information Systems Unit. Before all that, I was a
+          as acting associate director of my agency’s Information Systems Unit. Before all that, I was a
           technical writer at Clift Communications in Chicago, where I wrote user documentation
           for Motorola cell phones. I also have an MFA in fiction from the University of Michigan.
         </p>
@@ -63,7 +63,7 @@ const timeline = [
         <p>
           <strong>Rudy Krolopp</strong> was Motorola’s director of industrial design. We worked
           together on the documentation for the MicroTAC and the StarTAC. He was a nice, gentle man,
-          I learned a lot from him, and what I know about the DynaTAC, the phone that came before
+          and I learned a lot from him. What I know about the DynaTAC, the phone that came before
           them, I learned from his stories.
         </p>
         <p>
@@ -147,7 +147,7 @@ const timeline = [
           that David Coldren and I wrote ourselves, front end and back, in what was then Allaire
           ColdFusion, before Macromedia and then Adobe owned it. David was the visionary, and I was
           the coder. The content lived in a database, Microsoft Access at first and then SQL Server.
-          You could change the design without touching the content, and the system could be upgraded. It was WordPress before WordPress, which
+          You could change the design without touching the content. It was WordPress before WordPress, which
           came out in 2003.
         </p>
         <p>
