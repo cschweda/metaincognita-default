@@ -24,7 +24,7 @@ describe('catalog', () => {
 
   it('carries all thirty-eight apps', () => {
     expect(allItems).toHaveLength(38)
-    expect(zones.map(z => z.items.length)).toEqual([6, 15, 3, 4, 4, 1, 5])
+    expect(zones.map(z => z.items.length)).toEqual([7, 14, 3, 4, 4, 1, 5])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -160,7 +160,7 @@ describe('catalog', () => {
       if (/icjia/i.test(`${item.title} ${item.domain} ${item.repo ?? ''}`)) expect(item.origin, item.domain).toBe('work')
     }
     expect(workshop.filter(i => i.origin === 'work').map(i => i.title)).toEqual([
-      'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'viewcap', 'zoneblick', 'Omsett'
+      'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'zoneblick', 'Omsett'
     ])
     expect(workshop.filter(i => i.origin === 'personal').map(i => i.title)).toEqual([
       'aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'
@@ -169,9 +169,9 @@ describe('catalog', () => {
 
   it('leads with the accessibility tools, the Audit first', () => {
     expect(zones[0]!.items.map(i => i.title)).toEqual([
-      'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap', 'lightcap'
+      'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap'
     ])
-    expect(catalogItems).toHaveLength(32)
+    expect(catalogItems).toHaveLength(31)
     expect(catalogItems.some(i => zones[0]!.items.includes(i))).toBe(false)
   })
 

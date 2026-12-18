@@ -136,14 +136,14 @@ export interface Zone {
 export const zones: Zone[] = [
   {
     // First: the work an employer should meet first.
-    // The lead card runs the whole row; the other five run two to a row.
+    // The lead card runs the whole row; the other six run two to a row.
     id: 'accessibility',
     sign: 'Accessibility',
     nav: 'Accessibility',
     color: '#5aa67d',
     title: 'Accessibility tools, built to be checked.',
     titleAccent: 'Accessibility tools',
-    sub: 'Six tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
+    sub: 'Seven tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
     unit: 'tool',
     items: [
       {
@@ -249,6 +249,23 @@ export const zones: Zone[] = [
         badgeNote: 'compressed for Claude',
         span: 'shot',
         shot: '/workshop/lightcap.webp',
+        category: 'DeveloperApplication',
+        runsOn: 'macOS, Linux',
+        origin: 'work'
+      },
+      {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'viewcap',
+        description: 'Screenshots and screencasts of web pages, for Claude and other coding agents. It captures a full page or a single element, sized and tiled so that the model sees every image at full resolution.',
+        domain: 'npmjs.com/package/@icjia/viewcap',
+        repo: 'https://github.com/ICJIA/viewcap-mcp',
+        icon: 'camera',
+        accent: '#0a84ff',
+        badge: 'Web page screenshots',
+        badgeNote: 'sized for Claude',
+        span: 'shot',
+        shot: '/workshop/viewcap.webp',
         category: 'DeveloperApplication',
         runsOn: 'macOS, Linux',
         origin: 'work'
@@ -410,23 +427,6 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/v6blick.webp',
         category: 'DeveloperApplication',
-        origin: 'work'
-      },
-      {
-        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
-        // own, so the card links its npm page.
-        title: 'viewcap',
-        description: 'Screenshots and screencasts of web pages, for Claude and other coding agents. It captures a full page or a single element, sized and tiled so that the model sees every image at full resolution.',
-        domain: 'npmjs.com/package/@icjia/viewcap',
-        repo: 'https://github.com/ICJIA/viewcap-mcp',
-        icon: 'camera',
-        accent: '#0a84ff',
-        badge: 'Web page screenshots',
-        badgeNote: 'sized for Claude',
-        span: 'shot',
-        shot: '/workshop/viewcap.webp',
-        category: 'DeveloperApplication',
-        runsOn: 'macOS, Linux',
         origin: 'work'
       },
       {
