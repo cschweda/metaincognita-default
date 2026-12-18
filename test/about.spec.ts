@@ -51,10 +51,10 @@ describe('/about', () => {
     expect(email).toMatch(/^[^@\s]+@[^@\s]+$/)
   })
 
-  it('credits the four people who taught me, and quotes the StarTAC manual', async () => {
+  it('credits the five people who taught me, and quotes the StarTAC manual', async () => {
     const w = await open()
     const names = w.findAll('#taught strong').map(s => s.text())
-    expect(names).toEqual(['Susan Clift', 'Rudy Krolopp', 'Candice Kane', 'J. David Coldren'])
+    expect(names).toEqual(['Susan Clift', 'Rudy Krolopp', 'Terrance Gough', 'Candice Kane', 'J. David Coldren'])
     expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
     const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
     expect(hrefs).toEqual([

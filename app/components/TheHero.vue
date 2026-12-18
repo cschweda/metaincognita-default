@@ -31,9 +31,10 @@ import { zones, allItems } from '~/data/catalog'
       <div class="col-span-12 md:col-start-6 md:col-span-7 lg:col-start-7 lg:col-span-6 lede">
         <p>
           I’ve worked for Illinois state government since 1997, first as a technical writer and
-          then as a web developer, apart from nearly two years at a university press. Most of my work now is accessibility: tools
-          that check websites and documents, and plain answers about what to fix. The rest is
-          whatever made me curious.
+          then as a web developer, apart from nearly two years at a university press. Most of my work now is
+          making sure websites meet the WCAG accessibility guidelines. Where no tool did the job,
+          I built my own: custom tools that check websites and documents, and say in plain words
+          what to fix. The rest is whatever made me curious.
         </p>
         <p>
           Tools for writing scripts, for taking apart TRS-80 programs, for putting your
