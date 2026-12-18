@@ -73,7 +73,8 @@ const timeline = [
         </p>
         <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
         <p>
-          Susan loved it. Rudy loved it. It went into the manual: <NuxtLink to="/startac">see its opening pages</NuxtLink>,
+          Susan loved it. Rudy loved it. That one sentence set the tone for the entire manual.
+          <NuxtLink to="/startac">See its opening pages</NuxtLink>,
           or read <a href="/startac.pdf">the whole manual (PDF, 96 pages, 3.6 MB)</a>.
         </p>
         <p>
