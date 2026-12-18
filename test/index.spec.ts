@@ -33,7 +33,7 @@ describe('index page', () => {
     const workshop = w.find('#workshop')
 
     const live = workshop.findAll('.floor:not(.floor-pending) .cab')
-    expect(live).toHaveLength(13)
+    expect(live).toHaveLength(12)
     expect(live.some(c => c.classes('cab-pending'))).toBe(false)
 
     const bench = workshop.find('.bench')
@@ -53,7 +53,7 @@ describe('index page', () => {
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(15)
+    expect(cards).toHaveLength(14)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
   })
@@ -61,8 +61,8 @@ describe('index page', () => {
   it('leads with the Audit across the row, then the other accessibility tools two to a row', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#accessibility .cab')
-    expect(cards).toHaveLength(6)
-    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap', 'lightcap'])
+    expect(cards).toHaveLength(8)
+    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap'])
     expect(cards[0]!.classes()).toContain('cab-showcase')
     expect(cards[0]!.find('.evidence').exists()).toBe(true)
     expect(cards.slice(1).every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
@@ -74,15 +74,15 @@ describe('index page', () => {
     it('shows the work tools under one heading and my own under another, in that order', async () => {
       const w = await mountSuspended(IndexPage)
       const groups = w.findAll('#workshop .group')
-      expect(groups.map(g => g.find('h3.group-title').text().replace(/\s+/g, ' '))).toEqual(['For work, at ICJIA 7 tools', 'On my own 6 tools'])
+      expect(groups.map(g => g.find('h3.group-title').text().replace(/\s+/g, ' '))).toEqual(['For work, at ICJIA 6 tools', 'On my own 6 tools'])
       expect(groups.map(g => g.find('h3.group-title').attributes('id'))).toEqual(['workshop-work', 'workshop-personal'])
       expect(groups.map(g => g.attributes('aria-labelledby'))).toEqual(['workshop-work', 'workshop-personal'])
       expect(groups[0]!.findAll('.cab-title').map(t => t.text())).toEqual([
-        'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'viewcap', 'zoneblick'
+        'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'zoneblick'
       ])
       expect(groups[1]!.findAll('.cab-title').map(t => t.text())).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913'])
       expect(groups.some(g => g.find('.bench').exists())).toBe(false)
-      expect(w.find('#workshop .count-n').text()).toBe('15')
+      expect(w.find('#workshop .count-n').text()).toBe('14')
     })
 
     // Section h2, group h3, card h4: no level is skipped and none is shared.
@@ -90,7 +90,7 @@ describe('index page', () => {
     it('keeps the headings in order: cards sit a level under their group', async () => {
       const w = await mountSuspended(IndexPage)
       expect(w.findAll('#workshop .group .cab-title').every(t => t.element.tagName === 'H4')).toBe(true)
-      expect(w.findAll('#workshop .group .cab-title')).toHaveLength(13)
+      expect(w.findAll('#workshop .group .cab-title')).toHaveLength(12)
       expect(w.findAll('#workshop .bench .cab-title').map(t => t.element.tagName)).toEqual(['H3', 'H3'])
       expect(w.findAll('#accessibility .cab-title, #casino-machines .cab-title').every(t => t.element.tagName === 'H3')).toBe(true)
       expect(w.findAll('.group')).toHaveLength(2)
@@ -124,7 +124,7 @@ describe('index page', () => {
     expect(w.findAll('.hero .facts li').map(l => l.text())).toEqual([
       `${allItems.length} projects in ${zones.length} sections`, 'All open source', 'Free', 'No sign-ups'
     ])
-    expect(w.find('.hero .facts li').text()).toBe('38 projects in 7 sections')
+    expect(w.find('.hero .facts li').text()).toBe('39 projects in 7 sections')
     expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
@@ -138,7 +138,7 @@ describe('index page', () => {
     expect(w.findAll('section.zone .num').map(n => n.text())).toEqual(['01', '02', '03', '04', '05', '06', '07'])
     expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual(['/work/adult-redeploy', '/work/w1913', '/work/vogeltronics'])
     expect(w.find('#case-studies a.all').attributes('href')).toBe('/work')
-    expect(w.find('#case-studies a.all').text()).toBe('All 17 case studies')
+    expect(w.find('#case-studies a.all').text()).toBe('All 18 case studies')
   })
 
   // "Projects" in the top bar and "All projects" on /about link /#projects: the top of the page.

@@ -59,7 +59,7 @@ describe('llms.txt', () => {
 
   it('links every project once', () => {
     const links = lines.filter(l => l.startsWith('- [') && !l.includes('](https://metaincognita.com/'))
-    expect(links).toHaveLength(38)
+    expect(links).toHaveLength(39)
     for (const item of allItems) {
       expect(links.filter(l => l.startsWith(`- [${item.title}](${projectUrl(item)}): `)), item.title).toHaveLength(1)
     }
