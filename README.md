@@ -25,8 +25,8 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 
 | Section | Projects | Link |
 | --- | --- | --- |
-| **Accessibility** | 6 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
-| **The Workshop** | 15 tools: eight written for work, seven my own; two are in development | `metaincognita.com/#workshop` |
+| **Accessibility** | 7 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
+| **The Workshop** | 14 tools: seven written for work, seven my own; two are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
@@ -34,7 +34,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | **Retro Games, Tools and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
 
 `metaincognita.com/#projects` is the top of the home page. The Workshop's two
-groups can be linked too: `metaincognita.com/#workshop-work` for the seven finished ICJIA tools and
+groups can be linked too: `metaincognita.com/#workshop-work` for the six finished ICJIA tools and
 `#workshop-personal` for my own. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
 `#retro-games-and-tools`) still work, through `LEGACY_ANCHORS` in `app/data/catalog.ts`.
 
@@ -83,9 +83,10 @@ work (Omsett, v6blick and zoneblick).
 | axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
 | contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
 | lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
+| viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
 
 ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
-`evidenceAsOf` in the catalog). The other five run two to a row.
+`evidenceAsOf` in the catalog). The other six run two to a row.
 
 ### The Workshop — tools
 
@@ -101,7 +102,6 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | Squish | `squish.icjia.app` | [source](https://github.com/ICJIA/icjia-squish-2026) | Image compression in the browser, with a real-time preview and no uploads. |
 | Utenat | `utenat.com` | [source](https://github.com/cschweda/utenat) | Free, open-source software for memorizing anything you need to say aloud: a monologue, a speech, a poem, a part in a scene. |
 | v6blick | `cschweda.github.io/v6blick` | [source](https://github.com/cschweda/v6blick) | An IPv6 readiness test for websites, written in Rust: it connects to a site over IPv4 and over IPv6 separately, compares the two, and says what breaks for a visitor without IPv4 and how to fix it. An early build, with no domain of its own, so the card links its GitHub Pages site. |
-| viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Omsett | `omsett.com` (not live at the moment) | [source](https://github.com/cschweda/omsett) | A free, open-source file converter that runs in the browser (images, audio, documents, data, archives, fonts, subtitles, common video), so your files never touch a server. Taken down on 18 December 2026; its card sits under the "In development" label and links only the source. |
@@ -109,7 +109,7 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 
 The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (eight tools). On my own is seven tools,
+ICJIA address, plus Omsett, v6blick and zoneblick (seven tools). On my own is seven tools,
 written out of curiosity, like everything in the sections after it. Each card's `origin` in
 `app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Tools in
 development, or not live (Omsett and Tirunculus), leave their group for one "In development"
@@ -139,8 +139,8 @@ site goes live.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are fifteen tools, two to a row
-on a wide screen: thirteen finished, then the two in development.
+site), so its picture was made for this page. There are fourteen tools, two to a row
+on a wide screen: twelve finished, then the two in development.
 
 ### VogelTronics — A Fictional History
 
