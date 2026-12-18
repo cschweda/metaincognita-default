@@ -137,14 +137,14 @@ export interface Zone {
 export const zones: Zone[] = [
   {
     // First: the work an employer should meet first.
-    // The lead card runs the whole row; the other seven run two to a row.
+    // The lead card runs the whole row; the other seven run two to a row, and the one in development sits last.
     id: 'accessibility',
     sign: 'Accessibility',
     nav: 'Accessibility',
     color: '#5aa67d',
     title: 'Accessibility tools, built to be checked.',
     titleAccent: 'Accessibility tools',
-    sub: 'Eight tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
+    sub: 'Eight tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source. A ninth is in development.',
     unit: 'tool',
     items: [
       {
@@ -291,6 +291,27 @@ export const zones: Zone[] = [
         category: 'DeveloperApplication',
         runsOn: 'macOS, Linux',
         origin: 'work'
+      },
+      {
+        // In development, for work: the design is written and public, and nothing runs
+        // yet. a11yblick.com is registered and not up. Drop `status` and `notLive` as it
+        // ships. Its own design says how to name the engines: Alfa "developed by
+        // Siteimprove" is a fact; "open-source Siteimprove" is not to be said.
+        title: 'a11yblick',
+        description: 'Accessibility monitoring for one website or many, free and on your own server. It will crawl each site on a schedule, check every page with two open-source engines, Alfa and axe-core, and report one score for WCAG 2.1 A and AA. The design is written and public; nothing runs yet.',
+        domain: 'a11yblick.com',
+        caseStudy: 'a11yblick',
+        repo: 'https://github.com/cschweda/a11yblick',
+        icon: 'radar',
+        accent: '#ff4f00',
+        badge: 'Accessibility monitor',
+        badgeNote: 'two engines, one score',
+        span: 'shot',
+        shot: '/workshop/a11yblick.webp',
+        category: 'UtilitiesApplication',
+        origin: 'work',
+        status: 'In development',
+        notLive: true
       }
     ]
   },

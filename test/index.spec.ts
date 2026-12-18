@@ -61,8 +61,8 @@ describe('index page', () => {
   it('leads with the Audit across the row, then the other accessibility tools two to a row', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#accessibility .cab')
-    expect(cards).toHaveLength(8)
-    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap'])
+    expect(cards).toHaveLength(9)
+    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap', 'a11yblick'])
     expect(cards[0]!.classes()).toContain('cab-showcase')
     expect(cards[0]!.find('.evidence').exists()).toBe(true)
     expect(cards.slice(1).every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
@@ -109,7 +109,8 @@ describe('index page', () => {
 
   it('draws no rule in a zone with nothing in development', async () => {
     const w = await mountSuspended(IndexPage)
-    expect(w.findAll('.bench')).toHaveLength(2)
+    expect(w.findAll('.bench')).toHaveLength(3)
+    expect(w.find('#accessibility .bench .cab-title').text()).toBe('a11yblick')
     expect(w.find('#casino-table-games .bench').exists()).toBe(false)
   })
 
@@ -124,7 +125,7 @@ describe('index page', () => {
     expect(w.findAll('.hero .facts li').map(l => l.text())).toEqual([
       `${allItems.length} projects in ${zones.length} sections`, 'All open source', 'Free', 'No sign-ups'
     ])
-    expect(w.find('.hero .facts li').text()).toBe('39 projects in 7 sections')
+    expect(w.find('.hero .facts li').text()).toBe('40 projects in 7 sections')
     expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
@@ -138,7 +139,7 @@ describe('index page', () => {
     expect(w.findAll('section.zone .num').map(n => n.text())).toEqual(['01', '02', '03', '04', '05', '06', '07'])
     expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual(['/work/adult-redeploy', '/work/w1913', '/work/vogeltronics'])
     expect(w.find('#case-studies a.all').attributes('href')).toBe('/work')
-    expect(w.find('#case-studies a.all').text()).toBe('All 18 case studies')
+    expect(w.find('#case-studies a.all').text()).toBe('All 19 case studies')
   })
 
   // "Projects" in the top bar and "All projects" on /about link /#projects: the top of the page.
