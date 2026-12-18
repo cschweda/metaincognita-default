@@ -137,7 +137,7 @@ describe('index page', () => {
       'projects', 'index', ...zones.map(z => z.id), 'case-studies'
     ])
     expect(w.findAll('section.zone .num').map(n => n.text())).toEqual(['01', '02', '03', '04', '05', '06', '07'])
-    expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual(['/work/adult-redeploy', '/work/w1913', '/work/vogeltronics'])
+    expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual(['/work/a11yblick', '/work/adult-redeploy', '/work/w1913', '/work/vogeltronics'])
     expect(w.find('#case-studies a.all').attributes('href')).toBe('/work')
     expect(w.find('#case-studies a.all').text()).toBe('All 19 case studies')
   })
@@ -173,6 +173,6 @@ describe('index page', () => {
 describe('the selected case studies', () => {
   it('name the project each one is about', async () => {
     const w = await mountSuspended(IndexPage)
-    expect(w.findAll('#case-studies .project').map(p => p.text())).toEqual(['Adult Redeploy Illinois website', 'W1913', 'VogelTronics'])
+    expect(w.findAll('#case-studies .project').map(p => p.text())).toEqual(['a11yblick', 'Adult Redeploy Illinois website', 'W1913', 'VogelTronics'])
   })
 })

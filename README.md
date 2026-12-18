@@ -17,7 +17,7 @@ forty free, open-source projects in all.
 
 | Page | What it is |
 | --- | --- |
-| `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then three case studies |
+| `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then four case studies |
 | `/work` | Nineteen case studies: nine made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
 | `/accessibility` | Every accessibility tool on one page, to hand out: the live ones, then the ones in development, then their case studies. It reads the same catalog as the home page's Accessibility section |
 | `/about` | Background, the people who taught me, and how to get in touch |
@@ -265,7 +265,7 @@ app/
   components/
     TheHeader.vue      # wordmark, three links and GitHub; folds into a Menu button
     TheHero.vue        # the home page's opening: name, "Built out of curiosity. Given away.", the totals, introduction
-    SelectedStudies.vue # three case studies on the home page
+    SelectedStudies.vue # four case studies on the home page
     SectionIndex.vue   # every section, numbered 01 to 07
     ProjectZone.vue    # one section: its sign and its cards
     CaseStudy.vue      # the layout every case study shares
