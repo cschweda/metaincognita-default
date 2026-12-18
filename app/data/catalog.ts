@@ -83,12 +83,13 @@ export interface CatalogItem {
    */
   status?: string
   /**
-   * The domain is the project's, but nothing is served there yet. The card prints the
+   * The domain is the project's, but a visitor cannot open it: nothing is served there
+   * yet, or it is behind a password (the Fleet Audit). The card prints the
    * domain with "not live yet" and links nothing but the source; the structured data
    * and llms.txt point at the repo instead. Drop it the day the site goes up.
    */
   notLive?: boolean
-  /** What the card says beside a `notLive` domain. Defaults to `not live yet`; a site that was up and came down says so. */
+  /** What the card says beside a `notLive` domain. Defaults to `not live yet`; a site that was up and came down says so, and so does one behind a password. */
   notLiveNote?: string
   /**
    * Figures that back a project's claims, drawn under its description. Only a
@@ -136,14 +137,14 @@ export interface Zone {
 export const zones: Zone[] = [
   {
     // First: the work an employer should meet first.
-    // The lead card runs the whole row; the other six run two to a row.
+    // The lead card runs the whole row; the other seven run two to a row.
     id: 'accessibility',
     sign: 'Accessibility',
     nav: 'Accessibility',
     color: '#5aa67d',
     title: 'Accessibility tools, built to be checked.',
     titleAccent: 'Accessibility tools',
-    sub: 'Seven tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
+    sub: 'Eight tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
     unit: 'tool',
     items: [
       {
@@ -184,6 +185,26 @@ export const zones: Zone[] = [
         shot: '/workshop/accessibility-portal.webp',
         category: 'ReferenceApplication',
         origin: 'work'
+      },
+      {
+        // Written for ICJIA: it scores every document and page on the agency's sites.
+        // The site is up, but behind a Netlify password, because the report lists every
+        // file on every site. So the card prints the address without linking it, and
+        // links the source, which is public.
+        title: 'ICJIA Fleet Audit',
+        description: 'Scores every document and every web page across ICJIA’s websites for accessibility, and publishes the results as one report for auditors, remediators and lawyers. The report lists every file on every site, so it sits behind a password. The source is open, and can be adapted to another fleet of websites.',
+        domain: 'fleet.icjia.app',
+        repo: 'https://github.com/ICJIA/icjia-fleet-audit',
+        icon: 'files',
+        accent: '#ff8a3d',
+        badge: 'Fleet-wide audit',
+        badgeNote: 'every file, every page',
+        span: 'shot',
+        shot: '/workshop/fleet-audit.webp',
+        category: 'UtilitiesApplication',
+        origin: 'work',
+        notLive: true,
+        notLiveNote: 'password protected'
       },
       {
         // Written for ICJIA: it drives NVDA through a site's pages on a Windows PC and
