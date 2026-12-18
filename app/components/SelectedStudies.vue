@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { caseStudies } from '~/data/caseStudies'
 
-// Three to follow the accessibility tools: a long-running work site, then the two
-// personal ones. The accessibility case studies are linked from their own cards.
-const SLUGS = ['adult-redeploy', 'w1913', 'vogeltronics']
+// Four to follow the accessibility tools: a11yblick, the accessibility monitor now in
+// development, then a long-running work site, then the two personal ones. The other
+// accessibility case studies are linked from their own cards.
+const SLUGS = ['a11yblick', 'adult-redeploy', 'w1913', 'vogeltronics']
 const studies = SLUGS.map(slug => caseStudies.find(s => s.slug === slug)!)
 </script>
 
@@ -14,8 +15,8 @@ const studies = SLUGS.map(slug => caseStudies.find(s => s.slug === slug)!)
       <NuxtLink class="all" to="/work">All {{ caseStudies.length }} case studies</NuxtLink>
     </div>
     <ul class="g12 grid">
-      <li v-for="s in studies" :key="s.slug" class="col-span-12 md:col-span-4 study">
-        <img v-if="s.image" :src="s.image.src" alt="" :width="s.image.width" :height="s.image.height" loading="lazy" decoding="async">
+      <li v-for="s in studies" :key="s.slug" class="col-span-12 md:col-span-6 lg:col-span-3 study">
+        <img v-if="s.image" :class="{ wide: s.image.width / s.image.height > 1.75 }" :src="s.image.src" alt="" :width="s.image.width" :height="s.image.height" loading="lazy" decoding="async">
         <h3><NuxtLink :to="`/work/${s.slug}`">{{ s.title }}</NuxtLink></h3>
         <p>{{ s.summary }}</p>
         <p class="project">{{ s.project }}</p>
@@ -41,7 +42,9 @@ const studies = SLUGS.map(slug => caseStudies.find(s => s.slug === slug)!)
 
 .study { position: relative; }
 .study img { display: block; width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top; background: var(--color-plate); }
-.study h3 { margin-top: 20px; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+/* A picture much wider than the frame (a social card) is shown whole, not cropped at the sides. */
+.study img.wide { object-fit: contain; object-position: center; }
+.study h3 { margin-top: 20px; font-size: clamp(22px, 1.9vw, 26px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
 .study p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--color-body); }
 .study .project { font-size: 14px; color: var(--color-mute); }
 /* the title's link is the whole card */
