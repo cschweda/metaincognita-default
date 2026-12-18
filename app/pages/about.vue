@@ -23,7 +23,7 @@ const selected = [
 
 const timeline = [
   { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.' },
-  { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102 in Canton, Missouri. A radio station simulator is in the works.' },
+  { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102, a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.' },
   { when: 'School', text: 'Knox College, an MA in English from Iowa State, and an MFA in fiction from Michigan.' },
   { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.' },
   { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
@@ -62,9 +62,9 @@ const timeline = [
         </p>
         <p>
           <strong>Rudy Krolopp</strong> was Motorola’s director of industrial design. We worked
-          together on the documentation for the MicroTAC and the StarTAC. He was a nice, gentle man,
-          and I learned a lot from him. What I know about the DynaTAC, the phone that came before
-          them, I learned from his stories.
+          together on the documentation for the MicroTAC and the StarTAC. What I know about
+          cell phones, and about writing for the people who use them, I learned from Rudy’s stories
+          about designing for Motorola. His focus was always on the user.
         </p>
         <p>
           For the StarTAC, he wanted a manual that was breezy, almost jokey, and still accurate. One
@@ -111,7 +111,7 @@ const timeline = [
           <li><strong>Accessibility.</strong> I check websites and documents against WCAG 2.1 AA, fix the websites, and explain what’s left in plain language.</li>
           <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly Nuxt, Vue, Astro and Strapi.</li>
           <li><strong>Small, useful tools.</strong> Software that does one job, asks for no account and keeps your files private.</li>
-          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the Motorola StarTAC, and taught web development, technical communication and writing at DeVry University for more than ten years.</li>
+          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the Motorola StarTAC, and taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
         </ul>
       </div>
     </section>
