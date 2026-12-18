@@ -5,9 +5,10 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { caseStudies, nextStudy, type CaseStudy as Study } from '~/data/caseStudies'
 import { allItems } from '~/data/catalog'
 import CaseStudy from '~/components/CaseStudy.vue'
+import GameCabinet from '~/components/GameCabinet.vue'
 import WorkIndex from '~/pages/work/index.vue'
 
-const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'adult-redeploy', 'document-search', 'squish', 'vogeltronics', 'w1913']
+const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'adult-redeploy', 'document-search', 'squish', 'vogeltronics', 'w1913', 'drafter', 'fugloy', 'frotzsmith', 'frotzplay', 'frotzlens']
 const pages = import.meta.glob('../app/pages/work/*.vue')
 const open = async (slug: string) => {
   const mod = await pages[`../app/pages/work/${slug}.vue`]!() as { default: Parameters<typeof mountSuspended>[0] }
@@ -15,14 +16,15 @@ const open = async (slug: string) => {
 }
 
 describe('the case study list', () => {
-  it('has eight, in reading order, each with a page', () => {
+  it('has thirteen, in reading order, each with a page', () => {
     expect(caseStudies.map(s => s.slug)).toEqual(SLUGS)
     for (const slug of SLUGS) expect(pages[`../app/pages/work/${slug}.vue`], slug).toBeTruthy()
   })
 
   it('leads each to the next, and the last to none', () => {
     expect(nextStudy('squish')!.slug).toBe('vogeltronics')
-    expect(nextStudy('w1913')).toBeUndefined()
+    expect(nextStudy('w1913')!.slug).toBe('drafter')
+    expect(nextStudy('frotzlens')).toBeUndefined()
   })
 
   it('has local WebP pictures with alt text and a size', () => {
@@ -85,24 +87,55 @@ describe('CaseStudy', () => {
 })
 
 describe('/work', () => {
-  it('lists all eight in two groups', async () => {
+  it('lists all thirteen in two groups, in reading order', async () => {
     const w = await mountSuspended(WorkIndex, { route: '/work' })
     expect(w.findAll('h1').map(h => h.text())).toEqual(['Case studies'])
     expect(w.findAll('h2').map(h => h.text())).toEqual(['For work', 'For the love of it'])
-    expect(w.findAll('h3 a').map(a => a.attributes('href'))).toEqual(SLUGS.map(s => `/work/${s}`))
+    expect(w.findAll('.entry a').map(a => a.attributes('href'))).toEqual(SLUGS.map(s => `/work/${s}`))
+    expect(w.find('.lede').text()).toContain('Thirteen projects: six I made at the Illinois Criminal Justice Information Authority, and seven I made')
+  })
+
+  // The frotz, Inc. tools are one suite: a labelled box of their own inside the
+  // personal group, its name a heading and its studies a level under it.
+  it('sets the frotz, Inc. studies apart as a group of their own', async () => {
+    const w = await mountSuspended(WorkIndex, { route: '/work' })
+    const families = w.findAll('.family')
+    expect(families).toHaveLength(1)
+    const family = families[0]!
+    expect(family.element.closest('section.group')!.getAttribute('aria-labelledby')).toBe('for-love')
+    expect(family.attributes('aria-labelledby')).toBe('frotz-inc')
+    expect(family.find('h3#frotz-inc').text().replace(/\s+/g, ' ')).toBe('frotz, Inc. 3 case studies')
+    expect(family.findAll('h4 a').map(a => a.attributes('href'))).toEqual(['/work/frotzsmith', '/work/frotzplay', '/work/frotzlens'])
+    expect(family.find('.family-note a').attributes('href')).toBe('https://frotzinc.com')
+    // everything outside the box is a level up, and none of it is a frotz study
+    expect(w.findAll('.entry h3 a').map(a => a.attributes('href'))).toEqual(SLUGS.slice(0, 10).map(s => `/work/${s}`))
+    expect(caseStudies.filter(s => s.family).map(s => s.slug)).toEqual(['frotzsmith', 'frotzplay', 'frotzlens'])
   })
 })
 
 describe('the catalog\'s case study links', () => {
-  it('are on exactly six cards, and each names a real study', () => {
+  it('are on exactly eight cards, and each names a real study', () => {
     expect(allItems.filter(i => i.caseStudy).map(i => [i.domain, i.caseStudy])).toEqual([
       ['audit.icjia.app', 'accessibility-audit'],
       ['accessibility.icjia.app', 'accessibility-faqs'],
       ['voicecap.icjia.app', 'voicecap'],
+      ['drafter.dev', 'drafter'],
       ['squish.icjia.app', 'squish'],
       ['w1913.com', 'w1913'],
-      ['vogeltronics.com', 'vogeltronics']
+      ['vogeltronics.com', 'vogeltronics'],
+      ['fugloy.dev', 'fugloy']
     ])
     for (const i of allItems) if (i.caseStudy) expect(SLUGS).toContain(i.caseStudy)
+  })
+
+  it('are on each live frotz, Inc. tool, inside the suite\'s card', async () => {
+    const frotz = allItems.find(i => i.title === 'frotz, Inc.')!
+    expect(frotz.suite!.map(t => [t.name, t.caseStudy])).toEqual([
+      ['frotzsmith', 'frotzsmith'], ['frotzplay', 'frotzplay'], ['frotzlens', 'frotzlens']
+    ])
+    const w = await mountSuspended(GameCabinet, { props: { item: frotz } })
+    expect(w.findAll('.suite a.study').map(a => [a.attributes('href'), a.text()])).toEqual([
+      ['/work/frotzsmith', 'Case study: frotzsmith'], ['/work/frotzplay', 'Case study: frotzplay'], ['/work/frotzlens', 'Case study: frotzlens']
+    ])
   })
 })

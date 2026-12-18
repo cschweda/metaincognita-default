@@ -1,4 +1,4 @@
-![Christopher Schweda, web developer and writer. I write code. And fiction.](public/og-image.png)
+![Christopher Schweda, web developer and writer. Built out of curiosity. Given away.](public/og-image.png)
 
 # Metaincognita
 
@@ -10,18 +10,18 @@
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
-accessibility tools I built, eight case studies, and everything else I make and share,
+accessibility tools I built, thirteen case studies, and everything else I make and share,
 thirty-eight free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
 | Page | What it is |
 | --- | --- |
-| `/` | An introduction, the accessibility tools, three case studies, then the whole catalog |
-| `/work` | Eight case studies: six made at ICJIA, the Illinois Criminal Justice Information Authority, and two of my own |
+| `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then three case studies |
+| `/work` | Thirteen case studies: six made at ICJIA, the Illinois Criminal Justice Information Authority, and seven of my own, the three frotz, Inc. tools grouped together |
 | `/about` | Background, the people who taught me, and how to get in touch |
 
-The home page numbers its sections 01 to 07:
+The home page numbers its sections 01 to 07, one after another with nothing between them:
 
 | Section | Projects | Link |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ The home page numbers its sections 01 to 07:
 | **Interactive Fiction** | 1 suite, frotz, Inc.: browser tools for Infocom-style text adventures | `metaincognita.com/#interactive-fiction` |
 | **Retro Games, Tools, and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
 
-The catalog (sections 02 to 07) starts at `metaincognita.com/#projects`. The Workshop's two
+`metaincognita.com/#projects` is the top of the home page. The Workshop's two
 groups can be linked too: `metaincognita.com/#workshop-work` for the nine ICJIA tools and
 `#workshop-personal` for my own. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
 `#retro-games-and-tools`) still work, through `LEGACY_ANCHORS` in `app/data/catalog.ts`.
@@ -248,10 +248,9 @@ app/
   assets/css/main.css  # design tokens, the 12-column grid, focus ring
   components/
     TheHeader.vue      # wordmark + three links; folds into a Menu button
-    TheHero.vue        # the home page's opening: name, headline, introduction
+    TheHero.vue        # the home page's opening: name, "Built out of curiosity. Given away.", the totals, introduction
     SelectedStudies.vue # three case studies on the home page
-    CatalogIntro.vue   # "Built out of curiosity. Given away.", over the catalog
-    SectionIndex.vue   # the catalog's sections, numbered
+    SectionIndex.vue   # every section, numbered 01 to 07
     ProjectZone.vue    # one section: its sign and its cards
     CaseStudy.vue      # the layout every case study shares
     StudyPicture.vue   # a case study's picture

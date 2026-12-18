@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { zones, allItems, LEGACY_ANCHORS, type Zone } from '~/data/catalog'
+import { zones, allItems, LEGACY_ANCHORS } from '~/data/catalog'
 import { buildJsonLd } from '~/utils/jsonLd'
 
-// The accessibility tools come first. Everything after them is the catalog, and all of
-// it shows: there is no filter. The Workshop mixes code written for work at ICJIA with
-// my own, so it sets the two under headings of their own (ProjectZone).
-const [accessibility, ...rest] = zones as [Zone, ...Zone[]]
+// The headline and the figures, the sections by number, then the sections themselves,
+// 01 to 07 with nothing between them, accessibility first. All of it shows: there is no
+// filter. The selected case studies close the page. The Workshop mixes code written for
+// work at ICJIA with my own, so it sets the two under headings of their own (ProjectZone).
 
 const { dateModified } = useRuntimeConfig().public
 useHead({
@@ -43,18 +43,15 @@ onBeforeUnmount(() => stopWaiting?.())
     <main>
       <TheHero />
 
-      <ProjectZone :zone="accessibility" :index="1" class="first" />
-      <SelectedStudies />
-      <CatalogIntro />
-
       <SectionIndex />
 
-      <ProjectZone v-for="(zone, i) in rest" :key="zone.id" :zone="zone" :index="i + 2" />
+      <ProjectZone v-for="(zone, i) in zones" :key="zone.id" :zone="zone" :index="i + 1" />
+
+      <SelectedStudies />
     </main>
   </div>
 </template>
 
 <style scoped>
-.first { margin-top: clamp(64px, 8vw, 112px); }
 .index + .zone { margin-top: 24px; }
 </style>

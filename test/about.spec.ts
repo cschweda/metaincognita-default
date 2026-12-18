@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach } from 'vitest'
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import About from '~/pages/about.vue'
 import { SITE } from '~/data/site'
-import { allItems, projectUrl } from '~/data/catalog'
+
 
 const open = () => mountSuspended(About, { route: '/about' })
 const email = SITE.email
@@ -85,8 +85,7 @@ describe('/about', () => {
     const w = await open()
     expect(w.findAll('#selected h3 a').map(a => a.attributes('href'))).toEqual([
       '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
-      '/work/vogeltronics', '/work/w1913',
-      ...['Drafter', 'Fugløy'].map(t => projectUrl(allItems.find(i => i.title === t)!))
+      '/work/vogeltronics', '/work/w1913', '/work/drafter', '/work/fugloy'
     ])
   })
 

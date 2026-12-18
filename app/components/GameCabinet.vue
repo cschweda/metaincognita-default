@@ -53,11 +53,12 @@ function track(url: string, link: 'live' | 'source', app = props.item.title) {
       </template>
 
       <!-- An umbrella project's tools. The card itself opens the umbrella site; each
-           tool carries only its own source link, raised above the card's overlay. -->
+           tool carries its own case study and source links, raised above the card's overlay. -->
       <ul v-if="item.suite?.length" class="suite">
         <li v-for="tool in item.suite" :key="tool.name">
           <span class="suite-head">
             <b>{{ tool.name }}</b>
+            <NuxtLink v-if="tool.caseStudy" class="src study" :to="`/work/${tool.caseStudy}`">Case study<span class="sr-only">: {{ tool.name }}</span></NuxtLink>
             <a
               v-if="tool.repo"
               class="src"

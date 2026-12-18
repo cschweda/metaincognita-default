@@ -11,6 +11,11 @@ export interface CaseStudy {
   group: 'work' | 'personal'
   /** What the thing itself is called; the title is the story's. */
   project: string
+  /**
+   * The suite it belongs to, by name (`frotz, Inc.`). Studies of one family sit next to
+   * each other in the list, and /work sets them apart as a group of their own.
+   */
+  family?: string
   role: string
   madeAt: string
   /** Year and month, `2026-03`. */
@@ -239,6 +244,143 @@ export const caseStudies: CaseStudy[] = [
       width: 1440,
       height: 1000,
       alt: 'The W1913 page for the word Dismay. The word is set very large, above a Say it button. Below are its syllables, with the stress on the second, its history, and two numbered senses. A column on the left lists neighboring words, from Dismarshal to Dismemberment.'
+    }
+  },
+  {
+    slug: 'drafter',
+    title: 'A screenplay is a text file',
+    description: 'How Christopher Schweda built Drafter, a free, open-source app for writing screenplays and stage plays in plain text, where the script never leaves the writer’s device.',
+    summary: 'A free screenwriting app, where the script is a plain text file that stays with its writer.',
+    tags: ['Writing tools', 'privacy', 'testing'],
+    group: 'personal',
+    project: 'Drafter',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-10',
+    figuresAsOf: '2026-12-18',
+    stack: 'Nuxt 4, Vue 3, TypeScript, CodeMirror 6, Electron',
+    live: 'https://drafter.dev',
+    source: 'https://github.com/cschweda/drafter',
+    see: [
+      { label: 'Open it and write', href: 'https://drafter.dev' },
+      { label: 'Read what it is, and who it’s for', href: 'https://drafter.dev/docs/what-is-drafter/' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/drafter' }
+    ],
+    image: {
+      src: '/work/drafter.webp',
+      width: 1440,
+      height: 900,
+      alt: 'Drafter with a screenplay open. On the left is the plain-text source: a scene heading, a synopsis, and character names in color. On the right, the same scene is laid out on a sheet of paper, the way a script page looks.'
+    }
+  },
+  {
+    slug: 'fugloy',
+    title: 'Take the game apart, then put it back',
+    description: 'How Christopher Schweda built Fugløy, a free toolkit for reading TRS-80 programs from the 1980s, with a disassembler that proves its output rebuilds the original byte for byte.',
+    summary: 'Reading 1980s TRS-80 programs, and proving the reading is right, byte for byte.',
+    tags: ['Retro computing', 'reverse engineering', 'testing'],
+    group: 'personal',
+    project: 'Fugløy',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-10',
+    figuresAsOf: '2026-12-18',
+    stack: 'TypeScript, Node.js, Nuxt 4, CodeMirror 6',
+    live: 'https://app.fugloy.dev',
+    source: 'https://github.com/cschweda/fugloy',
+    see: [
+      { label: 'Open Sea Dragon in the workbench', href: 'https://app.fugloy.dev/?example=sea-dragon&at=4B9E' },
+      { label: 'Read about the toolkit', href: 'https://fugloy.dev' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/fugloy' }
+    ],
+    image: {
+      src: '/work/fugloy.webp',
+      width: 1440,
+      height: 900,
+      alt: 'Sea Dragon, a 1982 TRS-80 game, open in the Fugløy workbench. On the left is its machine code as a listing, with named routines and plain-English comments, such as one that says a routine clears the screen. On the right is a sheet about the program: where it loads, the 32K of memory it needs, the hardware it talks to, and how much of it has been decoded as code.'
+    }
+  },
+  {
+    slug: 'frotzsmith',
+    title: 'Write a text adventure in a browser tab',
+    description: 'How Christopher Schweda built frotzsmith, a free browser workshop for writing text adventures in Inform 6 and ZIL, with the real compilers running on the writer’s own machine.',
+    summary: 'Two real compilers, running in the browser, with the game playable beside its source.',
+    tags: ['Developer tools', 'WebAssembly', 'testing'],
+    group: 'personal',
+    project: 'frotzsmith',
+    family: 'frotz, Inc.',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-06',
+    figuresAsOf: '2026-12-18',
+    stack: 'Nuxt 4, TypeScript, CodeMirror 6, WebAssembly, Web Workers',
+    live: 'https://frotzsmith.frotzinc.com',
+    source: 'https://github.com/cschweda/frotzsmith',
+    see: [
+      { label: 'Write a game', href: 'https://frotzsmith.frotzinc.com' },
+      { label: 'Meet the rest of frotz, Inc.', href: 'https://frotzinc.com' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/frotzsmith' }
+    ],
+    image: {
+      src: '/work/frotzsmith.webp',
+      width: 1440,
+      height: 900,
+      alt: 'frotzsmith with a small demo game open. A list of project files is on the left, the Inform 6 source is in the middle, and on the right are tabs for Results, Play, Transcript, Test Script, Skein and Map, under a Compile button.'
+    }
+  },
+  {
+    slug: 'frotzplay',
+    title: 'A game you can listen to',
+    description: 'How Christopher Schweda built frotzplay, a free player for text adventures made for people who use screen readers, with its accessibility promises written down and tested.',
+    summary: 'A text adventure player for screen readers, with every promise written down and tested.',
+    tags: ['Accessibility', 'interpreter', 'testing'],
+    group: 'personal',
+    project: 'frotzplay',
+    family: 'frotz, Inc.',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-11',
+    figuresAsOf: '2026-12-18',
+    stack: 'TypeScript, Nuxt 4, Playwright, axe-core',
+    live: 'https://frotzplay.frotzinc.com',
+    source: 'https://github.com/cschweda/frotzlens/tree/main/apps/play',
+    see: [
+      { label: 'Play a sample story', href: 'https://frotzplay.frotzinc.com' },
+      { label: 'Read the accessibility contract', href: 'https://github.com/cschweda/frotzlens/blob/main/docs/accessibility.md' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/frotzlens/tree/main/apps/play' }
+    ],
+    image: {
+      src: '/work/frotzplay.webp',
+      width: 1100,
+      height: 900,
+      alt: 'A sample story, The Dark Cellar, playing in frotzplay. A status line reads Cellar, Score 0, Moves 2. Below it are two turns of the game, take lantern and down, a command line, and buttons for Undo, Save, Restore, Settings and Keyboard shortcuts.'
+    }
+  },
+  {
+    slug: 'frotzlens',
+    title: 'What’s inside a story file',
+    description: 'How Christopher Schweda built frotzlens, a free browser tool that opens a compiled text adventure and shows its rooms, words and code, with nothing uploaded.',
+    summary: 'Opening a compiled game to show its rooms, its words and its code.',
+    tags: ['Developer tools', 'reverse engineering', 'testing'],
+    group: 'personal',
+    project: 'frotzlens',
+    family: 'frotz, Inc.',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-11',
+    figuresAsOf: '2026-12-18',
+    stack: 'TypeScript, Nuxt 4, Web Workers, Playwright',
+    live: 'https://frotzlens.frotzinc.com',
+    source: 'https://github.com/cschweda/frotzlens',
+    see: [
+      { label: 'Open the sample story', href: 'https://frotzlens.frotzinc.com' },
+      { label: 'Read the code', href: 'https://github.com/cschweda/frotzlens' }
+    ],
+    image: {
+      src: '/work/frotzlens.webp',
+      width: 1440,
+      height: 900,
+      alt: 'frotzlens showing one routine, Initialise, from a story file. Its five instructions are listed with their addresses. Below are the one place that refers to it and the five things it calls or uses, each a link. A menu on the left counts 133 objects, 722 dictionary words and 531 routines.'
     }
   }
 ]

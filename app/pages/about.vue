@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { SITE } from '~/data/site'
-import { allItems, projectUrl } from '~/data/catalog'
 
 usePageMeta({
   path: '/about',
@@ -11,9 +10,6 @@ usePageMeta({
 
 useHead({ script: [{ type: 'application/ld+json', innerHTML: JSON.stringify(personJsonLd()) }] })
 
-/** A project with no case study links to its own site, at the catalog's address. */
-const site = (title: string) => projectUrl(allItems.find(i => i.title === title)!)
-
 const selected = [
   { title: 'ICJIA Accessibility Audit', to: '/work/accessibility-audit', text: 'Upload a PDF, Word, PowerPoint or Excel file. Get a grade, and a list of what to fix. It has run more than 13,000 checks. Built at ICJIA.' },
   { title: 'ICJIA Accessibility Portal', to: '/work/accessibility-faqs', text: 'More than 100 questions about accessibility law and practice, answered for people who have other jobs to do. Written and built at ICJIA.' },
@@ -21,8 +17,8 @@ const selected = [
   { title: 'Adult Redeploy Illinois', to: '/work/adult-redeploy', text: 'A state website I started in 2019 and rebuilt in 2026, without changing how it looked. Built at ICJIA.' },
   { title: 'VogelTronics', to: '/work/vogeltronics', text: 'A toy company that never existed. I wrote its history, then started building its toys. This is my MFA at work.' },
   { title: 'W1913', to: '/work/w1913', text: 'Webster’s 1913 dictionary, rebuilt for writers. Find a word by its meaning, its rhythm or who used it best.' },
-  { title: 'Drafter', to: site('Drafter'), text: 'A free editor for screenplays and stage plays in plain text. The formatted pages build as you type.' },
-  { title: 'Fugløy', to: site('Fugløy'), text: 'A workbench for taking apart TRS-80 programs, the machine I learned on.' }
+  { title: 'Drafter', to: '/work/drafter', text: 'A free editor for screenplays and stage plays in plain text. The formatted pages build as you type.' },
+  { title: 'Fugløy', to: '/work/fugloy', text: 'A workbench for taking apart TRS-80 programs, the machine I learned on.' }
 ]
 
 const timeline = [
@@ -167,9 +163,28 @@ const timeline = [
     </section>
 
     <section class="g12 part" aria-labelledby="off-h">
-      <h2 id="off-h" class="col-span-12 lg:col-span-4 part-title">Off the clock</h2>
+      <h2 id="off-h" class="col-span-12 lg:col-span-4 part-title">What ties it together</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
-        <p>I write plays, stories and screenplays. I design wargames, and I build tools for text adventures. I like things that show you how they work, which is why the slot machines here publish their reel weights.</p>
+        <p>
+          Curiosity, mostly. I started programming at 12, on an Altair 8800 and a TRS-80, because
+          I wanted to know how the machine worked. I’ve been writing code ever since, for work
+          and for myself, and I usually learn a new tool by building something real with it.
+        </p>
+        <p>
+          The jobs have ranged widely. I’ve played records on the radio, written user
+          documentation for Motorola phones, taught police officers to use new software, been
+          production editor at a university press, run an information systems unit, and taught
+          college classes for more than ten years. For most of that time I’ve also built and
+          looked after government websites. Each job was something new to figure out, and then
+          to explain to someone else.
+        </p>
+        <p>I like things that show you how they work, and I build mine that way:</p>
+        <ul>
+          <li>The document checker lists every problem behind the grade it gives, and its own bugs are published.</li>
+          <li>The casino games show the math behind the odds. The slot machines tell you how often each symbol comes up.</li>
+          <li>Fugløy takes a TRS-80 program apart and explains every line.</li>
+          <li>frotzlens opens a finished text adventure and shows the code inside.</li>
+        </ul>
       </div>
     </section>
 
