@@ -11,7 +11,7 @@
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
 accessibility tools I built, seventeen case studies, and everything else I make and share,
-thirty-eight free, open-source projects in all.
+thirty-nine free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
@@ -25,7 +25,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 
 | Section | Projects | Link |
 | --- | --- | --- |
-| **Accessibility** | 7 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
+| **Accessibility** | 8 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
 | **The Workshop** | 14 tools: seven written for work, seven my own; two are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
@@ -79,6 +79,7 @@ work (Omsett, v6blick and zoneblick).
 | --- | --- | --- | --- |
 | ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
 | ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
+| ICJIA Fleet Audit | `fleet.icjia.app` (password protected) | [source](https://github.com/ICJIA/icjia-fleet-audit) | Scores every document and every web page across ICJIA's websites for accessibility, as one report for auditors, remediators and lawyers. The report lists every file, so the site is behind a password; the source is open. |
 | voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
 | axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
 | contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
@@ -86,7 +87,7 @@ work (Omsett, v6blick and zoneblick).
 | viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
 
 ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
-`evidenceAsOf` in the catalog). The other six run two to a row.
+`evidenceAsOf` in the catalog). The other seven run two to a row.
 
 ### The Workshop — tools
 
@@ -116,8 +117,8 @@ development, or not live (Omsett and Tirunculus), leave their group for one "In 
 row at the bottom of the section. Nothing on the page
 is hidden: there is no filter, and an old `?show=work` link opens the whole page.
 
-The eleven tools under the ICJIA organization (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
-Accessibility Portal, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
+The twelve tools under the ICJIA organization (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
+Accessibility Portal, the Fleet Audit, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organization.
 
 axecap, contrastcap, lightcap and viewcap have no site of their own, so their cards link

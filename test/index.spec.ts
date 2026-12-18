@@ -61,8 +61,8 @@ describe('index page', () => {
   it('leads with the Audit across the row, then the other accessibility tools two to a row', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#accessibility .cab')
-    expect(cards).toHaveLength(7)
-    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap'])
+    expect(cards).toHaveLength(8)
+    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap'])
     expect(cards[0]!.classes()).toContain('cab-showcase')
     expect(cards[0]!.find('.evidence').exists()).toBe(true)
     expect(cards.slice(1).every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
@@ -124,7 +124,7 @@ describe('index page', () => {
     expect(w.findAll('.hero .facts li').map(l => l.text())).toEqual([
       `${allItems.length} projects in ${zones.length} sections`, 'All open source', 'Free', 'No sign-ups'
     ])
-    expect(w.find('.hero .facts li').text()).toBe('38 projects in 7 sections')
+    expect(w.find('.hero .facts li').text()).toBe('39 projects in 7 sections')
     expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
