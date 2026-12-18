@@ -116,7 +116,7 @@ const timeline = [
         <p>
           Today I look after more than 15 state websites. I build them, keep them up to date, and
           keep them accessible under WCAG 2.1. I still write the documentation. And I still work
-          the way those four people taught me: write for the reader, keep the user in mind, and
+          the way those people taught me: write for the reader, keep the user in mind, and
           learn the next thing by building something with it.
         </p>
       </div>
