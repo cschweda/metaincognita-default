@@ -76,8 +76,8 @@ describe('/about', () => {
     expect(text).toContain('technical writer at Clift Communications')
     expect(text).toContain('first full website')
     expect(text).not.toMatch(/enterprise-grade|first website/i)
-    expect(text.match(/DynaTAC/g)).toHaveLength(1)
-    expect(text).toContain('What I know about the DynaTAC')
+    expect(text).not.toMatch(/DynaTAC/)
+    expect(text).toContain('His focus was always on the user.')
     expect(text).toContain('It doesn’t speak for ICJIA.')
   })
 
