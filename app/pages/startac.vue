@@ -68,7 +68,7 @@ const around: { n: number, title: string, alt: string, words: Para[] }[] = [
             this:
           </p>
           <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
-          <p>Rudy loved it. That line is what sold the approach, and it opens the manual’s overview.</p>
+          <p>Susan Clift, my boss, loved it. Rudy loved it. That line is what sold the approach, and it opens the manual’s overview.</p>
           <div class="words">
             <h3>Page 2 as text</h3>
             <p><strong>Manual Overview</strong></p>

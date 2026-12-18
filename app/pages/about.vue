@@ -24,7 +24,7 @@ const selected = [
 const timeline = [
   { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.' },
   { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102, a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.' },
-  { when: 'School', text: 'Knox College, an MA in English from Iowa State, and an MFA in fiction from Michigan.' },
+  { when: 'School', text: 'Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.' },
   { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.' },
   { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
   { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
@@ -72,7 +72,7 @@ const timeline = [
         </p>
         <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
         <p>
-          Rudy loved it. It went into the manual: <NuxtLink to="/startac">see its opening pages</NuxtLink>,
+          Susan loved it. Rudy loved it. It went into the manual: <NuxtLink to="/startac">see its opening pages</NuxtLink>,
           or read <a href="/startac.pdf">the whole manual (PDF, 96 pages, 3.6 MB)</a>.
         </p>
         <p>
@@ -87,8 +87,8 @@ const timeline = [
         </p>
         <p>
           Then <strong>Candice Kane</strong>, who ran the agency, asked if I wanted to be its web
-          developer. I knew nothing about it. Literally nothing. She figured I was smart enough to
-          learn, and sent me to work with <strong>J. David Coldren</strong>, a former head of the
+          developer. I knew nothing about web design. Literally nothing. Candice figured I was smart
+          enough to learn quickly, and sent me to work with <strong>J. David Coldren</strong>, a former head of the
           Authority, at his new office at the University of Illinois at Chicago. I went there every
           day for two years. He taught me HTML, CSS, JavaScript, ColdFusion and PHP. The Authority
           had a tiny site then, all text. Together we built its first full website,
@@ -100,6 +100,19 @@ const timeline = [
           all of our computers. Then the giant inflatable McGruff the Crime Dog collapsed, and fell
           on the side of the tent where the computers were. A few weeks later, we launched it again
           at one of the Authority’s quarterly meetings. That time, all went well.
+        </p>
+        <p>
+          Since then, I’ve mostly stayed. I was the Authority’s web developer for years, then
+          spent a little over a year as acting associate director of the unit where I’d started.
+          In 2007, I left to be production editor at DeVry University Press, and I taught at DeVry
+          until 2017. I came back to the Authority in 2009, and I’ve been there since.
+        </p>
+        <p>
+          Today I look after more than 15 state websites, and I’m responsible for making them
+          accessible. One website with a flooded launch has become a shelf of them, along with
+          the tools I’ve built to check them. I still write the documentation. And I still work
+          the way those four people taught me: write for the reader, keep the user in mind, and
+          learn the next thing by building something with it.
         </p>
       </div>
     </section>
