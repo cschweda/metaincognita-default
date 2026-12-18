@@ -114,6 +114,14 @@ describe('GameCabinet', () => {
     if (shot.repo) expect(w.find('a.src').attributes('href')).toBe(shot.repo)
   })
 
+  it('says a site that came down is offline for now, and links only its source', async () => {
+    const down = { ...shot, repo: 'https://github.com/cschweda/omsett', notLive: true, notLiveNote: 'offline for now', status: 'In development' }
+    const w = await mountSuspended(GameCabinet, { props: { item: down } })
+    expect(w.find('.soon-note').text()).toBe('offline for now')
+    expect(w.find('a.live').exists()).toBe(false)
+    expect(w.findAll('a').map(a => a.attributes('href'))).toEqual(['https://github.com/cschweda/omsett'])
+  })
+
   it('lists an umbrella project\'s suite, each tool with its own source link', async () => {
     const suite = [{ name: 'frotzsmith', note: 'A browser IDE.', repo: 'https://github.com/cschweda/frotzsmith' }]
     const w = await mountSuspended(GameCabinet, { props: { item: { ...shot, span: 'showcase', suite } } })
