@@ -23,6 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   page, and a fourth to the code on GitHub, which opens in a new tab. The numbered section links sit under the opening.
 - **The site is called Metaincognita**, and has a new social card.
 
+### Changed: Omsett is down, lightcap is an accessibility tool
+- **Omsett is not live at the moment** (taken down on 18 December 2026). Its card moves
+  to The Workshop's "In development" row, prints its address without linking it, and
+  links only the source.
+- **In-development cards share one row at the bottom of their section**, work and
+  personal together, with a count. The Workshop's groups count finished tools only:
+  "For work, at ICJIA" (7) and "On my own" (6), with 2 in development.
+- **lightcap moves to Accessibility**, which now has six tools. The Workshop has fifteen,
+  and the catalog is still 38.
+
 ### Added
 - **`/about`**: background, and the people who taught me.
 - **`/startac`**: the opening pages of the 1997 StarTAC manual, as pictures and as text,

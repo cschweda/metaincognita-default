@@ -25,8 +25,8 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 
 | Section | Projects | Link |
 | --- | --- | --- |
-| **Accessibility** | 5 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
-| **The Workshop** | 16 tools: nine written for work, seven my own | `metaincognita.com/#workshop` |
+| **Accessibility** | 6 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
+| **The Workshop** | 15 tools: eight written for work, seven my own; two are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
@@ -71,6 +71,7 @@ work (Omsett, v6blick and zoneblick).
 | voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
 | axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
 | contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
+| lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
 
 ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
 `evidenceAsOf` in the catalog). The other four run two to a row.
@@ -84,9 +85,7 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | Fotobogen | `fotobogen.com` | [source](https://github.com/cschweda/fotobogen) | Free, open-source software for running your own photo website: install it, upload your pictures, publish them at your own address. |
 | ICJIA Markdown Editor 2.0 | `markdown.icjia.cloud` | [source](https://github.com/ICJIA/icjia-markdown-editor-2026) | An accessible Markdown editor for ICJIA researchers: write, preview and export. |
 | Ipsumify | `ipsumify.com` | [source](https://github.com/ICJIA/ipsumify-next-2026) | Lorem ipsum placeholder text with Markdown support, themed variants and a free public API. |
-| lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
 | MetaPeek | `metapeek.icjia.app` | [source](https://github.com/ICJIA/icjia-metapeek) | Inspect, preview and fix a page's HTML meta tags and Open Graph markup, with share previews for seven social platforms. |
-| Omsett | `omsett.com` | [source](https://github.com/cschweda/omsett) | A free, open-source file converter that runs in the browser (images, audio, documents, data, archives, fonts, subtitles, common video), so your files never touch a server. |
 | OpenMantel | `openmantel.com` | [source](https://github.com/cschweda/openmantel) | A self-hosted digital picture frame for every screen in the house. |
 | Squish | `squish.icjia.app` | [source](https://github.com/ICJIA/icjia-squish-2026) | Image compression in the browser, with a real-time preview and no uploads. |
 | Utenat | `utenat.com` | [source](https://github.com/cschweda/utenat) | Free, open-source software for memorizing anything you need to say aloud: a monologue, a speech, a poem, a part in a scene. |
@@ -94,13 +93,16 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
+| Omsett | `omsett.com` (not live at the moment) | [source](https://github.com/cschweda/omsett) | A free, open-source file converter that runs in the browser (images, audio, documents, data, archives, fonts, subtitles, common video), so your files never touch a server. Taken down on 18 December 2026; its card sits under the "In development" label and links only the source. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
 The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (nine tools). On my own is seven tools,
+ICJIA address, plus Omsett, v6blick and zoneblick (eight tools). On my own is seven tools,
 written out of curiosity, like everything in the sections after it. Each card's `origin` in
-`app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Nothing on the page
+`app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Tools in
+development, or not live (Omsett and Tirunculus), leave their group for one "In development"
+row at the bottom of the section. Nothing on the page
 is hidden: there is no filter, and an old `?show=work` link opens the whole page.
 
 The eleven tools under the ICJIA organisation (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
@@ -120,7 +122,7 @@ nothing else is needed.
 
 A project whose site is not up yet carries `notLive: true`: its card prints the domain
 with "not live yet" and links only the source, and the structured data and `/llms.txt`
-point at the repo instead. KV103 carries it. Drop the flag the day the
+point at the repo instead. Omsett and KV103 carry it. Drop the flag the day the
 site goes live.
 
 The Workshop's cards lead with each app's own og:image, copied into

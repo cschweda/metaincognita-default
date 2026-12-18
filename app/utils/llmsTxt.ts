@@ -8,7 +8,7 @@ function entry(item: CatalogItem) {
     `- [${item.title}](${projectUrl(item)}): ${item.description}`,
     item.origin === 'work' ? 'Written for work at ICJIA.' : '',
     item.status ? `${item.status}.` : '',
-    item.notLive ? `Its site, ${item.domain}, is not live yet.` : '',
+    item.notLive ? `Its site, ${item.domain}, is ${item.notLiveNote ?? 'not live yet'}.` : '',
     item.repo ? `Source: ${item.repo}` : ''
   ].filter(Boolean).join(' ')
   const members = (item.suite ?? []).map(({ name, note, repo }) =>

@@ -33,14 +33,17 @@ describe('index page', () => {
     const workshop = w.find('#workshop')
 
     const live = workshop.findAll('.floor:not(.floor-pending) .cab')
-    expect(live).toHaveLength(15)
+    expect(live).toHaveLength(13)
     expect(live.some(c => c.classes('cab-pending'))).toBe(false)
 
     const bench = workshop.find('.bench')
     expect(bench.attributes('role')).toBe('group')
-    expect(bench.attributes('aria-labelledby')).toBe('workshop-personal-pending')
-    expect(bench.find('#workshop-personal-pending').text()).toBe('In development')
-    expect(bench.findAll('.cab-title').map(t => t.text())).toEqual(['Tirunculus'])
+    // one row for the whole section, work and personal together, outside both groups
+    expect(workshop.findAll('.bench')).toHaveLength(1)
+    expect(bench.element.closest('.group')).toBeNull()
+    expect(bench.attributes('aria-labelledby')).toBe('workshop-pending')
+    expect(bench.find('#workshop-pending').text().replace(/\s+/g, ' ')).toBe('In development 2 tools')
+    expect(bench.findAll('.cab-title').map(t => t.text())).toEqual(['Omsett', 'Tirunculus'])
     expect(bench.findAll('.cab').every(c => c.classes('cab-pending'))).toBe(true)
     // in development is the very last thing in the section
     expect(workshop.findAll('.cab-title').at(-1)!.text()).toBe('Tirunculus')
@@ -50,7 +53,7 @@ describe('index page', () => {
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(16)
+    expect(cards).toHaveLength(15)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
   })
@@ -58,7 +61,8 @@ describe('index page', () => {
   it('leads with the Audit across the row, then the other accessibility tools two to a row', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#accessibility .cab')
-    expect(cards).toHaveLength(5)
+    expect(cards).toHaveLength(6)
+    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap', 'lightcap'])
     expect(cards[0]!.classes()).toContain('cab-showcase')
     expect(cards[0]!.find('.evidence').exists()).toBe(true)
     expect(cards.slice(1).every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
@@ -70,21 +74,24 @@ describe('index page', () => {
     it('shows the work tools under one heading and my own under another, in that order', async () => {
       const w = await mountSuspended(IndexPage)
       const groups = w.findAll('#workshop .group')
-      expect(groups.map(g => g.find('h3.group-title').text().replace(/\s+/g, ' '))).toEqual(['For work, at ICJIA 9 tools', 'On my own 7 tools'])
+      expect(groups.map(g => g.find('h3.group-title').text().replace(/\s+/g, ' '))).toEqual(['For work, at ICJIA 7 tools', 'On my own 6 tools'])
       expect(groups.map(g => g.find('h3.group-title').attributes('id'))).toEqual(['workshop-work', 'workshop-personal'])
       expect(groups.map(g => g.attributes('aria-labelledby'))).toEqual(['workshop-work', 'workshop-personal'])
       expect(groups[0]!.findAll('.cab-title').map(t => t.text())).toEqual([
-        'ICJIA Markdown Editor 2.0', 'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'zoneblick'
+        'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'viewcap', 'zoneblick'
       ])
-      expect(groups[1]!.findAll('.cab-title').map(t => t.text())).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'])
-      expect(groups[0]!.find('.bench').exists()).toBe(false)
-      expect(w.find('#workshop .count-n').text()).toBe('16')
+      expect(groups[1]!.findAll('.cab-title').map(t => t.text())).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913'])
+      expect(groups.some(g => g.find('.bench').exists())).toBe(false)
+      expect(w.find('#workshop .count-n').text()).toBe('15')
     })
 
     // Section h2, group h3, card h4: no level is skipped and none is shared.
+    // The in-development row belongs to the section, not to a group: its cards are h3.
     it('keeps the headings in order: cards sit a level under their group', async () => {
       const w = await mountSuspended(IndexPage)
-      expect(w.findAll('#workshop .cab-title').every(t => t.element.tagName === 'H4')).toBe(true)
+      expect(w.findAll('#workshop .group .cab-title').every(t => t.element.tagName === 'H4')).toBe(true)
+      expect(w.findAll('#workshop .group .cab-title')).toHaveLength(13)
+      expect(w.findAll('#workshop .bench .cab-title').map(t => t.element.tagName)).toEqual(['H3', 'H3'])
       expect(w.findAll('#accessibility .cab-title, #casino-machines .cab-title').every(t => t.element.tagName === 'H3')).toBe(true)
       expect(w.findAll('.group')).toHaveLength(2)
     })
