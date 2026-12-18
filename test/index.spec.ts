@@ -138,7 +138,7 @@ describe('index page', () => {
     expect(w.findAll('section.zone .num').map(n => n.text())).toEqual(['01', '02', '03', '04', '05', '06', '07'])
     expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual(['/work/adult-redeploy', '/work/w1913', '/work/vogeltronics'])
     expect(w.find('#case-studies a.all').attributes('href')).toBe('/work')
-    expect(w.find('#case-studies a.all').text()).toBe('All 17 case studies')
+    expect(w.find('#case-studies a.all').text()).toBe('All 18 case studies')
   })
 
   // "Projects" in the top bar and "All projects" on /about link /#projects: the top of the page.

@@ -132,6 +132,37 @@ export const caseStudies: CaseStudy[] = [
     ]
   },
   {
+    slug: 'fleet-audit',
+    title: 'You can’t fix what you haven’t counted',
+    description: 'How Christopher Schweda built the ICJIA Fleet Audit, which inventories and scores every document and every web page across an agency’s websites, so that accessibility repairs can be scoped, priced and tracked.',
+    summary: 'Scores every document and web page on eleven state websites, so the repair work can be priced.',
+    tags: ['Accessibility', 'audits at scale'],
+    group: 'work',
+    project: 'ICJIA Fleet Audit',
+    role: 'Designer and developer',
+    madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
+    started: '2026-05',
+    updated: '2026-12-15',
+    figuresAsOf: '2026-11-04',
+    stack: 'Node.js, pdf.js, ExcelJS, axe-core, plain HTML and CSS, Netlify',
+    // No `live`: the report is behind a password, so there is nothing for a visitor to open.
+    source: 'https://github.com/ICJIA/icjia-fleet-audit',
+    see: [
+      { label: 'Read the code', href: 'https://github.com/ICJIA/icjia-fleet-audit' }
+    ],
+    image: {
+      src: '/work/fleet-audit.webp',
+      width: 1439,
+      height: 1370,
+      alt: 'The top of the ICJIA Fleet Audit report. Under the heading ICJIA Accessibility Fleet Audit, a panel says 3,270 files may need an accessibility audit, about 41,809 document pages, out of 6,815 files scanned across 11 ICJIA websites. A ring chart beside it reads 48 percent. A note below says the figures are a potential workload, not a fixed commitment.'
+    },
+    more: [
+      { src: '/work/fleet-audit-sites.webp', width: 1439, height: 1212, alt: 'Two of the report’s site cards, under the heading Websites in this audit. Safe From the Start has 5 files, and none may need an audit. ICJIA Research Hub has 330 files; 262 may need an audit, about 8,862 document pages, and its file accessibility score is 62 out of 100. Each card has a picture of the site, a Site live marker and a button to view its detailed report.' },
+      { src: '/work/fleet-audit-site.webp', width: 1392, height: 580, alt: 'The top of the report for one site, Adult Redeploy Illinois. It says 433 files may need audit work, about 2,947 document pages, 75.2 percent of the site’s 576 files. Below a green button to download the site’s file list is its file accessibility score: 69 out of 100, partial progress, with 416 of 433 files scored.' },
+      { src: '/work/fleet-audit-web.webp', width: 1440, height: 590, alt: 'The same site’s website accessibility score, in a separate panel: 99 out of 100, grade A, with 307 of 307 pages scored. A note says this is the website’s score and not its documents’. Two cards list what is outstanding: by severity, one serious, one moderate and one minor issue; by WCAG level, none at level A or AA.' }
+    ]
+  },
+  {
     slug: 'adult-redeploy',
     title: 'Same site, new engine',
     description: 'How Christopher Schweda rebuilt a seven-year-old Illinois government website without changing how it looked, and made it faster for readers and quicker to update.',
