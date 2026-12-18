@@ -67,13 +67,19 @@ const timeline = [
           about designing for Motorola. His focus was always on the user.
         </p>
         <p>
-          For the StarTAC, he and Susan wanted a manual that was breezy, almost jokey, and still accurate. One
+          For the StarTAC, Susan and Rudy wanted a manual that was breezy, almost jokey, and still accurate. One
           Friday afternoon, exhausted, I wrote this:
         </p>
         <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
         <p>
           Susan loved it. Rudy loved it. It went into the manual: <NuxtLink to="/startac">see its opening pages</NuxtLink>,
           or read <a href="/startac.pdf">the whole manual (PDF, 96 pages, 3.6 MB)</a>.
+        </p>
+        <p>
+          This was when a phone still came with a printed manual in the box. Ours was spiral-bound,
+          and thick. Late in the project, somebody tried to pack one, and the manual didn’t fit in
+          the StarTAC’s box. So Susan and I spent a weekend at the Clift office making it smaller,
+          without losing any of the detail about what the phone could do. By Monday, it fit.
         </p>
         <p>
           In 1997, I joined the Illinois Criminal Justice Information Authority as a technical
