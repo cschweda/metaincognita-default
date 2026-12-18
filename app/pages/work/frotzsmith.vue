@@ -2,7 +2,7 @@
   <CaseStudy slug="frotzsmith">
     <p>A text adventure is a game made of words. You type GO NORTH or OPEN MAILBOX, and the game answers in prose. Infocom sold them for the home computers of the 1980s, and people still write them.</p>
 
-    <p>My favorite language for writing them is Inform 6. But there was nowhere on the web to write it, build it and play the result right away. So I made frotzsmith, mostly for myself.</p>
+    <p>My favorite language for writing them is Inform 6. I wanted a place on the web made for it, where I could write a game, build it and play the result right away. I made frotzsmith, mostly for myself.</p>
 
     <StudyPicture slug="frotzsmith" />
 
@@ -16,11 +16,11 @@
 
     <h2>Play it, then keep the proof</h2>
 
-    <p>A game this size breaks easily. You fix the cellar and the attic stops working.</p>
+    <p>A text adventure breaks easily. You fix the cellar and the attic stops working.</p>
 
     <p>So frotzsmith records every command you type as you play. One click turns that into a test script, and the script can be played back without you. The Skein goes a step further. You mark a stretch of play as correct, and after every build frotzsmith plays it again and shows in red what changed.</p>
 
-    <p>A map draws itself as you explore. When the game is done, you can export it as one web page that plays from a double-click.</p>
+    <p>A map draws itself as you explore. When the game is done, you can export it as a single web page that needs nothing else to play.</p>
 
     <h2>No connection needed</h2>
 
@@ -28,7 +28,7 @@
 
     <h2>What isn’t finished</h2>
 
-    <p>Inform 6 is in beta, and ZIL is an alpha. Projects with several source files are planned, and so is an online library of extensions.</p>
+    <p>Inform 6 support is in beta, and ZIL support is an alpha, which is earlier still. Projects with several source files are planned, and so is an online library of extensions.</p>
 
     <p>Three security reviews have looked for ways a shared project could do harm. The second found two serious ones. A game file could carry JavaScript in through one of the older players, and a project could swap out a library file for every later game. Both were fixed. One weakness is left: the older players still need a looser security policy than I’d like. Retiring them is how that gets fixed.</p>
 

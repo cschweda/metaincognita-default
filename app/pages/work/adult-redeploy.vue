@@ -35,7 +35,7 @@
 
     <h2>What I got wrong</h2>
 
-    <p>In October, a new board member was added and didn’t show up. The live updates covered news and meetings, but I hadn’t added them to the staff and board pages. A rebuild that should have caught it had never been switched on.</p>
+    <p>In October, a new board member was added and didn’t appear on the site. The live updates covered news and meetings, but I hadn’t added them to the staff and board pages. A rebuild that should have caught it had never been switched on.</p>
 
     <p>I extended the updates to nearly every page an editor can change, and added a rebuild every night as a backstop. Now if one part misses something, another catches it.</p>
 

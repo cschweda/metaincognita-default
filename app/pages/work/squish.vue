@@ -26,14 +26,14 @@
 
     <h2>What it can’t do</h2>
 
-    <p>It opens iPhone photos in their original format only in Safari, and it doesn’t handle GIFs. It also drops the hidden details in a photo, such as where it was taken. That’s usually what you want, but you can’t turn it off.</p>
+    <p>iPhone photos in their original format open only in Safari, and it doesn’t handle GIFs. It also drops the hidden details in a photo, such as where it was taken. That’s usually what you want, but you can’t turn it off.</p>
 
     <template #under-the-hood>
       <p>There’s no compression library in Squish. The browser already knows how to write a JPEG, so I let it.</p>
 
       <p>The work runs in a Web Worker, off to the side, so the page never freezes. Opening a photo is the slow part, so the worker keeps recent ones open in memory. Moving the slider only does the saving again, not the opening. The memory has a limit, counted in pixels, and the picture you haven’t touched for longest goes first.</p>
 
-      <p>“Download all” needed a ZIP file, so I wrote a small ZIP writer. The pictures are already compressed, and squeezing them twice gains almost nothing. It stores them as they are, which keeps the code short.</p>
+      <p>“Download all” needed a ZIP file, so I wrote a small ZIP writer. The pictures are already compressed, and squeezing them twice gains almost nothing. The writer stores them as they are, which keeps the code short.</p>
     </template>
   </CaseStudy>
 </template>
