@@ -108,7 +108,7 @@ describe('catalog', () => {
       if (item.status) expect(Boolean(item.shot), item.domain).toBe(true)
     }
     expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([
-      ['a11yblick.com', 'In development'],
+      ['github.com/cschweda/a11yblick', 'In development'],
       ['omsett.com', 'In development'],
       ['tirunculus.com', 'In development'],
       ['kv103.com', 'In development']
@@ -119,7 +119,7 @@ describe('catalog', () => {
   // Omsett was live and was taken down (2026-12-18); KV103 has never been up.
   // The Fleet Audit is up, but behind a password: a visitor cannot open it either.
   it('marks the Fleet Audit, Omsett and KV103 not open to visitors, with a repo', () => {
-    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['fleet.icjia.app', 'a11yblick.com', 'omsett.com', 'kv103.com'])
+    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['fleet.icjia.app', 'omsett.com', 'kv103.com'])
     for (const item of allItems.filter(i => i.notLive)) expect(item.repo, item.domain).toBeTruthy()
     // "yet" would be wrong for a site that was up
     expect(allItems.filter(i => i.notLiveNote).map(i => [i.domain, i.notLiveNote])).toEqual([['fleet.icjia.app', 'password protected'], ['omsett.com', 'offline for now']])

@@ -51,9 +51,9 @@ describe('llms.txt', () => {
     ])
   })
 
-  it('links the About page and every case study', () => {
+  it('links the About page, the accessibility page and every case study', () => {
     expect(lines.filter(l => l.includes('](https://metaincognita.com/')).map(l => l.match(/\]\((.+?)\)/)![1])).toEqual([
-      'https://metaincognita.com/about', 'https://metaincognita.com/startac', ...caseStudies.map(s => `https://metaincognita.com/work/${s.slug}`)
+      'https://metaincognita.com/about', 'https://metaincognita.com/startac', 'https://metaincognita.com/accessibility', ...caseStudies.map(s => `https://metaincognita.com/work/${s.slug}`)
     ])
   })
 
