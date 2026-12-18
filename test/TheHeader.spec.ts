@@ -10,14 +10,27 @@ afterEach(async () => { await useRouter().replace('/') })
 
 describe('TheHeader', () => {
   // Root-relative, never bare hashes: a bare #projects goes nowhere from /about.
-  it.each(['/', '/about', '/work', '/work/squish'])('links the same three places from %s', async (route) => {
+  it.each(['/', '/about', '/work', '/work/squish'])('links the same three places, then GitHub, from %s', async (route) => {
     const w = await at(route)
     for (const nav of ['nav.row', '#site-menu']) {
-      expect(w.findAll(`${nav} a`).map(a => [a.text(), a.attributes('href')])).toEqual([
-        ['Case studies', '/work'], ['Projects', '/#projects'], ['About', '/about']
+      expect(w.findAll(`${nav} a`).map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href')])).toEqual([
+        ['Case studies', '/work'], ['Projects', '/#projects'], ['About', '/about'],
+        ['GitHub ↗ — opens in a new tab', 'https://github.com/cschweda']
       ])
     }
     expect(w.find('a.wm').attributes('href')).toBe('/')
+  })
+
+  // The one link that leaves the site: a new tab, said aloud, and never "current".
+  it('opens GitHub in a new tab, and says so', async () => {
+    const w = await at('/')
+    for (const a of w.findAll('a[href="https://github.com/cschweda"]')) {
+      expect(a.attributes('target')).toBe('_blank')
+      expect(a.attributes('rel')).toBe('noopener noreferrer')
+      expect(a.find('.sr-only').text()).toBe('— opens in a new tab')
+      expect(a.attributes('aria-current')).toBeUndefined()
+    }
+    expect(w.findAll('a[href="https://github.com/cschweda"]')).toHaveLength(2)
   })
 
   it('marks the page you are on, and the section a case study belongs to', async () => {

@@ -83,10 +83,19 @@ describe('/about', () => {
 
   it('links each project to its case study, or to its address in the catalog', async () => {
     const w = await open()
+    // "projects", not "work": the list mixes ICJIA projects with my own
+    expect(w.find('#selected h2').text()).toBe('Selected projects')
     expect(w.findAll('#selected h3 a').map(a => a.attributes('href'))).toEqual([
       '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/adult-redeploy',
       '/work/vogeltronics', '/work/w1913', '/work/drafter', '/work/fugloy'
     ])
+  })
+
+  it('links both GitHub accounts, and says which is which', async () => {
+    const w = await open()
+    const items = w.findAll('.see li').map(l => [l.text().replace(/\s+/g, ' '), l.find('a').attributes('href')])
+    expect(items).toContainEqual(['GitHub, for my own code', 'https://github.com/cschweda'])
+    expect(items).toContainEqual(['ICJIA on GitHub, for the code I wrote at work', 'https://github.com/ICJIA'])
   })
 
   it('shows availability and the email address only once there is something to show', async () => {
