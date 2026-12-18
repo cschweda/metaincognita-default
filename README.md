@@ -10,22 +10,22 @@
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
-accessibility tools I built, eighteen case studies, and everything else I make and share,
-thirty-nine free, open-source projects in all.
+accessibility tools I built, nineteen case studies, and everything else I make and share,
+forty free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
 | Page | What it is |
 | --- | --- |
 | `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then three case studies |
-| `/work` | Eighteen case studies: eight made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
+| `/work` | Nineteen case studies: nine made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
 | `/about` | Background, the people who taught me, and how to get in touch |
 
 The home page numbers its sections 01 to 07, one after another with nothing between them:
 
 | Section | Projects | Link |
 | --- | --- | --- |
-| **Accessibility** | 8 tools, all written at ICJIA | `metaincognita.com/#accessibility` |
+| **Accessibility** | 9 tools, all written for work at ICJIA; one is in development | `metaincognita.com/#accessibility` |
 | **The Workshop** | 14 tools: seven written for work, seven my own; two are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
@@ -85,9 +85,10 @@ work (Omsett, v6blick and zoneblick).
 | contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
 | lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
 | viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
+| a11yblick | `a11yblick.com` (not live yet) | [source](https://github.com/cschweda/a11yblick) | Accessibility monitoring for one site or many, free and self-hosted: two open-source engines, Alfa and axe-core, reconciled into one WCAG 2.1 A/AA score. **In development**: the design is written; nothing runs yet. |
 
 ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
-`evidenceAsOf` in the catalog). The other seven run two to a row.
+`evidenceAsOf` in the catalog). The other seven run two to a row, and a11yblick, in development, sits last under its own label.
 
 ### The Workshop — tools
 
