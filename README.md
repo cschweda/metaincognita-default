@@ -10,7 +10,7 @@
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
-accessibility tools I built, seventeen case studies, and everything else I make and share,
+accessibility tools I built, eighteen case studies, and everything else I make and share,
 thirty-nine free, open-source projects in all.
 
 **Live:** https://metaincognita.com
@@ -18,7 +18,7 @@ thirty-nine free, open-source projects in all.
 | Page | What it is |
 | --- | --- |
 | `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then three case studies |
-| `/work` | Seventeen case studies: seven made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
+| `/work` | Eighteen case studies: eight made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
 | `/about` | Background, the people who taught me, and how to get in touch |
 
 The home page numbers its sections 01 to 07, one after another with nothing between them:

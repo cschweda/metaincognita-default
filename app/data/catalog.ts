@@ -192,6 +192,7 @@ export const zones: Zone[] = [
         // file on every site. So the card prints the address without linking it, and
         // links the source, which is public.
         title: 'ICJIA Fleet Audit',
+        caseStudy: 'fleet-audit',
         description: 'Scores every document and every web page across ICJIA’s websites for accessibility, and publishes the results as one report for auditors, remediators and lawyers. The report lists every file on every site, so it sits behind a password. The source is open, and can be adapted to another fleet of websites.',
         domain: 'fleet.icjia.app',
         repo: 'https://github.com/ICJIA/icjia-fleet-audit',
