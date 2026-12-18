@@ -113,7 +113,7 @@ export default defineNuxtConfig({
       routes: [
         '/', '/llms.txt', '/about', '/startac', '/work',
         '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/fleet-audit', '/work/adult-redeploy',
-        '/work/document-search', '/work/squish', '/work/metapeek', '/work/vogeltronics', '/work/w1913', '/work/drafter',
+        '/work/document-search', '/work/squish', '/work/metapeek', '/work/a11yblick', '/work/vogeltronics', '/work/w1913', '/work/drafter',
         '/work/fugloy', '/work/pulpframe', '/work/holdem', '/work/video-poker', '/work/frotzsmith', '/work/frotzplay', '/work/frotzlens'
       ]
     }
