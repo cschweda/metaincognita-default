@@ -148,7 +148,7 @@ export const zones: Zone[] = [
     items: [
       {
         title: 'ICJIA Accessibility Audit',
-        description: 'Free accessibility checker for PDF, Word, PowerPoint, and Excel: an instant WCAG 2.1 AA score with fix-it guidance for ADA Title II and Illinois IITAA.',
+        description: 'Free accessibility checker for PDF, Word, PowerPoint and Excel: an instant WCAG 2.1 AA score with fix-it guidance for ADA Title II and Illinois IITAA.',
         domain: 'audit.icjia.app',
         caseStudy: 'accessibility-audit',
         repo: 'https://github.com/ICJIA/file-accessibility-audit',
@@ -172,7 +172,7 @@ export const zones: Zone[] = [
         // The ICJIA Accessibility Portal: a countdown to the ADA Title II deadline,
         // with FAQs and guidance for Illinois state agencies. Sits beside the Audit.
         title: 'ICJIA Accessibility Portal',
-        description: 'Countdown to the WCAG 2.1 AA deadline (April 26, 2027, extended from April 24, 2026), with resources, FAQs and guidance for Illinois state agencies on digital accessibility and ADA Title II.',
+        description: 'Countdown to the ADA Title II accessibility deadline (April 26, 2027, extended from April 24, 2026), with resources, FAQs and guidance for Illinois state agencies.',
         domain: 'accessibility.icjia.app',
         caseStudy: 'accessibility-faqs',
         repo: 'https://github.com/ICJIA/icjia-accessibility-portal',
@@ -310,7 +310,7 @@ export const zones: Zone[] = [
       },
       {
         title: 'ICJIA Markdown Editor 2.0',
-        description: 'Accessible markdown editor for ICJIA researchers. Write, preview, and export markdown documents.',
+        description: 'Accessible Markdown editor for ICJIA researchers. Write, preview and export Markdown documents.',
         domain: 'markdown.icjia.cloud',
         repo: 'https://github.com/ICJIA/icjia-markdown-editor-2026',
         icon: 'file-pen-line',
@@ -324,13 +324,13 @@ export const zones: Zone[] = [
       },
       {
         title: 'Ipsumify',
-        description: 'Generate beautiful lorem ipsum placeholder text with markdown support, themed variants, and a free public API — no signup required.',
+        description: 'Generate lorem ipsum placeholder text with Markdown support, themed variants and a free public API. No sign-up required.',
         domain: 'ipsumify.com',
         repo: 'https://github.com/ICJIA/ipsumify-next-2026',
         icon: 'pilcrow',
         accent: '#2ee6a8',
         badge: 'Free public API',
-        badgeNote: 'no signup required',
+        badgeNote: 'no sign-up required',
         span: 'shot',
         shot: '/workshop/ipsumify.webp',
         category: 'UtilitiesApplication',
@@ -338,15 +338,16 @@ export const zones: Zone[] = [
       },
       {
         title: 'MetaPeek',
-        description: 'Inspect, preview and fix a page’s HTML meta tags and Open Graph markup, and see how a link will look when it is shared on seven social platforms. Free, open source, no login.',
+        description: 'Inspect, preview and fix a page’s HTML meta tags and Open Graph markup, and see how a link will look when it is shared on seven platforms. Free, open source, no login.',
         domain: 'metapeek.icjia.app',
         repo: 'https://github.com/ICJIA/icjia-metapeek',
         icon: 'tags',
         accent: '#3b82f6',
         badge: 'Share previews',
-        badgeNote: 'inspect, preview, fix',
+        badgeNote: 'seven platforms at once',
         span: 'shot',
         shot: '/workshop/metapeek.webp',
+        caseStudy: 'metapeek',
         category: 'DeveloperApplication',
         origin: 'work'
       },
@@ -366,14 +367,14 @@ export const zones: Zone[] = [
       },
       {
         title: 'Squish',
-        description: 'Privacy-focused image compression for writers and developers. Compress images instantly in your browser with real-time preview. No uploads required.',
+        description: 'Image compression for writers and developers. It runs in your browser, with a live preview. Nothing is uploaded.',
         domain: 'squish.icjia.app',
         caseStudy: 'squish',
         repo: 'https://github.com/ICJIA/icjia-squish-2026',
         icon: 'shrink',
         accent: '#8be36a',
         badge: 'In your browser',
-        badgeNote: 'no uploads required',
+        badgeNote: 'nothing is uploaded',
         span: 'shot',
         shot: '/workshop/squish.webp',
         category: 'MultimediaApplication',
@@ -448,7 +449,7 @@ export const zones: Zone[] = [
         // An early pre-release: the one-shot `zoneblick check` command works; the
         // daemon, history and web UI are still to come. Not flagged "In development".
         title: 'zoneblick',
-        description: 'A self-hosted DNS zone watchdog, written in Rust. It asks every authoritative nameserver directly and checks the answers, so you know the moment your DNS drifts. An early release: the one-shot check command works today.',
+        description: 'A self-hosted DNS zone watchdog, written in Rust. It asks every authoritative nameserver directly and checks the answers, so you can see when your DNS has drifted. An early release: the one-shot check command works today.',
         domain: 'zoneblick.com',
         repo: 'https://github.com/cschweda/zoneblick',
         icon: 'radar',
@@ -474,7 +475,7 @@ export const zones: Zone[] = [
         icon: 'arrow-right-left',
         accent: '#3d6dff',
         badge: 'File converter',
-        badgeNote: 'nothing leaves your device',
+        badgeNote: 'runs in your browser',
         span: 'shot',
         shot: '/workshop/omsett.webp',
         category: 'UtilitiesApplication',
@@ -511,12 +512,12 @@ export const zones: Zone[] = [
     color: '#ff4436',
     title: 'VogelTronics: A Fictional History.',
     titleAccent: 'VogelTronics:',
-    sub: 'Elk Grove Village, Illinois, 1961 to 1983 — twenty-three years of chasing American childhood and never quite catching it, then one loud swerve into electronics at the end. Every toy here is rebuilt from the ground up: no trademarks borrowed, nothing lifted.',
+    sub: 'Elk Grove Village, Illinois, 1961 to 1983: twenty-two years of chasing American childhood and never quite catching it, then one loud swerve into electronics at the end. Every toy here is rebuilt from the ground up, with no trademarks borrowed and nothing lifted.',
     unit: 'exhibit',
     items: [
       {
         title: 'VogelTronics: The Whole Story',
-        description: 'The magazine-style corporate history — Elk Grove Village, 1961, to the crash of 1983, forever in the wrong place at the wrong time.',
+        description: 'The magazine-style corporate history, from Elk Grove Village in 1961 to the crash of 1983, forever in the wrong place at the wrong time.',
         domain: 'vogeltronics.com',
         caseStudy: 'vogeltronics',
         repo: 'https://github.com/cschweda/vogeltronics-history',
@@ -528,8 +529,8 @@ export const zones: Zone[] = [
         shot: '/workshop/vogel-history.webp'
       },
       {
-        title: 'Rovacon Voice Bench',
-        description: 'VogelTronics’ flagship voice chip, rebuilt — Votrax-class formant speech synthesis in the browser: type a phrase, hear 1980 arcade speech.',
+        title: 'VogelVox',
+        description: 'VogelTronics’ flagship voice chip, rebuilt as Votrax-class formant speech synthesis in the browser. Type a phrase, hear 1980 arcade speech.',
         domain: 'vogelvox.vogeltronics.com',
         repo: 'https://github.com/cschweda/vogeltronics-vogel-vox',
         icon: 'audio-waveform',
@@ -541,7 +542,7 @@ export const zones: Zone[] = [
       },
       {
         title: 'Gridiron',
-        description: 'The 1977 LED football handheld, rebuilt for solo play — one bright blip against five tacklers, four downs to move the chains, and a kick on fourth. Keyboard-first.',
+        description: 'The 1977 LED football handheld, rebuilt for solo play: one bright blip against five tacklers, four downs to move the chains, and a kick on fourth. Keyboard-first.',
         domain: 'gridiron.vogeltronics.com',
         repo: 'https://github.com/cschweda/vogeltronics-gridiron-i',
         icon: 'gamepad-2',
@@ -573,7 +574,8 @@ export const zones: Zone[] = [
         badge: 'Live equity',
         badgeNote: 'odds as you play',
         span: 'shot',
-        shot: '/workshop/holdem.webp'
+        shot: '/workshop/holdem.webp',
+        caseStudy: 'holdem'
       },
       {
         title: 'Blackjack Trainer',
@@ -583,7 +585,7 @@ export const zones: Zone[] = [
         icon: 'spade',
         accent: '#2fe58f',
         badge: 'Basic strategy',
-        badgeNote: 'plus the hi-lo count',
+        badgeNote: 'plus the Hi-Lo count',
         span: 'shot',
         shot: '/workshop/blackjack.webp'
       },
@@ -601,7 +603,7 @@ export const zones: Zone[] = [
       },
       {
         title: 'Roulette Trainer',
-        description: 'A real forward-physics wheel, proven fair by simulation — see exactly why you can’t beat it.',
+        description: 'A wheel run by real physics, tested for fairness by simulation. See exactly why you can’t beat it.',
         domain: 'roulette.metaincognita.com',
         repo: 'https://github.com/cschweda/metaincognita-roulette',
         icon: 'disc-3',
@@ -620,12 +622,12 @@ export const zones: Zone[] = [
     color: '#ff1ba6',
     title: 'Casino Machines rebuilt as open-source simulations.',
     titleAccent: 'Casino Machines',
-    sub: 'Reels, pins and multipliers. The loudest machines on any floor — and the ones that take the most. Here is exactly how.',
+    sub: 'Reels, pins and multipliers. The loudest machines on any floor, and the ones that take the most. Here is exactly how.',
     unit: 'machine',
     items: [
       {
         title: 'Slots Simulator',
-        description: 'Reel strips, virtual-reel weights and the exact-enumeration house edge across eight machine archetypes.',
+        description: 'Reel strips, virtual-reel weights and the exact house edge across eight kinds of machine.',
         domain: 'slots.metaincognita.com',
         repo: 'https://github.com/cschweda/metaincognita-slots',
         icon: 'cherry',
@@ -637,7 +639,7 @@ export const zones: Zone[] = [
       },
       {
         title: 'Video Poker Trainer',
-        description: 'Optimal play, pay-table literacy and bankroll management — taught one hand at a time.',
+        description: 'Optimal play, pay-table literacy and bankroll management, taught one hand at a time.',
         domain: 'videopoker.metaincognita.com',
         repo: 'https://github.com/cschweda/metaincognita-video-poker',
         icon: 'diamond',
@@ -645,7 +647,8 @@ export const zones: Zone[] = [
         badge: 'Optimal play',
         badgeNote: 'ranked by expected value',
         span: 'shot',
-        shot: '/workshop/videopoker.webp'
+        shot: '/workshop/videopoker.webp',
+        caseStudy: 'video-poker'
       },
       {
         title: 'Pachinko Parlor',
@@ -661,7 +664,7 @@ export const zones: Zone[] = [
       },
       {
         title: 'Flameout',
-        description: 'Watch the multiplier climb, cash out before the crash — then see why the house always wins.',
+        description: 'Watch the multiplier climb and cash out before the crash. Then see why the house always wins.',
         domain: 'flameout.metaincognita.com',
         repo: 'https://github.com/cschweda/metaincognita-flameout',
         icon: 'flame',
@@ -680,7 +683,7 @@ export const zones: Zone[] = [
     color: '#ffb627',
     title: 'Interactive Fiction Tools.',
     titleAccent: 'Interactive Fiction',
-    sub: 'In 1979 Infocom wrote its adventures for an imaginary computer, the Z-machine, so one story file could run on every home computer of the day: you type GO NORTH or OPEN MAILBOX, and the game answers in prose. The format outlived the company, and people still write for it. frotz, Inc. is the umbrella for my Z-machine tools, which run in the browser and are open source.',
+    sub: 'In 1979 Infocom wrote its adventures for an imaginary computer, the Z-machine, so one story file could run on the many home computers of the day: you type GO NORTH or OPEN MAILBOX, and the game answers in prose. The format outlived the company, and people still write for it. frotz, Inc. is the umbrella for my Z-machine tools, which run in the browser and are open source.',
     unit: 'suite',
     items: [
       {
@@ -697,7 +700,7 @@ export const zones: Zone[] = [
         suite: [
           {
             name: 'frotzsmith',
-            note: 'A browser IDE for Inform 6 and ZIL. The real compilers run as WebAssembly and build Z-machine or Glulx story files on your own machine; play them inline and test them with a skein.',
+            note: 'A browser workshop for writing games in Inform 6 and ZIL. The real compilers run as WebAssembly and build Z-machine or Glulx story files on your own machine; play them inline and test them with a skein.',
             repo: 'https://github.com/cschweda/frotzsmith',
             caseStudy: 'frotzsmith'
           },
@@ -709,7 +712,7 @@ export const zones: Zone[] = [
           },
           {
             name: 'frotzlens',
-            note: 'Opens a story file and shows what is inside: header, object tree, dictionary, grammar, strings and cross-referenced disassembly. Fully symbolic with Inform’s debug output.',
+            note: 'Opens a story file and shows what is inside: header, object tree, dictionary, grammar, strings and cross-referenced disassembly. Given Inform’s debug file, it uses the names from the source.',
             repo: 'https://github.com/cschweda/frotzlens',
             caseStudy: 'frotzlens'
           }
@@ -721,18 +724,18 @@ export const zones: Zone[] = [
   },
   {
     id: 'retro-games-tools-and-simulations',
-    sign: 'Retro Games, Tools, and Simulations',
+    sign: 'Retro Games, Tools and Simulations',
     // The full name does not fit the top bar below ~1380px; this one does at 1200.
     nav: 'Retro & Simulations',
     color: '#ff6a2b',
-    title: 'Retro Games, Tools, and Simulations.',
+    title: 'Retro Games, Tools and Simulations.',
     titleAccent: 'Retro',
-    sub: 'No edge here, nothing to beat — just games, tools and simulations built for the joy of it. A slot car track from 1971, a TRS-80 toolkit and a comic book reader and a model railroad to plan and run; a 1980s radio station on the way.',
+    sub: 'No edge here and nothing to beat, just games, tools and simulations built for the joy of it. A slot car track from 1971, a TRS-80 toolkit, a comic book reader and a model railroad to plan and run; a 1980s radio station on the way.',
     unit: 'project',
     items: [
       {
         title: 'AFX Slot Car Simulator',
-        description: 'Photoreal 1970s HO slot cars — squeeze the trigger, brake into the corner, or fly off into the shag carpet.',
+        description: 'Photoreal 1970s HO slot cars. Squeeze the trigger, brake into the corner, or fly off into the shag carpet.',
         domain: 'slotcar.netlify.app',
         repo: 'https://github.com/cschweda/slotcarsim',
         icon: 'car-front',
@@ -767,7 +770,8 @@ export const zones: Zone[] = [
         badgeNote: 'CBZ, CBR, CB7 and PDF',
         span: 'shot',
         shot: '/workshop/pulpframe.webp',
-        category: 'MultimediaApplication'
+        category: 'MultimediaApplication',
+        caseStudy: 'pulpframe'
       },
       {
         // The app writes its own name in lower case.

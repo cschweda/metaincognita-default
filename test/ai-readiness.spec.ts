@@ -47,7 +47,7 @@ describe('llms.txt', () => {
     expect(lines.filter(l => l.startsWith('## ')).map(l => l.slice(3))).toEqual([
       'About', 'Case studies',
       'Accessibility', 'The Workshop', 'VogelTronics', 'Casino Table Games', 'Casino Machines',
-      'Interactive Fiction', 'Retro Games, Tools, and Simulations'
+      'Interactive Fiction', 'Retro Games, Tools and Simulations'
     ])
   })
 

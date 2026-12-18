@@ -14,11 +14,11 @@
 
     <h2>Jokes with a spine</h2>
 
-    <p>Every product fails in its own way. The Oracle, a fortune-telling ball, has one answer burned into its chip: “I WOULD BET ON IT.” The Whirlwind is a cordless vacuum, as long as you wear the 40-pound battery. Larry is a memory game that mutters “...told you” ten seconds after you switch him off.</p>
+    <p>Every product fails in its own way. The Oracle, a fortune-telling ball, has one answer burned into its chip: “I WOULD BET ON IT.” The Whirlwind is a cordless vacuum, as long as you wear the 40-pound battery. Larry is a memory game that mutters “…told you” ten seconds after you switch him off.</p>
 
     <p>Larry is named after Walter’s brother.</p>
 
-    <p>That’s how the whole history works. The toys are the jokes, and the family is the story. Walter’s wife leaves in 1968 with the manager of the fabric store a few doors down. The history barely stops for it. But the store stays in the background for the next twenty years. I won’t tell you what it’s doing in the last photograph.</p>
+    <p>That’s how the whole history works. The toys are the jokes, and the family is the story. Walter’s wife leaves in 1968 with the manager of the fabric store a few doors down. The history barely stops for it. But the store stays in the background for the next fifteen years. I won’t tell you what it’s doing in the last photograph.</p>
 
     <p>My MFA is in fiction, and this is where I use it. Say less. Trust the object. Let a plate of mushrooms do the work of a speech.</p>
 
@@ -30,7 +30,7 @@
 
     <p><strong>VogelVox</strong> is the voice. In the story, it’s a chip that learned to talk a year before anyone else’s. In your browser, it’s a working speech synthesizer, modeled on the kind that spoke in early arcade games. It builds each sound from scratch, with no recordings. <a href="https://vogelvox.vogeltronics.com">Type something and it will say it</a>, badly, in exactly the right way.</p>
 
-    <p>The story sets the rules for the code. Gridiron II promised a forward pass that never worked, so when I build it, the pass won’t work. That isn’t a bug. It’s canon.</p>
+    <p>The story sets the rules for the code. Gridiron II promised a forward pass that never worked, so when I build it, the pass won’t work. That’s canon.</p>
 
     <h2>What isn’t finished</h2>
 

@@ -4,7 +4,7 @@ import { caseStudies, type CaseStudy } from '~/data/caseStudies'
 usePageMeta({
   path: '/work',
   title: 'Case studies | Christopher Schweda',
-  description: 'Thirteen case studies by Christopher Schweda, on accessibility, government websites, search, a 1913 dictionary, a screenwriting app, TRS-80 programs, text adventures and a toy company that never existed.'
+  description: 'Seventeen case studies by Christopher Schweda: accessibility, government websites, games, and tools for writers, readers and old computers.'
 })
 
 /** A suite's studies are listed as a group of their own, under its name and this line. */
@@ -40,8 +40,8 @@ const groups = [
     <header class="g12 head">
       <h1 class="col-span-12 page-title">Case studies</h1>
       <p class="col-span-12 md:col-start-6 md:col-span-7 lede">
-        Thirteen projects: six I made at the Illinois Criminal Justice Information Authority, and
-        seven I made because I wanted to. Each one says what I was after, what I decided, and
+        Seventeen projects: seven I made at the Illinois Criminal Justice Information Authority, and
+        ten I made because I wanted to. Each one says what I was after, what I decided, and
         what isn’t finished or can’t be done. Each also has a section called “Under the hood,”
         for developers. All of the code is open source.
       </p>

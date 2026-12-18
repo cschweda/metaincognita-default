@@ -32,7 +32,7 @@
 
     <h2>Run it, and learn from the run</h2>
 
-    <p>Reading only finds the code you can reach by following the jumps. So Fugløy has an emulator, a TRS-80 in software. It runs the program and records what really executed, and the disassembler uses that record to find code it had missed.</p>
+    <p>Reading only finds the code you can reach by following the jumps. For the rest, Fugløy has an emulator, a TRS-80 in software. It runs the program and records what really executed, and the disassembler uses that record to find code it had missed.</p>
 
     <p>You can write programs too. Type Z80 assembly, press Run, and it runs on the emulated machine, with the current line lit as it goes.</p>
 
@@ -40,7 +40,7 @@
 
     <p>It doesn’t come with the TRS-80’s ROM, the software built into the machine. You bring your own. Without one, only programs that never call the ROM will run.</p>
 
-    <p>It covers the Model I and Model III, and the emulator also runs as a Model 4. A course in assembly for people who don’t program is planned.</p>
+    <p>It covers only the Model I and Model III, though the emulator also runs as a Model 4. A course in assembly for people who don’t program is planned.</p>
 
     <template #under-the-hood>
       <p>The core libraries have no dependencies and use nothing from Node or the browser. The same code runs in the command-line tool, the website and the tests.</p>

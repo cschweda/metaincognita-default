@@ -50,7 +50,7 @@ const around: { n: number, title: string, alt: string, words: Para[] }[] = [
     </header>
 
     <section class="g12 part" aria-labelledby="opening-h">
-      <h2 id="opening-h" class="col-span-12 part-title">The opening page</h2>
+      <h2 id="opening-h" class="col-span-12 part-title">The overview page</h2>
       <div class="col-span-12 g12 page">
         <figure class="col-span-12 md:col-span-6 lg:col-span-5 sheet">
           <img
@@ -68,7 +68,7 @@ const around: { n: number, title: string, alt: string, words: Para[] }[] = [
             this:
           </p>
           <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
-          <p>Rudy loved it. That line is what sold the approach, and it opens the manual.</p>
+          <p>Rudy loved it. That line is what sold the approach, and it opens the manual’s overview.</p>
           <div class="words">
             <h3>Page 2 as text</h3>
             <p><strong>Manual Overview</strong></p>

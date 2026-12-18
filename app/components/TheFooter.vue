@@ -21,8 +21,8 @@ const year = new Date().getFullYear()
 
     <div class="g12 small">
       <p class="col-span-12 md:col-span-6">
-        © {{ year }} {{ SITE.name }}. All open source, always free. In the works, one way or another, since a video poker
-        game I wrote on a TRS-80 Model III — sometime in the 1980s, in BASIC.
+        © {{ year }} {{ SITE.name }}. All open source, always free. It started, one way or another, with a video poker
+        game I wrote in BASIC on a TRS-80 Model III, sometime in the 1980s.
       </p>
       <!--
         The frame-break. The VogelTronics homages point at real products, so exactly

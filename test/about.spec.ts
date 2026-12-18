@@ -22,7 +22,7 @@ describe('/about', () => {
     const text = (await open()).text().replace(/\s+/g, ' ')
     expect(text).toContain('Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor')
     expect(text).toContain('Police Information Management System (PIMS)')
-    expect(text).toContain('a little over a year as acting head of my agency’s Information Systems Unit')
+    expect(text).toContain('a little over a year as acting associate director of my agency’s Information Systems Unit')
     expect(text).toContain('acting associate director of the Information Systems Unit')
     expect(text).toContain('Automated Law Enforcement Communications System (ALECS)')
     expect(text).not.toMatch(/ALERTS|web designer|built websites and software for Illinois state government since 1997/)
@@ -77,7 +77,7 @@ describe('/about', () => {
     expect(text).toContain('first full website')
     expect(text).not.toMatch(/enterprise-grade|first website/i)
     expect(text.match(/DynaTAC/g)).toHaveLength(1)
-    expect(text).toContain('what I know about the DynaTAC')
+    expect(text).toContain('What I know about the DynaTAC')
     expect(text).toContain('It doesn’t speak for ICJIA.')
   })
 
