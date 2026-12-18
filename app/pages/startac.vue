@@ -63,12 +63,12 @@ const around: { n: number, title: string, alt: string, words: Para[] }[] = [
         </figure>
         <div class="col-span-12 md:col-span-6 lg:col-start-7 lg:col-span-6 copy">
           <p>
-            Rudy Krolopp, Motorola’s director of industrial design, wanted a manual that was
-            breezy, almost jokey, and still accurate. One Friday afternoon, exhausted, I wrote
-            this:
+            Susan Clift ran the firm. Rudy Krolopp was Motorola’s director of industrial design.
+            They wanted a manual that was breezy, almost jokey, and still accurate. One Friday
+            afternoon, exhausted, I wrote this:
           </p>
           <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
-          <p>Susan Clift, my boss, loved it. Rudy loved it. That line is what sold the approach, and it opens the manual’s overview.</p>
+          <p>Susan loved it. Rudy loved it. That one sentence set the tone for the entire manual, and it opens the overview.</p>
           <div class="words">
             <h3>Page 2 as text</h3>
             <p><strong>Manual Overview</strong></p>

@@ -40,7 +40,8 @@ const timeline = [
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy intro">
         <p>
           I’ve worked for Illinois state government since 1997, first as a technical writer and
-          then as a web developer, apart from nearly two years as production editor at a university press. I spent a little over a year
+          then as a web developer. The one break was nearly two years as production editor at a
+          university press. I also spent a little over a year
           as acting associate director of my agency’s Information Systems Unit. Before all that, I was a
           technical writer at Clift Communications in Chicago, where I wrote user documentation
           for Motorola cell phones. I also have an MFA in fiction from the University of Michigan.
@@ -56,9 +57,9 @@ const timeline = [
         <p>I learned to write for a living, and then to code for one, because a few people were sure I could.</p>
         <p>
           <strong>Susan Clift</strong> ran Clift Communications, the Chicago firm Motorola hired to
-          write its phone documentation. She was my boss, she was brilliant, and she was a big
-          booster of my writing. She was also the link between us and Motorola, which is how I came
-          to work with Rudy Krolopp.
+          write its phone documentation. She hired me, she was brilliant, and she was a big
+          booster of my writing. She was also the link between Clift Communications and Motorola,
+          which is how I came to work with Rudy Krolopp.
         </p>
         <p>
           <strong>Rudy Krolopp</strong> was Motorola’s director of industrial design. We worked
@@ -72,29 +73,30 @@ const timeline = [
         </p>
         <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
         <p>
-          Susan loved it. Rudy loved it. It went into the manual: <NuxtLink to="/startac">see its opening pages</NuxtLink>,
+          Susan loved it. Rudy loved it. That one sentence set the tone for the entire manual.
+          <NuxtLink to="/startac">See its opening pages</NuxtLink>,
           or read <a href="/startac.pdf">the whole manual (PDF, 96 pages, 3.6 MB)</a>.
         </p>
         <p>
           This was when a phone still came with a printed manual in the box. Ours was spiral-bound,
-          and thick. Late in the project, somebody tried to pack one, and the manual didn’t fit in
+          and thick. Late in the project, somebody tried to pack one. It didn’t fit in
           the StarTAC’s box. So Susan and I spent a weekend at the Clift office making it smaller,
           without losing any of the detail about what the phone could do. By Monday, it fit.
         </p>
         <p>
           In 1997, I joined the Illinois Criminal Justice Information Authority as a technical
           writer and editor. My first boss there was <strong>Terrance Gough</strong>, who ran the Information
-          Systems Unit. I wrote the documentation for two of the Authority’s police systems, the
+          Systems Unit. I wrote the documentation for two of the Authority’s police systems: the
           Police Information Management System (PIMS) and the Automated Law Enforcement
-          Communications System (ALECS), and traveled to police departments across the state with
-          several colleagues to teach officers how to use them.
+          Communications System (ALECS). I also traveled with colleagues to police departments
+          across the state, to teach officers how to use them.
           Both are named in state law, in the
           <a href="https://ilga.gov/Legislation/PublicActs/View/094-0896">Illinois Public Safety Agency Network Act</a>.
         </p>
         <p>
           Then <strong>Candice Kane</strong>, who ran the agency, asked if I wanted to be its web
           developer. I knew nothing about web design. Literally nothing. Candice figured I was smart
-          enough to learn quickly, and sent me to work with <strong>J. David Coldren</strong>, a former head of the
+          enough to learn quickly. She sent me to work with <strong>J. David Coldren</strong>, a former head of the
           Authority, at his new office at the University of Illinois at Chicago. I went there every
           day for two years. He taught me HTML, CSS, JavaScript, ColdFusion and PHP. The Authority
           had a tiny site then, all text. Together we built its first full website,
@@ -102,16 +104,16 @@ const timeline = [
         </p>
         <p>
           We launched it twice. The first time was in August 1998, at the Illinois State Fair in
-          Springfield, and everything went well until it started to rain. The tent flooded, and we had to shut off
-          all of our computers. Then the giant inflatable McGruff the Crime Dog collapsed, and fell
+          Springfield. Everything went well until it started to rain. The tent flooded, and we had to shut off
+          all of our computers. Then the giant inflatable McGruff the Crime Dog collapsed and fell
           on the side of the tent where the computers were. A few weeks later, we launched it again
           at one of the Authority’s quarterly meetings. That time, all went well.
         </p>
         <p>
-          Since then, I’ve been the Authority’s web developer, with a brief stint as acting
-          associate director of the unit where I’d started.
-          In 2007, I left to be production editor at DeVry University Press, and I taught at DeVry
-          until 2017. I came back to the Authority in 2009, and I’ve been there since.
+          I’ve been the Authority’s web developer for most of the years since. In 2006, I became
+          acting associate director of the unit where I’d started. In 2007, I left to be production
+          editor at DeVry University Press. I came back to the Authority in 2009, and I’ve been
+          there ever since. I also taught at DeVry, from 2006 to 2017.
         </p>
         <p>
           Today I look after more than 15 state websites. I build them, keep them up to date, and
@@ -129,7 +131,7 @@ const timeline = [
           <li><strong>Accessibility.</strong> I check websites and documents against WCAG 2.1 AA, fix the websites, and explain what’s left in plain language.</li>
           <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly Nuxt, Vue, Astro and Strapi.</li>
           <li><strong>Small, useful tools.</strong> Software that does one job, asks for no account and keeps your files private.</li>
-          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the Motorola StarTAC, and taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
+          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the Motorola StarTAC. I taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
         </ul>
       </div>
     </section>
@@ -162,7 +164,7 @@ const timeline = [
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>
           I started with ColdFusion. The site we launched in 1998 ran on a content management system
-          that David Coldren and I wrote ourselves, front end and back, in what was then Allaire
+          that David Coldren and I wrote ourselves, front end and back. We wrote it in what was then Allaire
           ColdFusion, before Macromedia and then Adobe owned it. David was the visionary, and I was
           the coder. The content lived in a database, Microsoft Access at first and then SQL Server.
           You could change the design without touching the content. It was WordPress before WordPress, which
@@ -185,7 +187,7 @@ const timeline = [
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>
           Curiosity, mostly. I started programming at 12, on an Altair 8800 and a TRS-80, because
-          I wanted to know how the machine worked. I’ve been writing code ever since, for work
+          I wanted to know how the machines worked. I’ve been writing code ever since, for work
           and for myself, and I usually learn a new tool by building something real with it.
         </p>
         <p>
@@ -198,7 +200,7 @@ const timeline = [
         </p>
         <p>I like things that show you how they work, and I build mine that way:</p>
         <ul>
-          <li>The document checker lists every problem behind the grade it gives, and its own bugs are published.</li>
+          <li>The document checker lists every problem behind the grade it gives, and publishes its own bugs.</li>
           <li>The casino games show the math behind the odds. The slot machines tell you how often each symbol comes up.</li>
           <li>Fugløy takes a TRS-80 program apart and explains every line.</li>
           <li>frotzlens opens a finished text adventure and shows the code inside.</li>
