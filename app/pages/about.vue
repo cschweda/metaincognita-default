@@ -117,7 +117,7 @@ const timeline = [
     </section>
 
     <section id="selected" class="g12 part" aria-labelledby="selected-h">
-      <h2 id="selected-h" class="col-span-12 lg:col-span-4 part-title">Selected work</h2>
+      <h2 id="selected-h" class="col-span-12 lg:col-span-4 part-title">Selected projects</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7">
         <ul class="rows">
           <li v-for="s in selected" :key="s.title">
@@ -192,10 +192,11 @@ const timeline = [
       <h2 id="touch-h" class="col-span-12 lg:col-span-4 part-title">Get in touch</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>Have a project, a question or a TRS-80 story? Write to me.</p>
-        <ul class="see">
+        <ul class="see contact">
           <li v-if="SITE.email"><a :href="`mailto:${SITE.email}`">{{ SITE.email }}</a></li>
           <li><a :href="SITE.linkedin">LinkedIn</a></li>
-          <li><a :href="SITE.github">GitHub</a></li>
+          <li><a :href="SITE.github">GitHub</a>, for my own code</li>
+          <li><a :href="SITE.githubWork">ICJIA on GitHub</a>, for the code I wrote at work</li>
         </ul>
         <p><em>This is my own site. It doesn’t speak for ICJIA.</em></p>
       </div>
@@ -224,4 +225,7 @@ const timeline = [
 
 .on { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-size: 18px; }
 .on a { padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
+/* a contact link can have a few words after it, on the same line */
+.copy .see.contact a { display: inline-block; }
+.copy .see.contact li { color: var(--color-body); }
 </style>

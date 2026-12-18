@@ -1,6 +1,10 @@
 <script setup lang="ts">
-// The top bar: the wordmark and three places. Root-relative links, so they work from
-// every page. From a small tablet up they sit in a row; below, behind a button.
+import { SITE } from '~/data/site'
+
+// The top bar: the wordmark, three places on the site, and the code on GitHub. The
+// site's own links are root-relative, so they work from every page. GitHub leaves the
+// site: it opens in a new tab and says so. From a small tablet up the links sit in a
+// row; below, behind a button.
 const LINKS = [
   { to: '/work', label: 'Case studies' },
   { to: '/#projects', label: 'Projects' },
@@ -69,6 +73,9 @@ onBeforeUnmount(() => {
               <a :href="href" :aria-current="current(l.to)" @click="navigate">{{ l.label }}</a>
             </NuxtLink>
           </li>
+          <li>
+            <a :href="SITE.github" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> — opens in a new tab</span></a>
+          </li>
         </ul>
       </nav>
 
@@ -91,6 +98,9 @@ onBeforeUnmount(() => {
           <NuxtLink v-slot="{ href, navigate }" :to="l.to" custom>
             <a :href="href" :aria-current="current(l.to)" @click="(e) => { close(); navigate(e) }">{{ l.label }}</a>
           </NuxtLink>
+        </li>
+        <li>
+          <a :href="SITE.github" target="_blank" rel="noopener noreferrer" @click="close()">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> — opens in a new tab</span></a>
         </li>
       </ul>
     </nav>
