@@ -8,5 +8,7 @@ export const SITE = {
   /** One line under the About introduction, such as "Open to contract work." Empty shows nothing. */
   availability: '',
   linkedin: 'https://www.linkedin.com/in/cschweda/',
-  github: 'https://github.com/cschweda'
+  github: 'https://github.com/cschweda',
+  /** The organization that holds the code written for work at ICJIA. */
+  githubWork: 'https://github.com/ICJIA'
 }

@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   split under two headings instead: "For work, at ICJIA" (9 tools) and "On my own" (7),
   at `#workshop-work` and `#workshop-personal`. Old `?show=` links open the whole page.
 - **The top bar has three links**, Case studies, Projects and About, that work from every
-  page. The numbered section links sit under the opening.
+  page, and a fourth to the code on GitHub, which opens in a new tab. The numbered section links sit under the opening.
 - **The site is called Metaincognita**, and has a new social card.
 
 ### Added
