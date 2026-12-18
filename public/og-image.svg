@@ -1,7 +1,7 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <!-- metaincognita social card, Swiss (v3): the page's own system at 1200×630.
        Ink ground, 64px margins on a 12-column grid, hairline rules, one grotesque, and
-       the single accent (signal green) on "And fiction.". Plain text, no filters, so
+       the single accent (signal green) on "Given away.". Plain text, no filters, so
        librsvg (rsvg-convert) renders it as drawn. Re-render:
        rsvg-convert -w 1200 -h 630 public/og-image.svg -o public/og-image.png -->
   <rect width="1200" height="630" fill="#111111"/>
@@ -13,8 +13,8 @@
     <rect x="64" y="112" width="1072" height="1" fill="#2e2e2e"/>
 
     <text x="64" y="212" font-size="34" font-weight="700" letter-spacing="-0.8" fill="#f2f2f0">Christopher Schweda</text>
-    <text x="58" y="336" font-size="124" font-weight="700" letter-spacing="-5.5" fill="#f2f2f0">I write code.</text>
-    <text x="58" y="452" font-size="124" font-weight="700" letter-spacing="-5.5" fill="#5aa67d">And fiction.</text>
+    <text x="60" y="336" font-size="96" font-weight="700" letter-spacing="-4.2" fill="#f2f2f0">Built out of curiosity.</text>
+    <text x="60" y="440" font-size="96" font-weight="700" letter-spacing="-4.2" fill="#5aa67d">Given away.</text>
 
     <rect x="64" y="516" width="1072" height="2" fill="#f2f2f0"/>
     <text x="64" y="562" font-size="24" fill="#a3a3a3">Web developer and writer. Accessibility tools, case studies, open source.</text>

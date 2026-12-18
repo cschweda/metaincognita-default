@@ -106,33 +106,48 @@ describe('index page', () => {
     expect(w.find('#casino-table-games .bench').exists()).toBe(false)
   })
 
-  it('opens with a person: the name, then "I write code. And fiction."', async () => {
+  it('opens with the headline, the figures for the whole page, and the person', async () => {
     const w = await mountSuspended(IndexPage)
     expect(w.findAll('h1')).toHaveLength(1)
-    expect(w.find('h1').text()).toBe('I write code. And fiction.')
-    expect(w.find('h1 .signal').text()).toBe('And fiction.')
+    expect(w.find('h1').text()).toBe('Built out of curiosity. Given away.')
+    expect(w.find('h1 .signal').text()).toBe('Given away.')
+    expect(w.text()).not.toContain('I write code.')
     expect(w.find('.who').text()).toBe('Christopher Schweda')
+    // the totals count every section, accessibility included
+    expect(w.findAll('.hero .facts li').map(l => l.text())).toEqual([
+      `${allItems.length} projects in ${zones.length} sections`, 'All open source', 'Free', 'No sign-ups'
+    ])
+    expect(w.find('.hero .facts li').text()).toBe('38 projects in 7 sections')
     expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
 
-  it('runs in the approved order: person, accessibility, case studies, then the catalog', async () => {
+  // 01 to 07 run without a break: nothing sits between two numbered sections.
+  it('runs in order: headline, section index, the seven sections together, then case studies', async () => {
     const w = await mountSuspended(IndexPage)
-    expect(w.findAll('#intro, #accessibility, #case-studies, #projects, nav.index, #workshop').map(e => e.attributes('id') ?? 'index'))
-      .toEqual(['intro', 'accessibility', 'case-studies', 'projects', 'index', 'workshop'])
+    expect(Array.from(w.find('main').element.children).map(e => e.id || e.className.split(' ').find(c => c === 'index'))).toEqual([
+      'projects', 'index', ...zones.map(z => z.id), 'case-studies'
+    ])
+    expect(w.findAll('section.zone .num').map(n => n.text())).toEqual(['01', '02', '03', '04', '05', '06', '07'])
     expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual(['/work/adult-redeploy', '/work/w1913', '/work/vogeltronics'])
     expect(w.find('#case-studies a.all').attributes('href')).toBe('/work')
-    expect(w.find('#projects h2').text()).toBe('Built out of curiosity. Given away.')
-    expect(w.find('#projects .facts').text()).toContain('33 more projects in 6 sections')
+    expect(w.find('#case-studies a.all').text()).toBe('All 13 case studies')
   })
 
-  it('indexes the catalog\'s sections by number', async () => {
+  // "Projects" in the top bar and "All projects" on /about link /#projects: the top of the page.
+  it('puts the #projects anchor on the opening, so a link to it lands at the top', async () => {
+    const w = await mountSuspended(IndexPage)
+    expect(w.find('main').element.firstElementChild!.id).toBe('projects')
+    expect(w.find('#projects h1').exists()).toBe(true)
+  })
+
+  it('indexes every section by number', async () => {
     const w = await mountSuspended(IndexPage)
     const links = () => w.findAll('nav.index a').map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href')])
     expect(links()).toEqual([
-      ['02 Workshop', '#workshop'], ['03 VogelTronics', '#vogeltronics'], ['04 Casino Table Games', '#casino-table-games'],
-      ['05 Casino Machines', '#casino-machines'], ['06 Interactive Fiction', '#interactive-fiction'],
-      ['07 Retro & Simulations', '#retro-games-tools-and-simulations']
+      ['01 Accessibility', '#accessibility'], ['02 Workshop', '#workshop'], ['03 VogelTronics', '#vogeltronics'],
+      ['04 Casino Table Games', '#casino-table-games'], ['05 Casino Machines', '#casino-machines'],
+      ['06 Interactive Fiction', '#interactive-fiction'], ['07 Retro & Simulations', '#retro-games-tools-and-simulations']
     ])
   })
 

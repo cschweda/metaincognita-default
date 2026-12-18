@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { zones } from '~/data/catalog'
 
-// The catalog's sections by number. Bare hashes on purpose: this is only ever on the
-// page that has the sections.
-const links = zones
-  .map((z, i) => ({ id: z.id, label: z.nav, n: String(i + 1).padStart(2, '0') }))
-  .filter(l => l.id !== 'accessibility')
+// Every section by number, in page order. Bare hashes on purpose: this is only ever on
+// the page that has the sections.
+const links = zones.map((z, i) => ({ id: z.id, label: z.nav, n: String(i + 1).padStart(2, '0') }))
 </script>
 
 <template>
@@ -19,7 +17,7 @@ const links = zones
 </template>
 
 <style scoped>
-.index { margin-top: 28px; }
+.index { margin-top: clamp(40px, 5vw, 72px); }
 ul { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 15px; }
 a { display: inline-block; padding: 12px 0; }
 a:hover { text-decoration: underline; text-underline-offset: 4px; }
