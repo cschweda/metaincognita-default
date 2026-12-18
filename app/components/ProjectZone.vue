@@ -4,10 +4,12 @@ import type { CatalogItem, Origin, Zone } from '~/data/catalog'
 /**
  * One numbered section: its sign, its finished cards, then the ones flagged with a
  * status ("In development"). The catalog already keeps flagged cards last (a test holds
- * it to that); here they become a group of their own, set apart by a labelled rule.
+ * it to that); here they become one row of their own at the bottom of the section, set
+ * apart by a labelled rule.
  *
- * A section whose tools come from both work and my own time (The Workshop) is split in
- * two under headings, work first, so nobody has to ask which is which.
+ * A section whose tools come from both work and my own time (The Workshop) splits its
+ * finished cards in two under headings, work first, so nobody has to ask which is which.
+ * The flagged cards of both stay together in the one row at the bottom.
  */
 const props = defineProps<{
   zone: Zone
@@ -20,15 +22,16 @@ const ORIGINS: { origin: Origin, label: string }[] = [
   { origin: 'personal', label: 'On my own' }
 ]
 
-interface Group { key: string, label?: string, count: number, open: CatalogItem[], pending: CatalogItem[] }
-const group = (key: string, items: CatalogItem[], label?: string): Group =>
-  ({ key, label, count: items.length, open: items.filter(i => !i.status), pending: items.filter(i => i.status) })
+interface Group { key: string, label?: string, items: CatalogItem[] }
+
+const open = computed(() => props.zone.items.filter(i => !i.status))
+const pending = computed(() => props.zone.items.filter(i => i.status))
 
 const groups = computed<Group[]>(() => {
   const split = ORIGINS
-    .map(o => group(`${props.zone.id}-${o.origin}`, props.zone.items.filter(i => i.origin === o.origin), o.label))
-    .filter(g => g.count)
-  return split.length > 1 ? split : [group(props.zone.id, props.zone.items)]
+    .map(o => ({ key: `${props.zone.id}-${o.origin}`, label: o.label, items: open.value.filter(i => i.origin === o.origin) }))
+    .filter(g => g.items.length)
+  return split.length > 1 ? split : [{ key: props.zone.id, items: open.value }]
 })
 
 // Three to a row on a wide screen, two on a tablet, one on a phone. A showcase takes
@@ -63,20 +66,23 @@ const span = (s: string) => {
       :aria-labelledby="g.label ? g.key : undefined"
     >
       <h3 v-if="g.label" :id="g.key" class="group-title">
-        {{ g.label }} <span class="group-count">{{ countLabel(g.count, zone.unit) }}</span>
+        {{ g.label }} <span class="group-count">{{ countLabel(g.items.length, zone.unit) }}</span>
       </h3>
 
-      <div v-if="g.open.length" class="g12 floor">
-        <GameCabinet v-for="item in g.open" :key="item.domain" :class="span(item.span)" :item="item" :level="g.label ? 4 : 3" />
+      <div v-if="g.items.length" class="g12 floor">
+        <GameCabinet v-for="item in g.items" :key="item.domain" :class="span(item.span)" :item="item" :level="g.label ? 4 : 3" />
       </div>
+    </div>
 
-      <!-- Not open yet: the same cards, apart from the live ones under a rule of
-           their own. The label is the group's name, so it is announced once. -->
-      <div v-if="g.pending.length" class="bench" role="group" :aria-labelledby="`${g.key}-pending`">
-        <p :id="`${g.key}-pending`" class="bench-label">{{ g.pending[0]!.status }}</p>
-        <div class="g12 floor floor-pending">
-          <GameCabinet v-for="item in g.pending" :key="item.domain" :class="span(item.span)" :item="item" :level="g.label ? 4 : 3" />
-        </div>
+    <!-- Not open yet: the same cards, apart from the live ones under a rule of their
+         own, last in the section. The label is the row's name, so it is announced once.
+         It belongs to the section, not to a group, so its cards sit a level under the h2. -->
+    <div v-if="pending.length" class="bench" role="group" :aria-labelledby="`${zone.id}-pending`">
+      <p :id="`${zone.id}-pending`" class="bench-label">
+        {{ pending[0]!.status }} <span v-if="groups.length > 1" class="group-count">{{ countLabel(pending.length, zone.unit) }}</span>
+      </p>
+      <div class="g12 floor floor-pending">
+        <GameCabinet v-for="item in pending" :key="item.domain" :class="span(item.span)" :item="item" :level="3" />
       </div>
     </div>
   </section>
@@ -112,5 +118,5 @@ const span = (s: string) => {
   border-top: 1px solid var(--color-rule);
 }
 .bench-label { font-size: 15px; font-weight: 700; color: var(--color-mute); }
-.group .floor.floor-pending, .floor-pending { margin-top: 32px; }
+.floor-pending { margin-top: 32px; }
 </style>

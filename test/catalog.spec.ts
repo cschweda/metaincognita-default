@@ -24,7 +24,7 @@ describe('catalog', () => {
 
   it('carries all thirty-eight apps', () => {
     expect(allItems).toHaveLength(38)
-    expect(zones.map(z => z.items.length)).toEqual([5, 16, 3, 4, 4, 1, 5])
+    expect(zones.map(z => z.items.length)).toEqual([6, 15, 3, 4, 4, 1, 5])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -108,15 +108,19 @@ describe('catalog', () => {
       if (item.status) expect(Boolean(item.shot), item.domain).toBe(true)
     }
     expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([
+      ['omsett.com', 'In development'],
       ['tirunculus.com', 'In development'],
       ['kv103.com', 'In development']
     ])
   })
 
   // A site that is not up yet is never linked, so the card needs its repo to link.
-  it('marks KV103 not live yet, with a repo', () => {
-    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['kv103.com'])
+  // Omsett was live and was taken down (2026-12-18); KV103 has never been up.
+  it('marks Omsett and KV103 not live, with a repo', () => {
+    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['omsett.com', 'kv103.com'])
     for (const item of allItems.filter(i => i.notLive)) expect(item.repo, item.domain).toBeTruthy()
+    // "yet" would be wrong for a site that was up
+    expect(allItems.filter(i => i.notLiveNote).map(i => [i.domain, i.notLiveNote])).toEqual([['omsett.com', 'offline for now']])
   })
 
   // Standing rule: in-development cabinets sit at the bottom of their zone, however
@@ -156,7 +160,7 @@ describe('catalog', () => {
       if (/icjia/i.test(`${item.title} ${item.domain} ${item.repo ?? ''}`)) expect(item.origin, item.domain).toBe('work')
     }
     expect(workshop.filter(i => i.origin === 'work').map(i => i.title)).toEqual([
-      'ICJIA Markdown Editor 2.0', 'Ipsumify', 'lightcap', 'MetaPeek', 'Omsett', 'Squish', 'v6blick', 'viewcap', 'zoneblick'
+      'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'viewcap', 'zoneblick', 'Omsett'
     ])
     expect(workshop.filter(i => i.origin === 'personal').map(i => i.title)).toEqual([
       'aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Tirunculus'
@@ -165,9 +169,9 @@ describe('catalog', () => {
 
   it('leads with the accessibility tools, the Audit first', () => {
     expect(zones[0]!.items.map(i => i.title)).toEqual([
-      'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap'
+      'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'voicecap', 'axecap', 'contrastcap', 'lightcap'
     ])
-    expect(catalogItems).toHaveLength(33)
+    expect(catalogItems).toHaveLength(32)
     expect(catalogItems.some(i => zones[0]!.items.includes(i))).toBe(false)
   })
 

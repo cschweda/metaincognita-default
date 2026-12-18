@@ -88,6 +88,8 @@ export interface CatalogItem {
    * and llms.txt point at the repo instead. Drop it the day the site goes up.
    */
   notLive?: boolean
+  /** What the card says beside a `notLive` domain. Defaults to `not live yet`; a site that was up and came down says so. */
+  notLiveNote?: string
   /**
    * Figures that back a project's claims, drawn under its description. Only a
    * `showcase` has room. Counted by hand on `evidenceAsOf`, never fetched.
@@ -134,14 +136,14 @@ export interface Zone {
 export const zones: Zone[] = [
   {
     // First: the work an employer should meet first.
-    // The lead card runs the whole row; the other four run two to a row.
+    // The lead card runs the whole row; the other five run two to a row.
     id: 'accessibility',
     sign: 'Accessibility',
     nav: 'Accessibility',
     color: '#5aa67d',
     title: 'Accessibility tools, built to be checked.',
     titleAccent: 'Accessibility tools',
-    sub: 'Five tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
+    sub: 'Six tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
     unit: 'tool',
     items: [
       {
@@ -233,6 +235,23 @@ export const zones: Zone[] = [
         category: 'DeveloperApplication',
         runsOn: 'macOS, Linux',
         origin: 'work'
+      },
+      {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'lightcap',
+        description: 'Google Lighthouse audits for Claude and other coding agents: performance, accessibility, best practices and SEO. It compresses the huge raw report into a short plain-text list of what to fix, and a re-audit shows what changed since the last run.',
+        domain: 'npmjs.com/package/@icjia/lightcap',
+        repo: 'https://github.com/ICJIA/lightcap-mcp',
+        icon: 'gauge',
+        accent: '#ffd60a',
+        badge: 'Lighthouse audits',
+        badgeNote: 'compressed for Claude',
+        span: 'shot',
+        shot: '/workshop/lightcap.webp',
+        category: 'DeveloperApplication',
+        runsOn: 'macOS, Linux',
+        origin: 'work'
       }
     ]
   },
@@ -318,23 +337,6 @@ export const zones: Zone[] = [
         origin: 'work'
       },
       {
-        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
-        // own, so the card links its npm page.
-        title: 'lightcap',
-        description: 'Google Lighthouse audits for Claude and other coding agents: performance, accessibility, best practices and SEO. It compresses the huge raw report into a short plain-text list of what to fix, and a re-audit shows what changed since the last run.',
-        domain: 'npmjs.com/package/@icjia/lightcap',
-        repo: 'https://github.com/ICJIA/lightcap-mcp',
-        icon: 'gauge',
-        accent: '#ffd60a',
-        badge: 'Lighthouse audits',
-        badgeNote: 'compressed for Claude',
-        span: 'shot',
-        shot: '/workshop/lightcap.webp',
-        category: 'DeveloperApplication',
-        runsOn: 'macOS, Linux',
-        origin: 'work'
-      },
-      {
         title: 'MetaPeek',
         description: 'Inspect, preview and fix a page’s HTML meta tags and Open Graph markup, and see how a link will look when it is shared on seven social platforms. Free, open source, no login.',
         domain: 'metapeek.icjia.app',
@@ -346,21 +348,6 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/metapeek.webp',
         category: 'DeveloperApplication',
-        origin: 'work'
-      },
-      {
-        // Omsett is Norwegian for "to translate, to convert".
-        title: 'Omsett',
-        description: 'A free, open-source file converter that runs in your browser: images, audio, documents, data, archives, fonts, subtitles and common video. Drop a file, pick a format; nothing leaves your device.',
-        domain: 'omsett.com',
-        repo: 'https://github.com/cschweda/omsett',
-        icon: 'arrow-right-left',
-        accent: '#3d6dff',
-        badge: 'File converter',
-        badgeNote: 'nothing leaves your device',
-        span: 'shot',
-        shot: '/workshop/omsett.webp',
-        category: 'UtilitiesApplication',
         origin: 'work'
       },
       {
@@ -478,6 +465,25 @@ export const zones: Zone[] = [
       // the zone, however many there are: a finished tool is added above this line,
       // never below it. The page
       // draws them as a group of their own, under an "In development" rule.
+      {
+        // Omsett is Norwegian for "to translate, to convert".
+        title: 'Omsett',
+        description: 'A free, open-source file converter that runs in your browser: images, audio, documents, data, archives, fonts, subtitles and common video. Drop a file, pick a format; nothing leaves your device.',
+        domain: 'omsett.com',
+        repo: 'https://github.com/cschweda/omsett',
+        icon: 'arrow-right-left',
+        accent: '#3d6dff',
+        badge: 'File converter',
+        badgeNote: 'nothing leaves your device',
+        span: 'shot',
+        shot: '/workshop/omsett.webp',
+        category: 'UtilitiesApplication',
+        origin: 'work',
+        // Taken down on 2026-12-18 (server trouble); nothing is served at omsett.com for now.
+        status: 'In development',
+        notLive: true,
+        notLiveNote: 'offline for now'
+      },
       {
         // In development: the workspace and a one-page teaser at tirunculus.com are
         // done; the course itself is still to be built. Drop `status` when it ships,
