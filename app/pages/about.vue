@@ -67,7 +67,7 @@ const timeline = [
           about designing for Motorola. His focus was always on the user.
         </p>
         <p>
-          For the StarTAC, he wanted a manual that was breezy, almost jokey, and still accurate. One
+          For the StarTAC, he and Susan wanted a manual that was breezy, almost jokey, and still accurate. One
           Friday afternoon, exhausted, I wrote this:
         </p>
         <blockquote>Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?</blockquote>
@@ -77,7 +77,7 @@ const timeline = [
         </p>
         <p>
           In 1997, I joined the Illinois Criminal Justice Information Authority as a technical
-          writer and editor. My first boss there was Terrance Gough, who ran the Information
+          writer and editor. My first boss there was <strong>Terrance Gough</strong>, who ran the Information
           Systems Unit. I wrote the documentation for two of the Authority’s police systems, the
           Police Information Management System (PIMS) and the Automated Law Enforcement
           Communications System (ALECS), and traveled to police departments across the state with
@@ -102,15 +102,14 @@ const timeline = [
           at one of the Authority’s quarterly meetings. That time, all went well.
         </p>
         <p>
-          Since then, I’ve mostly stayed. I was the Authority’s web developer for years, then
-          spent a little over a year as acting associate director of the unit where I’d started.
+          Since then, I’ve been the Authority’s web developer, with a brief stint as acting
+          associate director of the unit where I’d started.
           In 2007, I left to be production editor at DeVry University Press, and I taught at DeVry
           until 2017. I came back to the Authority in 2009, and I’ve been there since.
         </p>
         <p>
-          Today I look after more than 15 state websites, and I’m responsible for making them
-          accessible. One website with a flooded launch has become a shelf of them, along with
-          the tools I’ve built to check them. I still write the documentation. And I still work
+          Today I look after more than 15 state websites. I build them, keep them up to date, and
+          keep them accessible under WCAG 2.1. I still write the documentation. And I still work
           the way those four people taught me: write for the reader, keep the user in mind, and
           learn the next thing by building something with it.
         </p>
