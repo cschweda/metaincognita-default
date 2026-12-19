@@ -773,7 +773,7 @@ export const zones: Zone[] = [
     color: '#ff6a2b',
     title: 'Retro Games, Tools and Simulations.',
     titleAccent: 'Retro',
-    sub: 'No edge here and nothing to beat, just games, tools and simulations built for the joy of it. A slot car track from 1971, a TRS-80 toolkit, a comic book reader and a model railroad to plan and run; a 1980s radio station on the way.',
+    sub: 'No edge here and nothing to beat, just games, tools and simulations built for the joy of it. A slot car track from 1971, a TRS-80 toolkit, a comic book reader and a model railroad to plan and run; a 1980s radio station and a Gopher server on the way.',
     unit: 'project',
     items: [
       {
@@ -844,6 +844,25 @@ export const zones: Zone[] = [
         badgeNote: 'KVCA, Canton, Missouri, 1982',
         span: 'shot',
         shot: '/workshop/kv103.webp',
+        status: 'In development',
+        notLive: true
+      },
+      {
+        // In development: the design, the mockups and a teaser page are in the repo, and
+        // nothing runs yet. mothergopher.com does not resolve (checked 2026-12-19): drop
+        // `notLive` when the teaser goes up, and `status` when the server ships, then
+        // move the card up into the alphabetical run. The project writes its name as
+        // two words; Gopherpup is its client family.
+        title: 'Mother Gopher',
+        description: 'A Gopher server written from scratch, and Gopherpup, its clients for the browser and the terminal. Gopher (RFC 1436) is the internet of menus that came before the web: the server turns a plain folder of files into menus on port 70. The design is written; nothing runs yet.',
+        domain: 'mothergopher.com',
+        repo: 'https://github.com/cschweda/mothergopher',
+        icon: 'folder-tree',
+        accent: '#ffb000',
+        badge: 'Gopher server and clients',
+        badgeNote: 'RFC 1436, port 70',
+        span: 'shot',
+        shot: '/workshop/mothergopher.webp',
         status: 'In development',
         notLive: true
       }
