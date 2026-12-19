@@ -47,6 +47,39 @@ describe('/about', () => {
     expect(text).toContain('The Authority uses Strapi now')
   })
 
+  it('links the tools it names, so a curious reader can follow them', async () => {
+    const w = await open()
+    const links = (sel: string) => w.findAll(`${sel} a`).map(a => [a.text(), a.attributes('href')])
+    expect(links('[aria-labelledby="years-h"]')).toEqual([
+      ['ColdFusion', 'https://www.adobe.com/products/coldfusion-family.html'],
+      ['Microsoft Access', 'https://www.microsoft.com/en-us/microsoft-365/access'],
+      ['SQL Server', 'https://www.microsoft.com/en-us/sql-server'],
+      ['WordPress', 'https://wordpress.org/'],
+      ['GitHub', 'https://github.com/'],
+      ['Strapi', 'https://strapi.io/'],
+      ['jQuery', 'https://jquery.com/'],
+      ['Vue', 'https://vuejs.org/'],
+      ['Nuxt', 'https://nuxt.com/'],
+      ['Astro', 'https://astro.build/']
+    ])
+    expect(links('[aria-labelledby="help-h"]')).toEqual([
+      ['WCAG 2.1 AA', 'https://www.w3.org/TR/WCAG21/'],
+      ['Nuxt', 'https://nuxt.com/'],
+      ['Vue', 'https://vuejs.org/'],
+      ['Astro', 'https://astro.build/'],
+      ['Strapi', 'https://strapi.io/'],
+      ['Motorola StarTAC', 'https://en.wikipedia.org/wiki/Motorola_StarTAC']
+    ])
+    expect(links('[aria-labelledby="off-h"]')).toEqual([
+      ['Altair 8800', 'https://en.wikipedia.org/wiki/Altair_8800'],
+      ['TRS-80', 'https://en.wikipedia.org/wiki/TRS-80'],
+      ['document checker', '/work/accessibility-audit'],
+      ['Fugløy', '/work/fugloy'],
+      ['frotzlens', '/work/frotzlens']
+    ])
+    expect(w.find('#taught a[href="https://www.w3.org/TR/WCAG21/"]').text()).toBe('WCAG 2.1')
+  })
+
   it('publishes an address to write to', () => {
     expect(email).toMatch(/^[^@\s]+@[^@\s]+$/)
   })
@@ -58,10 +91,18 @@ describe('/about', () => {
     expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
     const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
     expect(hrefs).toEqual([
+      'https://en.wikipedia.org/wiki/Motorola_MicroTAC',
+      'https://en.wikipedia.org/wiki/Motorola_StarTAC',
       '/startac',
       '/startac.pdf',
       'https://ilga.gov/Legislation/PublicActs/View/094-0896',
-      'https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/'
+      'https://developer.mozilla.org/en-US/docs/Web/HTML',
+      'https://developer.mozilla.org/en-US/docs/Web/CSS',
+      'https://developer.mozilla.org/en-US/docs/Web/JavaScript',
+      'https://www.adobe.com/products/coldfusion-family.html',
+      'https://www.php.net/',
+      'https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/',
+      'https://www.w3.org/TR/WCAG21/'
     ])
   })
 
