@@ -98,7 +98,10 @@ const timeline = [
           developer. I knew nothing about web design. Literally nothing. Candice figured I was smart
           enough to learn quickly. She sent me to work with <strong>J. David Coldren</strong>, a former head of the
           Authority, at his new office at the University of Illinois at Chicago. I went there every
-          day for two years. He taught me HTML, CSS, JavaScript, ColdFusion and PHP. The Authority
+          day for two years. He taught me <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a>,
+          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a>,
+          <a href="https://www.adobe.com/products/coldfusion-family.html">ColdFusion</a> and
+          <a href="https://www.php.net/">PHP</a>. The Authority
           had a tiny site then, all text. Together we built its first full website,
           <a href="https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/">launched in 1998</a>.
         </p>
@@ -117,7 +120,7 @@ const timeline = [
         </p>
         <p>
           Today I look after more than 15 state websites. I build them, keep them up to date, and
-          keep them accessible under WCAG 2.1. I still write the documentation. And I still work
+          keep them accessible under <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a>. I still write the documentation. And I still work
           the way those people taught me: write for the reader, keep the user in mind, and
           learn the next thing by building something with it.
         </p>
@@ -128,8 +131,8 @@ const timeline = [
       <h2 id="help-h" class="col-span-12 lg:col-span-4 part-title">What I can help with</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <ul>
-          <li><strong>Accessibility.</strong> I check websites and documents against WCAG 2.1 AA, fix the websites, and explain what’s left in plain language.</li>
-          <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly Nuxt, Vue, Astro and Strapi.</li>
+          <li><strong>Accessibility.</strong> I check websites and documents against <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1 AA</a>, fix the websites, and explain what’s left in plain language.</li>
+          <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly <a href="https://nuxt.com/">Nuxt</a>, <a href="https://vuejs.org/">Vue</a>, <a href="https://astro.build/">Astro</a> and <a href="https://strapi.io/">Strapi</a>.</li>
           <li><strong>Small, useful tools.</strong> Software that does one job, asks for no account and keeps your files private.</li>
           <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the Motorola StarTAC. I taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
         </ul>
@@ -163,20 +166,25 @@ const timeline = [
       <h2 id="years-h" class="col-span-12 lg:col-span-4 part-title">More than twenty-five years of web development</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>
-          I started with ColdFusion. The site we launched in 1998 ran on a content management system
+          I started with <a href="https://www.adobe.com/products/coldfusion-family.html">ColdFusion</a>. The site we launched in 1998 ran on a content management system
           that David Coldren and I wrote ourselves, front end and back. We wrote it in what was then Allaire
           ColdFusion, before Macromedia and then Adobe owned it. David was the visionary, and I was
-          the coder. The content lived in a database, Microsoft Access at first and then SQL Server.
-          You could change the design without touching the content. It was WordPress before WordPress, which
+          the coder. The content lived in a database,
+          <a href="https://www.microsoft.com/en-us/microsoft-365/access">Microsoft Access</a> at first and then
+          <a href="https://www.microsoft.com/en-us/sql-server">SQL Server</a>.
+          You could change the design without touching the content. It was <a href="https://wordpress.org/">WordPress</a> before WordPress, which
           came out in 2003.
         </p>
         <p>
-          This was before GitHub. Agencies around the country called to ask how we did it, and we
+          This was before <a href="https://github.com/">GitHub</a>. Agencies around the country called to ask how we did it, and we
           always sent them the source code, on 3.5-inch floppies or USB keys. We did warn them that
           it only ran on ColdFusion. We kept upgrading it, and used it for many years. The Authority
-          uses Strapi now.
+          uses <a href="https://strapi.io/">Strapi</a> now.
         </p>
-        <p>After ColdFusion came jQuery, then Vue and Nuxt, and now Astro. I learned them by using them on working government websites.</p>
+        <p>
+          After ColdFusion came <a href="https://jquery.com/">jQuery</a>, then <a href="https://vuejs.org/">Vue</a> and
+          <a href="https://nuxt.com/">Nuxt</a>, and now <a href="https://astro.build/">Astro</a>. I learned them by using them on working government websites.
+        </p>
         <p>Moving old sites forward has taught me more than any one framework. The tools get replaced every few years. The content, the addresses and the people who rely on them stay, so that’s what I build around.</p>
         <p>Every case study here has a section called “Under the hood,” for anyone who’d like to see how the work was done.</p>
       </div>
@@ -200,10 +208,10 @@ const timeline = [
         </p>
         <p>I like things that show you how they work, and I build mine that way:</p>
         <ul>
-          <li>The document checker lists every problem behind the grade it gives, and publishes its own bugs.</li>
+          <li>The <NuxtLink to="/work/accessibility-audit">document checker</NuxtLink> lists every problem behind the grade it gives, and publishes its own bugs.</li>
           <li>The casino games show the math behind the odds. The slot machines tell you how often each symbol comes up.</li>
-          <li>Fugløy takes a TRS-80 program apart and explains every line.</li>
-          <li>frotzlens opens a finished text adventure and shows the code inside.</li>
+          <li><NuxtLink to="/work/fugloy">Fugløy</NuxtLink> takes a TRS-80 program apart and explains every line.</li>
+          <li><NuxtLink to="/work/frotzlens">frotzlens</NuxtLink> opens a finished text adventure and shows the code inside.</li>
         </ul>
       </div>
     </section>
