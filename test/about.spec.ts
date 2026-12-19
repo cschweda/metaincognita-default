@@ -81,7 +81,7 @@ describe('/about', () => {
     expect(links('.timeline')).toEqual([
       ['Altair 8800', 'https://en.wikipedia.org/wiki/Altair_8800'],
       ['TRS-80', 'https://en.wikipedia.org/wiki/TRS-80'],
-      ['KQ102', 'https://en.wikipedia.org/wiki/KRRY'],
+      ['KQCA', 'https://en.wikipedia.org/wiki/KRRY'],
       ['WWQC', 'https://en.wikipedia.org/wiki/WQUB'],
       ['Quincy University', 'https://www.quincy.edu/'],
       ['WVKC', 'https://en.wikipedia.org/wiki/WVKC'],
@@ -95,6 +95,7 @@ describe('/about', () => {
     ])
     expect(w.find('[aria-labelledby="off-h"]').text()).toContain('For example, the slot machines tell you how often each symbol comes up.')
     const dds = w.findAll('.timeline dd').map(d => d.text())
+    expect(dds[1]).toContain('Played 45s as a DJ at KQ102 (officially KQCA), a classic rock station in Canton, Missouri.')
     expect(dds[0]).toBe('Started programming, on an Altair 8800 and a TRS-80.')
     expect(dds[2]).toBe('A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.')
     expect(dds[3]).toContain('Motorola’s MicroTAC and StarTAC phones.')
