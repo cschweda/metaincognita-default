@@ -81,6 +81,8 @@ describe('/about', () => {
     expect(links('.timeline')).toEqual([
       ['Altair 8800', 'https://en.wikipedia.org/wiki/Altair_8800'],
       ['TRS-80', 'https://en.wikipedia.org/wiki/TRS-80'],
+      ['KQ102', 'https://en.wikipedia.org/wiki/KRRY'],
+      ['WWQC', 'https://en.wikipedia.org/wiki/WQUB'],
       ['Quincy University', 'https://www.quincy.edu/'],
       ['WVKC', 'https://en.wikipedia.org/wiki/WVKC'],
       ['Knox College', 'https://www.knox.edu/'],
