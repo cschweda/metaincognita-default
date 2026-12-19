@@ -21,16 +21,32 @@ const selected = [
   { title: 'Fugløy', to: '/work/fugloy', text: 'A workbench for taking apart programs for the TRS-80, the machine I learned on.' }
 ]
 
-const timeline = [
-  { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.' },
+const timeline: { when: string, text: string, links?: Record<string, string> }[] = [
+  { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.', links: { 'Altair 8800': 'https://en.wikipedia.org/wiki/Altair_8800', 'TRS-80': 'https://en.wikipedia.org/wiki/TRS-80' } },
   { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102, a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.' },
   { when: 'School', text: 'Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.' },
-  { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.' },
+  { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.', links: { MicroTAC: 'https://en.wikipedia.org/wiki/Motorola_MicroTAC', StarTAC: 'https://en.wikipedia.org/wiki/Motorola_StarTAC' } },
   { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
   { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
   { when: '2007', text: 'Left to be production editor at DeVry University Press.' },
   { when: '2009', text: 'Returned to ICJIA as a web developer, responsible for more than 15 state websites and for making them accessible.' }
 ]
+
+// Split an entry's text around the names it links, so each name can be an <a>.
+function parts(t: { text: string, links?: Record<string, string> }) {
+  const out: { text: string, href?: string }[] = []
+  let rest = t.text
+  const names = Object.keys(t.links ?? {}).sort((a, b) => t.text.indexOf(a) - t.text.indexOf(b))
+  for (const name of names) {
+    const i = rest.indexOf(name)
+    if (i < 0) continue
+    if (i) out.push({ text: rest.slice(0, i) })
+    out.push({ text: name, href: t.links![name] })
+    rest = rest.slice(i + name.length)
+  }
+  if (rest) out.push({ text: rest })
+  return out
+}
 </script>
 
 <template>
@@ -159,7 +175,7 @@ const timeline = [
       <dl class="col-span-12 lg:col-start-6 lg:col-span-7 rows timeline">
         <div v-for="t in timeline" :key="t.when">
           <dt>{{ t.when }}</dt>
-          <dd>{{ t.text }}</dd>
+          <dd><template v-for="(p, i) in parts(t)" :key="i"><a v-if="p.href" :href="p.href">{{ p.text }}</a><template v-else>{{ p.text }}</template></template></dd>
         </div>
       </dl>
     </section>
@@ -254,6 +270,8 @@ const timeline = [
 .timeline > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; }
 .timeline dt { font-weight: 700; line-height: 1.75; color: var(--color-paper); }
 .timeline dd { margin: 0; }
+.timeline dd a { color: var(--color-paper); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-signal); }
+.timeline dd a:hover { text-decoration-thickness: 2px; }
 
 .on { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-size: 18px; }
 .on a { padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }

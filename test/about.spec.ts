@@ -78,6 +78,15 @@ describe('/about', () => {
       ['frotzlens', '/work/frotzlens']
     ])
     expect(w.find('#taught a[href="https://www.w3.org/TR/WCAG21/"]').text()).toBe('WCAG 2.1')
+    expect(links('.timeline')).toEqual([
+      ['Altair 8800', 'https://en.wikipedia.org/wiki/Altair_8800'],
+      ['TRS-80', 'https://en.wikipedia.org/wiki/TRS-80'],
+      ['MicroTAC', 'https://en.wikipedia.org/wiki/Motorola_MicroTAC'],
+      ['StarTAC', 'https://en.wikipedia.org/wiki/Motorola_StarTAC']
+    ])
+    const dds = w.findAll('.timeline dd').map(d => d.text())
+    expect(dds[0]).toBe('Started programming, on an Altair 8800 and a TRS-80.')
+    expect(dds[3]).toContain('Motorola’s MicroTAC and StarTAC phones.')
   })
 
   it('publishes an address to write to', () => {
