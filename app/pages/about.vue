@@ -34,11 +34,11 @@ const kq102: Shot[] = [
 
 const timeline: { when: string, text: string, links?: Record<string, string>, shots?: Shot[], caption?: string }[] = [
   { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.', links: { 'Altair 8800': 'https://en.wikipedia.org/wiki/Altair_8800', 'TRS-80': 'https://en.wikipedia.org/wiki/TRS-80' } },
-  { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102, a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.', shots: kq102, caption: 'KQ102: the logo, the studio and a rate card.' },
-  { when: 'School', text: 'A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.' },
+  { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102 (officially KQCA), a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.', links: { 'KQCA': 'https://en.wikipedia.org/wiki/KRRY', 'WWQC': 'https://en.wikipedia.org/wiki/WQUB', 'Quincy University': 'https://www.quincy.edu/', 'WVKC': 'https://en.wikipedia.org/wiki/WVKC', 'Knox College': 'https://www.knox.edu/' }, shots: kq102, caption: 'KQ102: the logo, the studio and a rate card.' },
+  { when: 'School', text: 'A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.', links: { 'Knox College': 'https://www.knox.edu/', 'Iowa State University': 'https://www.iastate.edu/', 'University of Michigan': 'https://umich.edu/' } },
   { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.', links: { MicroTAC: 'https://en.wikipedia.org/wiki/Motorola_MicroTAC', StarTAC: 'https://en.wikipedia.org/wiki/Motorola_StarTAC' } },
   { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
-  { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
+  { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.', links: { 'DeVry University': 'https://www.devry.edu/' } },
   { when: '2007', text: 'Left to be production editor at DeVry University Press.' },
   { when: '2009', text: 'Returned to ICJIA as a web developer, responsible for more than 15 state websites and for making them accessible.' }
 ]
@@ -247,7 +247,7 @@ function parts(t: { text: string, links?: Record<string, string> }) {
         <p>I like things that show you how they work, and I build mine that way:</p>
         <ul>
           <li>The <NuxtLink to="/work/accessibility-audit">document checker</NuxtLink> lists every problem behind the grade it gives, and publishes its own bugs.</li>
-          <li>The casino games show the math behind the odds. The slot machines tell you how often each symbol comes up.</li>
+          <li>The casino games show the math behind the odds. For example, the slot machines tell you how often each symbol comes up.</li>
           <li><NuxtLink to="/work/fugloy">Fugløy</NuxtLink> takes a TRS-80 program apart and explains every line.</li>
           <li><NuxtLink to="/work/frotzlens">frotzlens</NuxtLink> opens a finished text adventure and shows the code inside.</li>
         </ul>
