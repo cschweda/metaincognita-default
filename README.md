@@ -11,7 +11,7 @@
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
 accessibility tools I built, nineteen case studies, and everything else I make and share,
-forty free, open-source projects in all.
+forty-one free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
@@ -32,7 +32,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
 | **Interactive Fiction** | 1 suite, frotz, Inc.: browser tools for Infocom-style text adventures | `metaincognita.com/#interactive-fiction` |
-| **Retro Games, Tools and Simulations** | 5 projects, one in development | `metaincognita.com/#retro-games-tools-and-simulations` |
+| **Retro Games, Tools and Simulations** | 6 projects, two in development | `metaincognita.com/#retro-games-tools-and-simulations` |
 
 `metaincognita.com/#projects` is the top of the home page. The Workshop's two
 groups can be linked too: `metaincognita.com/#workshop-work` for the six finished ICJIA tools and
@@ -136,7 +136,7 @@ nothing else is needed.
 
 A project whose site is not up yet carries `notLive: true`: its card prints the domain
 with "not live yet" and links only the source, and the structured data and `/llms.txt`
-point at the repo instead. Omsett and KV103 carry it. Drop the flag the day the
+point at the repo instead. Omsett, KV103 and Mother Gopher carry it. Drop the flag the day the
 site goes live.
 
 The Workshop's cards lead with each app's own og:image, copied into
@@ -213,6 +213,7 @@ suite list, not the floor.
 | PulpFrame | `pulpframe.com` | [source](https://github.com/cschweda/pulpframe) | A comic book library and reader in the browser: CBZ, CBR, CB7 and PDF, page by page with zoom as close as you like, and your files never leave your computer. |
 | railjoiner | `railjoiner.com` | [source](https://github.com/cschweda/railjoiner) | A free, open-source planner for N-scale model railroad layouts, in the browser: lay track, check the benchwork, shape the terrain, get a shopping list with real part numbers, then run trains on it. |
 | KV103 | `kv103.com` (not live yet) | [source](https://github.com/cschweda/kv103) | A 1980s small-town classic rock radio station simulator: turntables, cart machines, the program log and transmitter readings, and an aircheck tape of your shift at the end. **In development**; its card sits under an "In development" label. |
+| Mother Gopher | `mothergopher.com` (not live yet) | [source](https://github.com/cschweda/mothergopher) | A Gopher (RFC 1436) server written from scratch, and Gopherpup, its clients for the browser and the terminal. The design, the mockups and a teaser page are done; nothing runs yet. **In development**; its card sits under an "In development" label. |
 
 ## Design
 

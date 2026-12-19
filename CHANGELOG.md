@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: Mother Gopher, in development
+- **Mother Gopher joins Retro Games, Tools and Simulations, in development.** A Gopher
+  (RFC 1436) server written from scratch, with Gopherpup, its clients for the browser and
+  the terminal (`mothergopher.com`, not live yet; source at
+  `github.com/cschweda/mothergopher`). Its card leads with its og:image and sits beside
+  KV103 in the section's "In development" row. The catalog has forty-one projects.
+
 ### Changed: the site is now a portfolio
 - **The home page opens on "Built out of curiosity. Given away."**, under Christopher
   Schweda's name, with the totals for the whole page beside it: 38 projects in 7
