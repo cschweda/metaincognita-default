@@ -81,9 +81,19 @@ describe('/about', () => {
     expect(links('.timeline')).toEqual([
       ['Altair 8800', 'https://en.wikipedia.org/wiki/Altair_8800'],
       ['TRS-80', 'https://en.wikipedia.org/wiki/TRS-80'],
+      ['KQ102', 'https://en.wikipedia.org/wiki/KRRY'],
+      ['WWQC', 'https://en.wikipedia.org/wiki/WQUB'],
+      ['Quincy University', 'https://www.quincy.edu/'],
+      ['WVKC', 'https://en.wikipedia.org/wiki/WVKC'],
+      ['Knox College', 'https://www.knox.edu/'],
+      ['Knox College', 'https://www.knox.edu/'],
+      ['Iowa State University', 'https://www.iastate.edu/'],
+      ['University of Michigan', 'https://umich.edu/'],
       ['MicroTAC', 'https://en.wikipedia.org/wiki/Motorola_MicroTAC'],
-      ['StarTAC', 'https://en.wikipedia.org/wiki/Motorola_StarTAC']
+      ['StarTAC', 'https://en.wikipedia.org/wiki/Motorola_StarTAC'],
+      ['DeVry University', 'https://www.devry.edu/']
     ])
+    expect(w.find('[aria-labelledby="off-h"]').text()).toContain('For example, the slot machines tell you how often each symbol comes up.')
     const dds = w.findAll('.timeline dd').map(d => d.text())
     expect(dds[0]).toBe('Started programming, on an Altair 8800 and a TRS-80.')
     expect(dds[2]).toBe('A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.')
