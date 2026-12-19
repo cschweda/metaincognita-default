@@ -67,9 +67,12 @@ describe('/about', () => {
       ['Nuxt', 'https://nuxt.com/'],
       ['Vue', 'https://vuejs.org/'],
       ['Astro', 'https://astro.build/'],
-      ['Strapi', 'https://strapi.io/']
+      ['Strapi', 'https://strapi.io/'],
+      ['Motorola StarTAC', 'https://en.wikipedia.org/wiki/Motorola_StarTAC']
     ])
     expect(links('[aria-labelledby="off-h"]')).toEqual([
+      ['Altair 8800', 'https://en.wikipedia.org/wiki/Altair_8800'],
+      ['TRS-80', 'https://en.wikipedia.org/wiki/TRS-80'],
       ['document checker', '/work/accessibility-audit'],
       ['Fugløy', '/work/fugloy'],
       ['frotzlens', '/work/frotzlens']
@@ -88,6 +91,8 @@ describe('/about', () => {
     expect(w.find('blockquote').text()).toBe('Okay, you’ve got a brand new phone with a bunch of nifty features. Now what?')
     const hrefs = w.findAll('#taught a').map(a => a.attributes('href'))
     expect(hrefs).toEqual([
+      'https://en.wikipedia.org/wiki/Motorola_MicroTAC',
+      'https://en.wikipedia.org/wiki/Motorola_StarTAC',
       '/startac',
       '/startac.pdf',
       'https://ilga.gov/Legislation/PublicActs/View/094-0896',

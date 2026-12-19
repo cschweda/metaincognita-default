@@ -63,7 +63,9 @@ const timeline = [
         </p>
         <p>
           <strong>Rudy Krolopp</strong> was Motorola’s director of industrial design. We worked
-          together on the documentation for the MicroTAC and the StarTAC. What I know about
+          together on the documentation for the
+          <a href="https://en.wikipedia.org/wiki/Motorola_MicroTAC">MicroTAC</a> and the
+          <a href="https://en.wikipedia.org/wiki/Motorola_StarTAC">StarTAC</a>. What I know about
           cell phones, and about writing for the people who use them, I learned from Rudy’s stories
           about designing for Motorola. His focus was always on the user.
         </p>
@@ -134,7 +136,7 @@ const timeline = [
           <li><strong>Accessibility.</strong> I check websites and documents against <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1 AA</a>, fix the websites, and explain what’s left in plain language.</li>
           <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly <a href="https://nuxt.com/">Nuxt</a>, <a href="https://vuejs.org/">Vue</a>, <a href="https://astro.build/">Astro</a> and <a href="https://strapi.io/">Strapi</a>.</li>
           <li><strong>Small, useful tools.</strong> Software that does one job, asks for no account and keeps your files private.</li>
-          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the Motorola StarTAC. I taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
+          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the <a href="https://en.wikipedia.org/wiki/Motorola_StarTAC">Motorola StarTAC</a>. I taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
         </ul>
       </div>
     </section>
@@ -194,7 +196,9 @@ const timeline = [
       <h2 id="off-h" class="col-span-12 lg:col-span-4 part-title">What ties it together</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>
-          Curiosity, mostly. I started programming at 12, on an Altair 8800 and a TRS-80, because
+          Curiosity, mostly. I started programming at 12, on an
+          <a href="https://en.wikipedia.org/wiki/Altair_8800">Altair 8800</a> and a
+          <a href="https://en.wikipedia.org/wiki/TRS-80">TRS-80</a>, because
           I wanted to know how the machines worked. I’ve been writing code ever since, for work
           and for myself, and I usually learn a new tool by building something real with it.
         </p>
