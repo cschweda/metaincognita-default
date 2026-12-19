@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all forty apps', () => {
-    expect(allItems).toHaveLength(40)
-    expect(zones.map(z => z.items.length)).toEqual([9, 14, 3, 4, 4, 1, 5])
+  it('carries all forty-one apps', () => {
+    expect(allItems).toHaveLength(41)
+    expect(zones.map(z => z.items.length)).toEqual([9, 14, 3, 4, 4, 1, 6])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -111,15 +111,16 @@ describe('catalog', () => {
       ['github.com/cschweda/a11yblick', 'In development'],
       ['omsett.com', 'In development'],
       ['tirunculus.com', 'In development'],
-      ['kv103.com', 'In development']
+      ['kv103.com', 'In development'],
+      ['mothergopher.com', 'In development']
     ])
   })
 
   // A site that is not up yet is never linked, so the card needs its repo to link.
-  // Omsett was live and was taken down (2026-12-18); KV103 has never been up.
+  // Omsett was live and was taken down (2026-12-18); KV103 and Mother Gopher have never been up.
   // The Fleet Audit is up, but behind a password: a visitor cannot open it either.
-  it('marks the Fleet Audit, Omsett and KV103 not open to visitors, with a repo', () => {
-    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['fleet.icjia.app', 'omsett.com', 'kv103.com'])
+  it('marks the Fleet Audit, Omsett, KV103 and Mother Gopher not open to visitors, with a repo', () => {
+    expect(allItems.filter(i => i.notLive).map(i => i.domain)).toEqual(['fleet.icjia.app', 'omsett.com', 'kv103.com', 'mothergopher.com'])
     for (const item of allItems.filter(i => i.notLive)) expect(item.repo, item.domain).toBeTruthy()
     // "yet" would be wrong for a site that was up
     expect(allItems.filter(i => i.notLiveNote).map(i => [i.domain, i.notLiveNote])).toEqual([['fleet.icjia.app', 'password protected'], ['omsett.com', 'offline for now']])
@@ -173,7 +174,7 @@ describe('catalog', () => {
     expect(zones[0]!.items.map(i => i.title)).toEqual([
       'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap', 'a11yblick'
     ])
-    expect(catalogItems).toHaveLength(31)
+    expect(catalogItems).toHaveLength(32)
     expect(catalogItems.some(i => zones[0]!.items.includes(i))).toBe(false)
   })
 

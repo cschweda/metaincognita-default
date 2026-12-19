@@ -7,4 +7,4 @@ export const SITE_TITLE = 'Christopher Schweda: web developer and writer'
  * Search snippets get cut short, at varying lengths; a test holds it to 160 characters.
  */
 export const SITE_DESCRIPTION
-  = 'Christopher Schweda builds accessible websites and small, useful tools. Accessibility work, case studies and 40 free, open-source projects.'
+  = 'Christopher Schweda builds accessible websites and small, useful tools. Accessibility work, case studies and 41 free, open-source projects.'
