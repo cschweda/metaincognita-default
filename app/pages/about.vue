@@ -21,13 +21,24 @@ const selected = [
   { title: 'Fugløy', to: '/work/fugloy', text: 'A workbench for taking apart programs for the TRS-80, the machine I learned on.' }
 ]
 
-const timeline: { when: string, text: string, links?: Record<string, string> }[] = [
+interface Shot { src: string, alt: string, w: number, h: number, full?: boolean }
+
+// Photos and paper from KQ102, shown under its entry in the timeline.
+const kq102: Shot[] = [
+  { src: '/kq102/logo.jpg', alt: 'The KQ102 FM logo: blue letters on yellow, with red stripes.', w: 280, h: 75, full: true },
+  { src: '/kq102/studio-board.jpg', alt: 'The KQ102 studio: a control board with rotary knobs, and a turntable beside it.', w: 185, h: 185 },
+  { src: '/kq102/studio-rack.jpg', alt: 'A rack of broadcast equipment beside a wall of tape cartridges.', w: 181, h: 180 },
+  { src: '/kq102/studio-turntable.jpg', alt: 'A turntable and a microphone in front of the control board.', w: 184, h: 185 },
+  { src: '/kq102/rate-card.jpg', alt: 'A pink KQ102 FM rate card from Lewis and Clark Broadcasting in Canton, Missouri. It advertises a “Weekend Wipeout” of 125 thirty-second spots and has a map of the station’s coverage in Iowa, Missouri and Illinois.', w: 447, h: 288, full: true }
+]
+
+const timeline: { when: string, text: string, links?: Record<string, string>, shots?: Shot[], caption?: string }[] = [
   { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.', links: { 'Altair 8800': 'https://en.wikipedia.org/wiki/Altair_8800', 'TRS-80': 'https://en.wikipedia.org/wiki/TRS-80' } },
-  { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102, a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.' },
-  { when: 'School', text: 'A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.' },
+  { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102 (officially KQCA), a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.', links: { 'KQCA': 'https://en.wikipedia.org/wiki/KRRY', 'WWQC': 'https://en.wikipedia.org/wiki/WQUB', 'Quincy University': 'https://www.quincy.edu/', 'WVKC': 'https://en.wikipedia.org/wiki/WVKC', 'Knox College': 'https://www.knox.edu/' }, shots: kq102, caption: 'KQ102: the logo, the studio and a rate card.' },
+  { when: 'School', text: 'A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.', links: { 'Knox College': 'https://www.knox.edu/', 'Iowa State University': 'https://www.iastate.edu/', 'University of Michigan': 'https://umich.edu/' } },
   { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.', links: { MicroTAC: 'https://en.wikipedia.org/wiki/Motorola_MicroTAC', StarTAC: 'https://en.wikipedia.org/wiki/Motorola_StarTAC' } },
   { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
-  { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
+  { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.', links: { 'DeVry University': 'https://www.devry.edu/' } },
   { when: '2007', text: 'Left to be production editor at DeVry University Press.' },
   { when: '2009', text: 'Returned to ICJIA as a web developer, responsible for more than 15 state websites and for making them accessible.' }
 ]
@@ -175,7 +186,14 @@ function parts(t: { text: string, links?: Record<string, string> }) {
       <dl class="col-span-12 lg:col-start-6 lg:col-span-7 rows timeline">
         <div v-for="t in timeline" :key="t.when">
           <dt>{{ t.when }}</dt>
-          <dd><template v-for="(p, i) in parts(t)" :key="i"><a v-if="p.href" :href="p.href">{{ p.text }}</a><template v-else>{{ p.text }}</template></template></dd>
+          <dd><template v-for="(p, i) in parts(t)" :key="i"><a v-if="p.href" :href="p.href">{{ p.text }}</a><template v-else>{{ p.text }}</template></template>
+            <figure v-if="t.shots" class="shots">
+              <div>
+                <img v-for="s in t.shots" :key="s.src" :class="{ full: s.full }" :src="s.src" :alt="s.alt" :width="s.w" :height="s.h" loading="lazy" decoding="async">
+              </div>
+              <figcaption v-if="t.caption">{{ t.caption }}</figcaption>
+            </figure>
+          </dd>
         </div>
       </dl>
     </section>
@@ -229,7 +247,7 @@ function parts(t: { text: string, links?: Record<string, string> }) {
         <p>I like things that show you how they work, and I build mine that way:</p>
         <ul>
           <li>The <NuxtLink to="/work/accessibility-audit">document checker</NuxtLink> lists every problem behind the grade it gives, and publishes its own bugs.</li>
-          <li>The casino games show the math behind the odds. The slot machines tell you how often each symbol comes up.</li>
+          <li>The casino games show the math behind the odds. For example, the slot machines tell you how often each symbol comes up.</li>
           <li><NuxtLink to="/work/fugloy">Fugløy</NuxtLink> takes a TRS-80 program apart and explains every line.</li>
           <li><NuxtLink to="/work/frotzlens">frotzlens</NuxtLink> opens a finished text adventure and shows the code inside.</li>
         </ul>
@@ -272,6 +290,14 @@ function parts(t: { text: string, links?: Record<string, string> }) {
 .timeline dd { margin: 0; }
 .timeline dd a { color: var(--color-paper); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-signal); }
 .timeline dd a:hover { text-decoration-thickness: 2px; }
+/* small scans, shown at their own size and never enlarged */
+.shots { margin: 18px 0 0; }
+.shots > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.shots img { display: block; width: 100%; max-width: 185px; height: auto; border: 1px solid var(--color-rule); }
+/* the logo and the rate card each take a row of their own */
+.shots img.full { grid-column: 1 / -1; width: auto; max-width: 100%; }
+@media (min-width: 640px) { .shots > div { grid-template-columns: repeat(3, minmax(0, 185px)); } }
+.shots figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--color-mute); }
 
 .on { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-size: 18px; }
 .on a { padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
