@@ -86,6 +86,7 @@ describe('/about', () => {
     ])
     const dds = w.findAll('.timeline dd').map(d => d.text())
     expect(dds[0]).toBe('Started programming, on an Altair 8800 and a TRS-80.')
+    expect(dds[2]).toBe('A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.')
     expect(dds[3]).toContain('Motorola’s MicroTAC and StarTAC phones.')
   })
 

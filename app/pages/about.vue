@@ -24,7 +24,7 @@ const selected = [
 const timeline: { when: string, text: string, links?: Record<string, string> }[] = [
   { when: 'Age 12', text: 'Started programming, on an Altair 8800 and a TRS-80.', links: { 'Altair 8800': 'https://en.wikipedia.org/wiki/Altair_8800', 'TRS-80': 'https://en.wikipedia.org/wiki/TRS-80' } },
   { when: 'The 1980s', text: 'Played 45s as a DJ at KQ102, a classic rock station in Canton, Missouri. I also worked at two college stations: WWQC at Quincy College (now Quincy University) and WVKC at Knox College. A radio station simulator is one of my projects in the works.' },
-  { when: 'School', text: 'Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.' },
+  { when: 'School', text: 'A BA in English from Knox College, an MA in English from Iowa State University, and an MFA in fiction from the University of Michigan.' },
   { when: '1996', text: 'Lead technical writer at Clift Communications in Chicago, where I wrote user documentation for Motorola’s MicroTAC and StarTAC phones.', links: { MicroTAC: 'https://en.wikipedia.org/wiki/Motorola_MicroTAC', StarTAC: 'https://en.wikipedia.org/wiki/Motorola_StarTAC' } },
   { when: '1997', text: 'Joined the Illinois Criminal Justice Information Authority (ICJIA) as a technical writer and editor in its Information Systems Unit. Later became its web developer.' },
   { when: '2006', text: 'Became acting associate director of the Information Systems Unit, where I’d started. A little over a year of running it taught me that I’d rather write code than manage people who do. I also started teaching at DeVry University, and kept at it until 2017.' },
