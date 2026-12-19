@@ -58,6 +58,18 @@ function parts(t: { text: string, links?: Record<string, string> }) {
   if (rest) out.push({ text: rest })
   return out
 }
+
+// The scans are small. Selecting one opens it at twice its size, in a dialog.
+const viewer = ref<HTMLDialogElement | null>(null)
+const big = ref<Shot | null>(null)
+function enlarge(s: Shot) {
+  big.value = s
+  viewer.value?.showModal()
+}
+// A click on the backdrop lands on the dialog itself; a click on the picture does not.
+function onViewerClick(e: MouseEvent) {
+  if (e.target === viewer.value) viewer.value?.close()
+}
 </script>
 
 <template>
@@ -91,8 +103,8 @@ function parts(t: { text: string, links?: Record<string, string> }) {
         <p>
           <strong>Rudy Krolopp</strong> was Motorola’s director of industrial design. We worked
           together on the documentation for the
-          <a href="https://en.wikipedia.org/wiki/Motorola_MicroTAC">MicroTAC</a> and the
-          <a href="https://en.wikipedia.org/wiki/Motorola_StarTAC">StarTAC</a>. What I know about
+          <ExtLink href="https://en.wikipedia.org/wiki/Motorola_MicroTAC">MicroTAC</ExtLink> and the
+          <ExtLink href="https://en.wikipedia.org/wiki/Motorola_StarTAC">StarTAC</ExtLink>. What I know about
           cell phones, and about writing for the people who use them, I learned from Rudy’s stories
           about designing for Motorola. His focus was always on the user.
         </p>
@@ -104,7 +116,7 @@ function parts(t: { text: string, links?: Record<string, string> }) {
         <p>
           Susan loved it. Rudy loved it. That one sentence set the tone for the entire manual.
           <NuxtLink to="/startac">See its opening pages</NuxtLink>,
-          or read <a href="/startac.pdf">the whole manual (PDF, 96 pages, 3.6 MB)</a>.
+          or read <ExtLink href="/startac.pdf">the whole manual (PDF, 96 pages, 3.6 MB)</ExtLink>.
         </p>
         <p>
           This was when a phone still came with a printed manual in the box. Ours was spiral-bound,
@@ -120,19 +132,19 @@ function parts(t: { text: string, links?: Record<string, string> }) {
           Communications System (ALECS). I also traveled with colleagues to police departments
           across the state, to teach officers how to use them.
           Both are named in state law, in the
-          <a href="https://ilga.gov/Legislation/PublicActs/View/094-0896">Illinois Public Safety Agency Network Act</a>.
+          <ExtLink href="https://ilga.gov/Legislation/PublicActs/View/094-0896">Illinois Public Safety Agency Network Act</ExtLink>.
         </p>
         <p>
           Then <strong>Candice Kane</strong>, who ran the agency, asked if I wanted to be its web
           developer. I knew nothing about web design. Literally nothing. Candice figured I was smart
           enough to learn quickly. She sent me to work with <strong>J. David Coldren</strong>, a former head of the
           Authority, at his new office at the University of Illinois at Chicago. I went there every
-          day for two years. He taught me <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a>,
-          <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a>,
-          <a href="https://www.adobe.com/products/coldfusion-family.html">ColdFusion</a> and
-          <a href="https://www.php.net/">PHP</a>. The Authority
+          day for two years. He taught me <ExtLink href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</ExtLink>, <ExtLink href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</ExtLink>,
+          <ExtLink href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</ExtLink>,
+          <ExtLink href="https://www.adobe.com/products/coldfusion-family.html">ColdFusion</ExtLink> and
+          <ExtLink href="https://www.php.net/">PHP</ExtLink>. The Authority
           had a tiny site then, all text. Together we built its first full website,
-          <a href="https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/">launched in 1998</a>.
+          <ExtLink href="https://web.archive.org/web/19981202015002/http://oicj.acsp.uic.edu/icjiadev/">launched in 1998</ExtLink>.
         </p>
         <p>
           We launched it twice. The first time was in August 1998, at the Illinois State Fair in
@@ -149,7 +161,7 @@ function parts(t: { text: string, links?: Record<string, string> }) {
         </p>
         <p>
           Today I look after more than 15 state websites. I build them, keep them up to date, and
-          keep them accessible under <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a>. I still write the documentation. And I still work
+          keep them accessible under <ExtLink href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</ExtLink>. I still write the documentation. And I still work
           the way those people taught me: write for the reader, keep the user in mind, and
           learn the next thing by building something with it.
         </p>
@@ -160,10 +172,10 @@ function parts(t: { text: string, links?: Record<string, string> }) {
       <h2 id="help-h" class="col-span-12 lg:col-span-4 part-title">What I can help with</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <ul>
-          <li><strong>Accessibility.</strong> I check websites and documents against <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1 AA</a>, fix the websites, and explain what’s left in plain language.</li>
-          <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly <a href="https://nuxt.com/">Nuxt</a>, <a href="https://vuejs.org/">Vue</a>, <a href="https://astro.build/">Astro</a> and <a href="https://strapi.io/">Strapi</a>.</li>
+          <li><strong>Accessibility.</strong> I check websites and documents against <ExtLink href="https://www.w3.org/TR/WCAG21/">WCAG 2.1 AA</ExtLink>, fix the websites, and explain what’s left in plain language.</li>
+          <li><strong>Web development.</strong> New sites, and old ones that need to move to something current. Mostly <ExtLink href="https://nuxt.com/">Nuxt</ExtLink>, <ExtLink href="https://vuejs.org/">Vue</ExtLink>, <ExtLink href="https://astro.build/">Astro</ExtLink> and <ExtLink href="https://strapi.io/">Strapi</ExtLink>.</li>
           <li><strong>Small, useful tools.</strong> Software that does one job, asks for no account and keeps your files private.</li>
-          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the <a href="https://en.wikipedia.org/wiki/Motorola_StarTAC">Motorola StarTAC</a>. I taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
+          <li><strong>Writing and teaching.</strong> Documentation, editing and training. I wrote user documentation for the <ExtLink href="https://en.wikipedia.org/wiki/Motorola_StarTAC">Motorola StarTAC</ExtLink>. I taught web development, technical writing and freshman composition at DeVry University for more than ten years.</li>
         </ul>
       </div>
     </section>
@@ -186,12 +198,15 @@ function parts(t: { text: string, links?: Record<string, string> }) {
       <dl class="col-span-12 lg:col-start-6 lg:col-span-7 rows timeline">
         <div v-for="t in timeline" :key="t.when">
           <dt>{{ t.when }}</dt>
-          <dd><template v-for="(p, i) in parts(t)" :key="i"><a v-if="p.href" :href="p.href">{{ p.text }}</a><template v-else>{{ p.text }}</template></template>
+          <dd><template v-for="(p, i) in parts(t)" :key="i"><ExtLink v-if="p.href" :href="p.href">{{ p.text }}</ExtLink><template v-else>{{ p.text }}</template></template>
             <figure v-if="t.shots" class="shots">
               <div>
-                <img v-for="s in t.shots" :key="s.src" :class="{ full: s.full }" :src="s.src" :alt="s.alt" :width="s.w" :height="s.h" loading="lazy" decoding="async">
+                <button v-for="s in t.shots" :key="s.src" type="button" class="shot" :class="{ full: s.full }" @click="enlarge(s)">
+                  <img :src="s.src" :alt="s.alt" :width="s.w" :height="s.h" loading="lazy" decoding="async">
+                  <span class="sr-only"> Show it larger.</span>
+                </button>
               </div>
-              <figcaption v-if="t.caption">{{ t.caption }}</figcaption>
+              <figcaption v-if="t.caption">{{ t.caption }} Select a picture to see it larger.</figcaption>
             </figure>
           </dd>
         </div>
@@ -202,24 +217,24 @@ function parts(t: { text: string, links?: Record<string, string> }) {
       <h2 id="years-h" class="col-span-12 lg:col-span-4 part-title">More than twenty-five years of web development</h2>
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>
-          I started with <a href="https://www.adobe.com/products/coldfusion-family.html">ColdFusion</a>. The site we launched in 1998 ran on a content management system
+          I started with <ExtLink href="https://www.adobe.com/products/coldfusion-family.html">ColdFusion</ExtLink>. The site we launched in 1998 ran on a content management system
           that David Coldren and I wrote ourselves, front end and back. We wrote it in what was then Allaire
           ColdFusion, before Macromedia and then Adobe owned it. David was the visionary, and I was
           the coder. The content lived in a database,
-          <a href="https://www.microsoft.com/en-us/microsoft-365/access">Microsoft Access</a> at first and then
-          <a href="https://www.microsoft.com/en-us/sql-server">SQL Server</a>.
-          You could change the design without touching the content. It was <a href="https://wordpress.org/">WordPress</a> before WordPress, which
+          <ExtLink href="https://www.microsoft.com/en-us/microsoft-365/access">Microsoft Access</ExtLink> at first and then
+          <ExtLink href="https://www.microsoft.com/en-us/sql-server">SQL Server</ExtLink>.
+          You could change the design without touching the content. It was <ExtLink href="https://wordpress.org/">WordPress</ExtLink> before WordPress, which
           came out in 2003.
         </p>
         <p>
-          This was before <a href="https://github.com/">GitHub</a>. Agencies around the country called to ask how we did it, and we
+          This was before <ExtLink href="https://github.com/">GitHub</ExtLink>. Agencies around the country called to ask how we did it, and we
           always sent them the source code, on 3.5-inch floppies or USB keys. We did warn them that
           it only ran on ColdFusion. We kept upgrading it, and used it for many years. The Authority
-          uses <a href="https://strapi.io/">Strapi</a> now.
+          uses <ExtLink href="https://strapi.io/">Strapi</ExtLink> now.
         </p>
         <p>
-          After ColdFusion came <a href="https://jquery.com/">jQuery</a>, then <a href="https://vuejs.org/">Vue</a> and
-          <a href="https://nuxt.com/">Nuxt</a>, and now <a href="https://astro.build/">Astro</a>. I learned them by using them on working government websites.
+          After ColdFusion came <ExtLink href="https://jquery.com/">jQuery</ExtLink>, then <ExtLink href="https://vuejs.org/">Vue</ExtLink> and
+          <ExtLink href="https://nuxt.com/">Nuxt</ExtLink>, and now <ExtLink href="https://astro.build/">Astro</ExtLink>. I learned them by using them on working government websites.
         </p>
         <p>Moving old sites forward has taught me more than any one framework. The tools get replaced every few years. The content, the addresses and the people who rely on them stay, so that’s what I build around.</p>
         <p>Every case study here has a section called “Under the hood,” for anyone who’d like to see how the work was done.</p>
@@ -231,8 +246,8 @@ function parts(t: { text: string, links?: Record<string, string> }) {
       <div class="col-span-12 lg:col-start-6 lg:col-span-7 copy">
         <p>
           Curiosity, mostly. I started programming at 12, on an
-          <a href="https://en.wikipedia.org/wiki/Altair_8800">Altair 8800</a> and a
-          <a href="https://en.wikipedia.org/wiki/TRS-80">TRS-80</a>, because
+          <ExtLink href="https://en.wikipedia.org/wiki/Altair_8800">Altair 8800</ExtLink> and a
+          <ExtLink href="https://en.wikipedia.org/wiki/TRS-80">TRS-80</ExtLink>, because
           I wanted to know how the machines worked. I’ve been writing code ever since, for work
           and for myself, and I usually learn a new tool by building something real with it.
         </p>
@@ -260,13 +275,19 @@ function parts(t: { text: string, links?: Record<string, string> }) {
         <p>Have a project, a question or a TRS-80 story? Write to me.</p>
         <ul class="see contact">
           <li v-if="SITE.email"><a :href="`mailto:${SITE.email}`">{{ SITE.email }}</a></li>
-          <li><a :href="SITE.linkedin">LinkedIn</a></li>
-          <li><a :href="SITE.github">GitHub</a>, for my own code</li>
-          <li><a :href="SITE.githubWork">ICJIA on GitHub</a>, for the code I wrote at work</li>
+          <li><ExtLink :href="SITE.linkedin">LinkedIn</ExtLink></li>
+          <li><ExtLink :href="SITE.github">GitHub</ExtLink>, for my own code</li>
+          <li><ExtLink :href="SITE.githubWork">ICJIA on GitHub</ExtLink>, for the code I wrote at work</li>
         </ul>
         <p><em>This is my own site. It doesn’t speak for ICJIA.</em></p>
       </div>
     </section>
+
+    <!-- A photo, shown at twice its size. A native dialog: Esc closes it, and focus goes back to the photo. -->
+    <dialog ref="viewer" class="viewer" aria-label="Larger picture" @click="onViewerClick" @close="big = null">
+      <img v-if="big" :src="big.src" :alt="big.alt" :width="big.w * 2" :height="big.h * 2" :style="{ width: `min(${big.w * 2}px, calc(92vw - 34px))` }">
+      <form method="dialog"><button class="viewer-close">Close</button></form>
+    </dialog>
   </main>
 </template>
 
@@ -290,14 +311,24 @@ function parts(t: { text: string, links?: Record<string, string> }) {
 .timeline dd { margin: 0; }
 .timeline dd a { color: var(--color-paper); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-signal); }
 .timeline dd a:hover { text-decoration-thickness: 2px; }
-/* small scans, shown at their own size and never enlarged */
+/* small scans, shown at their own size; each is a button that opens it at twice the size */
 .shots { margin: 18px 0 0; }
 .shots > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.shots img { display: block; width: 100%; max-width: 185px; height: auto; border: 1px solid var(--color-rule); }
+.shot { display: block; width: 100%; max-width: 185px; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--color-rule); }
+.shot:hover img { border-color: var(--color-mute); }
 /* the logo and the rate card each take a row of their own */
-.shots img.full { grid-column: 1 / -1; width: auto; max-width: 100%; }
+.shot.full { grid-column: 1 / -1; justify-self: start; width: auto; max-width: 100%; }
+.shot.full img { width: auto; max-width: 100%; }
 @media (min-width: 640px) { .shots > div { grid-template-columns: repeat(3, minmax(0, 185px)); } }
 .shots figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--color-mute); }
+
+.viewer { width: fit-content; max-width: min(92vw, 960px); max-height: 92vh; margin: auto; padding: 16px; overflow: auto; color: var(--color-paper); background: var(--color-plate); border: 1px solid var(--color-rule); }
+.viewer::backdrop { background: rgb(0 0 0 / 0.8); }
+.viewer img { display: block; max-width: none; height: auto; }
+.viewer form { margin-top: 12px; text-align: right; }
+.viewer-close { min-height: 44px; padding: 8px 18px; font-weight: 700; color: var(--color-paper); background: none; border: 1px solid var(--color-mute); cursor: pointer; }
+.viewer-close:hover { border-color: var(--color-paper); }
 
 .on { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 20px; font-size: 18px; }
 .on a { padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
