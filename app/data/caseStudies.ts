@@ -279,30 +279,36 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'a11yblick',
     title: 'Two engines, one honest score',
-    description: 'How Christopher Schweda is designing a11yblick, a free, self-hosted accessibility monitor for one website or many, built on two open-source engines, Alfa and axe-core. In development.',
+    description: 'How Christopher Schweda built a11yblick, a free, self-hosted accessibility monitor for one website or many, on two open-source engines, Alfa and axe-core. Pre-release.',
     summary: 'A free, self-hosted accessibility monitor that reconciles two open-source engines into one score.',
-    tags: ['Accessibility', 'in development'],
+    tags: ['Accessibility', 'pre-release'],
     group: 'work',
     project: 'a11yblick',
     role: 'Designer and developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2026-12',
-    updated: '2026-12-18',
-    figuresAsOf: '2026-12-18',
+    updated: '2026-12-20',
+    figuresAsOf: '2026-12-20',
     stack: 'Nuxt 4, TypeScript, SQLite, Playwright, Alfa, axe-core, Docker Compose',
-    // No `live`: a11yblick.com is registered, and nothing is served there yet.
+    live: 'https://a11yblick.com',
     source: 'https://github.com/cschweda/a11yblick',
     see: [
+      { label: 'See the running summary', href: 'https://app.a11yblick.com/summary' },
+      { label: 'See sample reports', href: 'https://a11yblick.com' },
       { label: 'Read the design', href: 'https://github.com/cschweda/a11yblick/blob/main/docs/design.md' },
       { label: 'Follow the code', href: 'https://github.com/cschweda/a11yblick' }
     ],
-    // Nothing runs yet, so there is no screenshot: this is the project's own social card.
+    // Both pictures are of the running instance, app.a11yblick.com, on December 20, 2026:
+    // its public summary and its "Can I trust this?" page, which need no sign-in.
     image: {
       src: '/work/a11yblick.webp',
-      width: 1200,
-      height: 630,
-      alt: 'The a11yblick title card. Under the line Open-source accessibility monitoring for one site or many, the name a11yblick is set in large type. Below it: Everything you expect from a commercial accessibility monitor. Free, on your own server. Three notes run along the bottom: two engines, Alfa and axe-core; one honest score, WCAG 2.1 A and AA only; 10 pages to 2,000 and more, MIT licensed and self-hosted.'
-    }
+      width: 1100,
+      height: 1328,
+      alt: 'The public summary of the running a11yblick, headed How accessible are our websites? A box beside the heading counts 6 websites checked and 163 pages tested in the latest scores, with the most recent check on December 20, 2026. Below, two sites each show an Automated WCAG 2.1 AA score of 100.0, out of 100, no automated failure found. DVFR has 49 pages tested, checked once, so its change over time reads First measurement. i2i has 36 pages tested, checked 3 times, and reads No change.'
+    },
+    more: [
+      { src: '/work/a11yblick-engines.webp', width: 1100, height: 387, alt: 'A table from the running app, headed How a11yblick reconciles them: element by element, before anything is counted. Its columns are Alfa says, axe-core says and Result. Where both failed, the result is Failed, both engines agree. Where one failed and the other passed, had no rule or could not tell, the result is Failed, labelled with the engine that found it. Where one could not tell and the other did not fail, the result is Needs review, not in the score. Where both passed, Passed.' }
+    ]
   },
   {
     slug: 'vogeltronics',

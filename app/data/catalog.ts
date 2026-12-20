@@ -137,14 +137,14 @@ export interface Zone {
 export const zones: Zone[] = [
   {
     // First: the work an employer should meet first.
-    // The lead card runs the whole row; the other seven run two to a row, and the one in development sits last.
+    // The lead card runs the whole row; the other eight run two to a row.
     id: 'accessibility',
     sign: 'Accessibility',
     nav: 'Accessibility',
     color: '#5aa67d',
     title: 'Accessibility tools, built to be checked.',
     titleAccent: 'Accessibility tools',
-    sub: 'Eight tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source. A ninth is in development.',
+    sub: 'Nine tools I built at ICJIA to find accessibility problems in websites and documents, and to explain them to the people who have to fix them. Free and open source.',
     unit: 'tool',
     items: [
       {
@@ -293,14 +293,13 @@ export const zones: Zone[] = [
         origin: 'work'
       },
       {
-        // In development, for work: the design is written and public, and nothing runs
-        // yet. a11yblick.com is registered and not up, so until it has a landing page the
-        // card's address is the GitHub repository. Swap in a11yblick.com when it is up, and
-        // drop `status` when it ships. Its own design says how to name the engines: Alfa "developed by
-        // Siteimprove" is a fact; "open-source Siteimprove" is not to be said.
+        // Written for ICJIA. Pre-release: everything planned for version 1 is built and
+        // running on a first server, and 1.0 is not tagged yet. a11yblick.com is its
+        // landing page, with sample reports. Its own design says how to name the engines:
+        // Alfa "developed by Siteimprove" is a fact; "open-source Siteimprove" is not to be said.
         title: 'a11yblick',
-        description: 'Accessibility monitoring for one website or many, free and on your own server. It will crawl each site on a schedule, check every page with two open-source engines, Alfa and axe-core, and report one score for WCAG 2.1 A and AA. The design is written and public; nothing runs yet.',
-        domain: 'github.com/cschweda/a11yblick',
+        description: 'Accessibility monitoring for one website or many, free and on your own server. It crawls each site on a schedule, checks every page with two open-source engines, Alfa and axe-core, and reports one score for WCAG 2.1 A and AA. Pre-release: version 1.0 is not tagged yet.',
+        domain: 'a11yblick.com',
         caseStudy: 'a11yblick',
         repo: 'https://github.com/cschweda/a11yblick',
         icon: 'radar',
@@ -310,8 +309,7 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/a11yblick.webp',
         category: 'UtilitiesApplication',
-        origin: 'work',
-        status: 'In development'
+        origin: 'work'
       }
     ]
   },

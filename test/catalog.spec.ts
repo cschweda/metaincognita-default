@@ -108,7 +108,6 @@ describe('catalog', () => {
       if (item.status) expect(Boolean(item.shot), item.domain).toBe(true)
     }
     expect(allItems.filter(i => i.status).map(i => [i.domain, i.status])).toEqual([
-      ['github.com/cschweda/a11yblick', 'In development'],
       ['omsett.com', 'In development'],
       ['tirunculus.com', 'In development'],
       ['kv103.com', 'In development'],
