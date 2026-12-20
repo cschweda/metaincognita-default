@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { caseStudies } from '~/data/caseStudies'
 
-// Four to follow the accessibility tools: a11yblick, the accessibility monitor now in
-// development, then a long-running work site, then the two personal ones. The other
+// Four to follow the accessibility tools: a11yblick, the accessibility monitor, now
+// running, then a long-running work site, then the two personal ones. The other
 // accessibility case studies are linked from their own cards.
 const SLUGS = ['a11yblick', 'adult-redeploy', 'w1913', 'vogeltronics']
 const studies = SLUGS.map(slug => caseStudies.find(s => s.slug === slug)!)

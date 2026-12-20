@@ -11,10 +11,10 @@ const tools = zones.find(z => z.id === 'accessibility')!.items
 // The page to hand out: every accessibility tool, live ones first, from the same catalog
 // as the home page.
 describe('/accessibility', () => {
-  it('has one h1, then the live tools, the ones in development, and the case studies', async () => {
+  it('has one h1, then the live tools and the case studies', async () => {
     const w = await open()
     expect(w.findAll('h1').map(h => h.text())).toEqual(['Accessibility tools'])
-    expect(w.findAll('h2').map(h => h.text().replace(/\s+/g, ' '))).toEqual(['Live 8 tools', 'In development 1 tool', 'Case studies'])
+    expect(w.findAll('h2').map(h => h.text().replace(/\s+/g, ' '))).toEqual(['Live 9 tools', 'Case studies'])
     const levels = w.findAll('h1, h2, h3, h4').map(h => Number(h.element.tagName[1]))
     levels.forEach((l, i) => { if (i) expect(l - levels[i - 1]!).toBeLessThanOrEqual(1) })
   })
@@ -22,14 +22,14 @@ describe('/accessibility', () => {
   it('shows every tool once, each under the right heading', async () => {
     const w = await open()
     expect(w.findAll('#live .cab-title').map(t => t.text())).toEqual(tools.filter(i => !i.status).map(i => i.title))
-    expect(w.findAll('#in-development .cab-title').map(t => t.text())).toEqual(['a11yblick'])
+    expect(w.find('#in-development').exists()).toBe(false)
     expect(w.findAll('article.cab')).toHaveLength(tools.length)
     expect(w.findAll('.cab-title').every(t => t.element.tagName === 'H3')).toBe(true)
   })
 
   it('counts the tools from the catalog, and says they are free', async () => {
     const text = (await open()).find('.lede').text().replace(/\s+/g, ' ')
-    expect(text).toContain('8 are live, and 1 is in development.')
+    expect(text).toContain('All 9 are live, free and open source.')
     expect(text).toContain('free and open source')
     expect(text).toContain('Illinois Criminal Justice Information Authority (ICJIA)')
   })
@@ -40,7 +40,7 @@ describe('/accessibility', () => {
       '/work/accessibility-audit', '/work/accessibility-faqs', '/work/fleet-audit', '/work/voicecap', '/work/a11yblick'
     ])
     expect(w.find('#case-studies a[href^="mailto:"]').exists()).toBe(true)
-    expect(w.findAll('.jump a').map(a => a.attributes('href'))).toEqual(['#live', '#in-development', '#case-studies'])
+    expect(w.findAll('.jump a').map(a => a.attributes('href'))).toEqual(['#live', '#case-studies'])
   })
 
   it('is prerendered by name, and listed in llms.txt', () => {

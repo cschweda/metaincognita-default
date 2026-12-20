@@ -109,8 +109,8 @@ describe('index page', () => {
 
   it('draws no rule in a zone with nothing in development', async () => {
     const w = await mountSuspended(IndexPage)
-    expect(w.findAll('.bench')).toHaveLength(3)
-    expect(w.find('#accessibility .bench .cab-title').text()).toBe('a11yblick')
+    expect(w.findAll('.bench')).toHaveLength(2)
+    expect(w.find('#accessibility .bench').exists()).toBe(false)
     expect(w.find('#casino-table-games .bench').exists()).toBe(false)
   })
 
