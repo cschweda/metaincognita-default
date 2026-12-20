@@ -3,7 +3,7 @@ import { zones } from '~/data/catalog'
 import { caseStudies } from '~/data/caseStudies'
 import { SITE } from '~/data/site'
 
-// One page to hand to people: every accessibility tool, the ones in use and the ones
+// One page to hand to people: every accessibility tool, the ones in use and any
 // still being built. It reads the same catalog as the home page's Accessibility
 // section, so a tool added there appears here, and the counts are never typed in.
 const zone = zones.find(z => z.id === 'accessibility')!
@@ -20,7 +20,7 @@ const span = (s: string) => s === 'showcase' ? 'col-span-12' : 'col-span-12 md:c
 usePageMeta({
   path: '/accessibility',
   title: 'Accessibility tools | Christopher Schweda',
-  description: 'Free, open-source accessibility tools by Christopher Schweda, built at the Illinois Criminal Justice Information Authority: the ones in use today and the ones in development.'
+  description: 'Free, open-source accessibility tools by Christopher Schweda, built at the Illinois Criminal Justice Information Authority, with the case studies behind them.'
 })
 </script>
 
@@ -35,12 +35,17 @@ usePageMeta({
           Information Authority (ICJIA).
         </p>
         <p>
-          {{ live.length }} are live, and {{ pending.length }} {{ pending.length === 1 ? 'is' : 'are' }}
-          in development. All of them are free and open source.
+          <template v-if="pending.length">
+            {{ live.length }} are live, and {{ pending.length }} {{ pending.length === 1 ? 'is' : 'are' }}
+            in development. All of them are free and open source.
+          </template>
+          <template v-else>
+            All {{ live.length }} are live, free and open source.
+          </template>
         </p>
         <p class="jump">
           <a href="#live">Live</a>
-          <a href="#in-development">In development</a>
+          <a v-if="pending.length" href="#in-development">In development</a>
           <a href="#case-studies">Case studies</a>
         </p>
       </div>

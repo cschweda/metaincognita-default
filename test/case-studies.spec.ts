@@ -146,7 +146,7 @@ describe('the catalog\'s case study links', () => {
       ['accessibility.icjia.app', 'accessibility-faqs'],
       ['fleet.icjia.app', 'fleet-audit'],
       ['voicecap.icjia.app', 'voicecap'],
-      ['github.com/cschweda/a11yblick', 'a11yblick'],
+      ['a11yblick.com', 'a11yblick'],
       ['drafter.dev', 'drafter'],
       ['metapeek.icjia.app', 'metapeek'],
       ['squish.icjia.app', 'squish'],
