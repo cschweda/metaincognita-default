@@ -10,7 +10,7 @@ describe('the page for an address that is not here', () => {
     await expect.poll(() => document.title).toBe('That page isn’t here. | Christopher Schweda')
     expect(w.find('header.site-header').exists()).toBe(true)
     expect(w.findAll('main').length).toBe(1)
-    expect(w.findAll('main a').map(a => a.attributes('href'))).toEqual(['/', '/work', '/#projects', '/about'])
+    expect(w.findAll('main a').map(a => a.attributes('href'))).toEqual(['/', '/case-studies', '/#projects', '/about'])
   })
 
   it('does not call another kind of error a missing page', async () => {

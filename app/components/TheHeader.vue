@@ -6,10 +6,10 @@ import { SITE } from '~/data/site'
 // site: it opens in a new tab and says so. From a small tablet up the links sit in a
 // row; below, behind a button.
 const LINKS = [
-  { to: '/work', label: 'Case studies' },
+  { to: '/case-studies', label: 'Case studies', under: '/work/' },
   { to: '/#projects', label: 'Projects' },
   { to: '/about', label: 'About' }
-]
+] as { to: string, label: string, under?: string }[]
 
 // Without JavaScript the button can do nothing, so a phone gets the links outright.
 useHead({
@@ -20,10 +20,14 @@ const route = useRoute()
 // a prerendered folder can be served with a trailing slash
 const path = computed(() => route.path.replace(/(.)\/$/, '$1'))
 
-/** `page` for the page itself, `true` for the section it belongs to. Projects is part of a page, so never. */
-function current(to: string) {
-  if (path.value === to) return 'page' as const
-  return path.value.startsWith(`${to}/`) ? 'true' as const : undefined
+/**
+ * `page` for the page itself, `true` for the section it belongs to. Projects is part of a
+ * page, so never. The case studies are listed at /case-studies but live under /work/, and
+ * /work itself is another page (the apps written for work), so that link names its folder.
+ */
+function current(l: { to: string, under?: string }) {
+  if (path.value === l.to) return 'page' as const
+  return path.value.startsWith(l.under ?? `${l.to}/`) ? 'true' as const : undefined
 }
 
 // The router does nothing for a link to the page it is already on.
@@ -70,7 +74,7 @@ onBeforeUnmount(() => {
         <ul>
           <li v-for="l in LINKS" :key="l.to">
             <NuxtLink v-slot="{ href, navigate }" :to="l.to" custom>
-              <a :href="href" :aria-current="current(l.to)" @click="navigate">{{ l.label }}</a>
+              <a :href="href" :aria-current="current(l)" @click="navigate">{{ l.label }}</a>
             </NuxtLink>
           </li>
           <li>
@@ -96,7 +100,7 @@ onBeforeUnmount(() => {
       <ul class="wrap">
         <li v-for="l in LINKS" :key="l.to">
           <NuxtLink v-slot="{ href, navigate }" :to="l.to" custom>
-            <a :href="href" :aria-current="current(l.to)" @click="(e) => { close(); navigate(e) }">{{ l.label }}</a>
+            <a :href="href" :aria-current="current(l)" @click="(e) => { close(); navigate(e) }">{{ l.label }}</a>
           </NuxtLink>
         </li>
         <li>

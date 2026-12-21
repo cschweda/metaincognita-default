@@ -13,7 +13,7 @@ export interface CaseStudy {
   project: string
   /**
    * The suite it belongs to, by name (`frotz, Inc.`). Studies of one family sit next to
-   * each other in the list, and /work sets them apart as a group of their own.
+   * each other in the list, and /case-studies sets them apart as a group of their own.
    */
   family?: string
   role: string

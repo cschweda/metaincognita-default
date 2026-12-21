@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: /work and /personal, two pages to hand out
+- **`/work` is every app written for work at ICJIA**: the nine accessibility tools, then
+  the Workshop's seven work tools under "Everyday tools", then the nine work case studies.
+- **`/personal` is everything else**: the Workshop's personal tools and the five sections
+  after it, then the ten personal case studies.
+- Both open on a headline with their own figures, number their sections, and end with a
+  link back to the home page. They read the home page's catalog, so nothing is typed twice.
+- **The list of case studies moved from `/work` to `/case-studies`.** Each study keeps its
+  address, `/work/<slug>`.
+
 ### Added: Mother Gopher, in development
 - **Mother Gopher joins Retro Games, Tools and Simulations, in development.** A Gopher
   (RFC 1436) server written from scratch, with Gopherpup, its clients for the browser and

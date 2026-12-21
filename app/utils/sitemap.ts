@@ -3,7 +3,7 @@ import { SITE } from '~/data/site'
 
 /** Every page of the site, as its canonical path: the same list nuxt.config.ts prerenders (a test checks). */
 export function sitePaths(): string[] {
-  return ['/', '/about', '/startac', '/accessibility', '/work', ...caseStudies.map(s => `/work/${s.slug}`)]
+  return ['/', '/about', '/startac', '/accessibility', '/work', '/personal', '/case-studies', ...caseStudies.map(s => `/work/${s.slug}`)]
 }
 
 /** sitemap.xml: one <url> per page, with the address each page gives as its canonical. */

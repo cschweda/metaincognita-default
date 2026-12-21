@@ -18,7 +18,9 @@ forty-one free, open-source projects in all.
 | Page | What it is |
 | --- | --- |
 | `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then four case studies |
-| `/work` | Nineteen case studies: nine made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
+| `/work` | Every app written for work at ICJIA on one page, to hand out: the accessibility tools, then the everyday tools, then their case studies, and a link back to the home page. It reads the same catalog as the home page (`origin: 'work'`) |
+| `/personal` | The same page for everything that is not work: the Workshop's personal tools and every section after it, then their case studies |
+| `/case-studies` | Nineteen case studies: nine made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
 | `/accessibility` | Every accessibility tool on one page, to hand out: the live ones, then any in development, then their case studies. It reads the same catalog as the home page's Accessibility section |
 | `/about` | Background, the people who taught me, and how to get in touch |
 
@@ -61,7 +63,7 @@ work (Omsett, v6blick and zoneblick).
   `app/data/catalog.ts`.
 - **A case study's tagline** is its `summary` in `app/data/caseStudies.ts`: one sentence,
   100 characters at most, that says what the thing is and the one thing that sets it
-  apart. It shows on `/work` and on the home page. A test holds the length.
+  apart. It shows on `/case-studies` and on the home page. A test holds the length.
   If an ICJIA address ever goes away, delete that study's `live` and the matching `see`
   link; the page is built to read well without them.
 - **Each study shows a live "Last commit" date.** The page asks GitHub's public API for the

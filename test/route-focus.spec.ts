@@ -26,7 +26,7 @@ describe('changing page', () => {
   })
 
   it('follows a link from page to page', async () => {
-    const w = await mountSuspended(App, { attachTo: document.body, route: '/work' })
+    const w = await mountSuspended(App, { attachTo: document.body, route: '/case-studies' })
     await useRouter().push('/about')
     await expect.poll(() => document.activeElement?.textContent).toBe('Christopher Schweda')
     expect(document.activeElement?.tagName).toBe('H1')
