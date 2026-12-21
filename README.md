@@ -79,17 +79,17 @@ work (Omsett, v6blick and zoneblick).
 | Tool | Live | Source | What it is |
 | --- | --- | --- | --- |
 | ICJIA Accessibility Audit | `audit.icjia.app` | [source](https://github.com/ICJIA/file-accessibility-audit) | An accessibility checker for PDF, Word, PowerPoint and Excel: a WCAG 2.1 AA score with fix-it guidance. |
-| ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
-| ICJIA Fleet Audit | `fleet.icjia.app` (password protected) | [source](https://github.com/ICJIA/icjia-fleet-audit) | Scores every document and every web page across ICJIA's websites for accessibility, as one report for auditors, remediators and lawyers. The report lists every file, so the site is behind a password; the source is open. |
-| voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
+| a11yblick | `a11yblick.com` | [source](https://github.com/cschweda/a11yblick) | Accessibility monitoring for one site or many, free and self-hosted: two open-source engines, Alfa and axe-core, reconciled into one WCAG 2.1 A/AA score. Pre-release: version 1.0 is not tagged yet. |
 | axecap | `npmjs.com/package/@icjia/axecap` | [source](https://github.com/ICJIA/axecap-mcp) | WCAG A, AA and AAA audits that run axe-core directly and compress the report into plain text a coding agent can act on. An MCP server and a CLI. |
 | contrastcap | `npmjs.com/package/@icjia/contrastcap` | [source](https://github.com/ICJIA/contrastcap-mcp) | WCAG contrast audits that settle axe-core's "needs review" items by sampling rendered pixels, with hex color fixes. An MCP server and a CLI. |
+| ICJIA Accessibility Portal | `accessibility.icjia.app` | [source](https://github.com/ICJIA/icjia-accessibility-portal) | A countdown to the WCAG 2.1 AA deadline for ADA Title II, with FAQs and guidance for Illinois state agencies. |
+| ICJIA Fleet Audit | `fleet.icjia.app` (password protected) | [source](https://github.com/ICJIA/icjia-fleet-audit) | Scores every document and every web page across ICJIA's websites for accessibility, as one report for auditors, remediators and lawyers. The report lists every file, so the site is behind a password; the source is open. |
 | lightcap | `npmjs.com/package/@icjia/lightcap` | [source](https://github.com/ICJIA/lightcap-mcp) | Lighthouse audits (performance, accessibility, best practices, SEO) compressed into plain text a coding agent can act on, with what changed since the last run. An MCP server and a CLI. |
 | viewcap | `npmjs.com/package/@icjia/viewcap` | [source](https://github.com/ICJIA/viewcap-mcp) | Screenshots and screencasts of web pages, sized and tiled for how Claude reads images. An MCP server and a CLI. |
-| a11yblick | `a11yblick.com` | [source](https://github.com/cschweda/a11yblick) | Accessibility monitoring for one site or many, free and self-hosted: two open-source engines, Alfa and axe-core, reconciled into one WCAG 2.1 A/AA score. Pre-release: version 1.0 is not tagged yet. |
+| voicecap | `voicecap.icjia.app` | [source](https://github.com/ICJIA/voicecap) | Has a real screen reader, NVDA, read each page of a website and saves every word it says as plain-text transcripts: the half of an accessibility review that code checkers can't do. |
 
 ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evidence` and
-`evidenceAsOf` in the catalog). The other eight run two to a row.
+`evidenceAsOf` in the catalog). The other eight run two to a row, in alphabetical order by name.
 
 ### The Workshop — tools
 
@@ -127,8 +127,8 @@ axecap, contrastcap, lightcap and viewcap have no site of their own, so their ca
 their npm pages. They carry a `runsOn` in the catalog, which makes the structured data
 call them installed software rather than web apps.
 
-The Workshop's finished tools run **in alphabetical order by name** (case and
-accents aside), and a test holds the catalog to it. **In-development tools always go at the bottom of The Workshop**, however many there
+Every section's finished cards run **in alphabetical order by name** (case and
+accents aside), after a showcase card if the section has one, and a test holds the catalog to it. In The Workshop each of the two groups is in that order. **In-development tools always go at the bottom of The Workshop**, however many there
 are: a finished tool is added above them, never below. A test holds the catalog to it.
 The page draws them as a group of their own, set apart from the live tools under a
 hairline rule labeled "In development". Any card with a `status` joins that group;
@@ -160,27 +160,27 @@ fine print says which real trademarks are not used.
 
 | Exhibit | Live | Source | What it is |
 | --- | --- | --- | --- |
+| Gridiron | `gridiron.vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-gridiron-i) | The 1977 LED football handheld, solo — one bright blip against five tacklers, four downs, a kick on fourth. Keyboard-first. |
 | VogelTronics: The Whole Story | `vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-history) | The magazine-style corporate history, era by era, 1961 to the 1983 crash. |
 | VogelVox | `vogelvox.vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-vogel-vox) | Votrax SC-01-class formant speech synthesis in TypeScript — type a phrase, hear 1980 arcade speech, export WAV. |
-| Gridiron | `gridiron.vogeltronics.com` | [source](https://github.com/cschweda/vogeltronics-gridiron-i) | The 1977 LED football handheld, solo — one bright blip against five tacklers, four downs, a kick on fourth. Keyboard-first. |
 
 ### Casino Table Games — simulations
 
 | Simulation | Live | Source | What it is |
 | --- | --- | --- | --- |
-| No-Limit Hold’em | `holdem.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-holdem) | Texas Hold’em vs. intelligent bots, with live equity, outs, pot odds and ranges. |
 | Blackjack Trainer | `blackjack.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-blackjack) | Basic-strategy coaching and Hi-Lo card counting on official-rulebook rules. |
 | Craps Simulator | `craps.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-craps) | Learn the line, the odds bets and where the edge hides. |
+| No-Limit Hold’em | `holdem.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-holdem) | Texas Hold’em vs. intelligent bots, with live equity, outs, pot odds and ranges. |
 | Roulette Trainer | `roulette.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-roulette) | A real forward-physics wheel, proven fair by simulation. |
 
 ### Casino Machines — simulations
 
 | Simulation | Live | Source | What it is |
 | --- | --- | --- | --- |
+| Flameout | `flameout.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-flameout) | A crash-game simulator: climb, cash out, then see why the house always wins. |
+| Pachinko Parlor | `pachinko.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-pachinko) | Ball-drop physics and payout pockets, with the odds laid bare. |
 | Slots Simulator | `slots.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-slots) | Reel strips, virtual-reel weights and exact house edge across eight archetypes. |
 | Video Poker Trainer | `videopoker.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-video-poker) | Optimal play, pay-table literacy and bankroll management. |
-| Pachinko Parlor | `pachinko.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-pachinko) | Ball-drop physics and payout pockets, with the odds laid bare. |
-| Flameout | `flameout.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-flameout) | A crash-game simulator: climb, cash out, then see why the house always wins. |
 
 ### Interactive Fiction — frotz, Inc.
 
@@ -306,7 +306,7 @@ netlify.toml           # security headers + CSP
 ## Adding a project
 
 Everything on the page is data-driven. Edit [`app/data/catalog.ts`](app/data/catalog.ts)
-and add an item to a zone's `items` array (in The Workshop, in alphabetical order):
+and add an item to a zone's `items` array, in alphabetical order by name (cards in development go last):
 
 ```ts
 {

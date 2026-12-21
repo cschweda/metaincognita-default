@@ -143,10 +143,10 @@ describe('the catalog\'s case study links', () => {
   it('are on exactly fourteen cards, and each names a real study', () => {
     expect(allItems.filter(i => i.caseStudy).map(i => [i.domain, i.caseStudy])).toEqual([
       ['audit.icjia.app', 'accessibility-audit'],
+      ['a11yblick.com', 'a11yblick'],
       ['accessibility.icjia.app', 'accessibility-faqs'],
       ['fleet.icjia.app', 'fleet-audit'],
       ['voicecap.icjia.app', 'voicecap'],
-      ['a11yblick.com', 'a11yblick'],
       ['drafter.dev', 'drafter'],
       ['metapeek.icjia.app', 'metapeek'],
       ['squish.icjia.app', 'squish'],
