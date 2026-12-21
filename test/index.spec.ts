@@ -62,7 +62,7 @@ describe('index page', () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#accessibility .cab')
     expect(cards).toHaveLength(9)
-    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap', 'a11yblick'])
+    expect(cards.map(c => c.find('.cab-title').text())).toEqual(['ICJIA Accessibility Audit', 'a11yblick', 'axecap', 'contrastcap', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'lightcap', 'viewcap', 'voicecap'])
     expect(cards[0]!.classes()).toContain('cab-showcase')
     expect(cards[0]!.find('.evidence').exists()).toBe(true)
     expect(cards.slice(1).every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
