@@ -266,7 +266,7 @@ app/
   app.config.ts        # Nuxt UI theme (green primary, neutral grays)
   assets/css/main.css  # design tokens, the 12-column grid, focus ring
   components/
-    TheHeader.vue      # wordmark, three links and GitHub; folds into a Menu button
+    TheHeader.vue      # wordmark, five links and GitHub; folds into a Menu button
     TheHero.vue        # the home page's opening: name, "Built out of curiosity. Given away.", the totals, introduction
     SelectedStudies.vue # four case studies on the home page
     SectionIndex.vue   # every section, numbered 01 to 07

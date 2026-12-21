@@ -7,8 +7,10 @@ const year = new Date().getFullYear()
 <template>
   <footer class="wrap foot">
     <div class="g12 top">
-      <p class="col-span-12 md:col-span-6 made">Made by <NuxtLink to="/about">{{ SITE.name }}</NuxtLink>, {{ SITE.role }}</p>
-      <div class="col-span-12 md:col-span-6 actions">
+      <p class="col-span-12 made">Made by <NuxtLink to="/about">{{ SITE.name }}</NuxtLink>, {{ SITE.role }}</p>
+      <div class="col-span-12 actions">
+        <NuxtLink class="gh" to="/work">Work apps</NuxtLink>
+        <NuxtLink class="gh" to="/personal">Personal projects</NuxtLink>
         <a v-if="SITE.email" class="gh" :href="`mailto:${SITE.email}`">{{ SITE.email }}</a>
         <a
           class="gh"
@@ -46,7 +48,7 @@ const year = new Date().getFullYear()
 .top {
   border-top: 1px solid var(--color-paper);
   padding-top: 20px;
-  row-gap: 16px;
+  row-gap: 0;
   align-items: center;
 }
 .made { font-size: 15px; font-weight: 700; }
@@ -60,9 +62,8 @@ const year = new Date().getFullYear()
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
+  gap: 0 28px;
 }
-@media (min-width: 768px) { .actions { justify-content: flex-end; } }
 .gh {
   display: inline-block;
   padding: 12px 0;

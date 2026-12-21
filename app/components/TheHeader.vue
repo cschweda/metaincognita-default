@@ -1,19 +1,23 @@
 <script setup lang="ts">
 import { SITE } from '~/data/site'
 
-// The top bar: the wordmark, three places on the site, and the code on GitHub. The
+// The top bar: the wordmark, five places on the site, and the code on GitHub. The
 // site's own links are root-relative, so they work from every page. GitHub leaves the
-// site: it opens in a new tab and says so. From a small tablet up the links sit in a
+// site: it opens in a new tab and says so. From a tablet up the links sit in a
 // row; below, behind a button.
+interface Link { to: string, label: string, under?: string | false }
+
 const LINKS = [
+  { to: '/work', label: 'Work', under: false },
+  { to: '/personal', label: 'Personal' },
   { to: '/case-studies', label: 'Case studies', under: '/work/' },
   { to: '/#projects', label: 'Projects' },
   { to: '/about', label: 'About' }
-] as { to: string, label: string, under?: string }[]
+] as Link[]
 
 // Without JavaScript the button can do nothing, so a phone gets the links outright.
 useHead({
-  noscript: [{ innerHTML: '<style>@media (max-width: 639px) { #site-menu { display: block !important } .menu-btn { display: none !important } .site-header { position: static !important } }</style>' }]
+  noscript: [{ innerHTML: '<style>@media (max-width: 767px) { #site-menu { display: block !important } .menu-btn { display: none !important } .site-header { position: static !important } }</style>' }]
 })
 
 const route = useRoute()
@@ -23,10 +27,12 @@ const path = computed(() => route.path.replace(/(.)\/$/, '$1'))
 /**
  * `page` for the page itself, `true` for the section it belongs to. Projects is part of a
  * page, so never. The case studies are listed at /case-studies but live under /work/, and
- * /work itself is another page (the apps written for work), so that link names its folder.
+ * /work itself is another page (the apps written for work): Case studies names that
+ * folder as its own, and Work has nothing under it.
  */
-function current(l: { to: string, under?: string }) {
+function current(l: Link) {
   if (path.value === l.to) return 'page' as const
+  if (l.under === false) return undefined
   return path.value.startsWith(l.under ?? `${l.to}/`) ? 'true' as const : undefined
 }
 
@@ -56,7 +62,7 @@ function onWide(e: MediaQueryListEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKey)
-  wide = window.matchMedia('(min-width: 640px)')
+  wide = window.matchMedia('(min-width: 768px)')
   wide.addEventListener('change', onWide)
 })
 onBeforeUnmount(() => {
@@ -186,7 +192,7 @@ nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px
 }
 .panel a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .row { display: block; }
   .menu-btn { display: none; }
   /* the row is showing; a menu left open must not linger under it */

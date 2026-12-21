@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   link back to the home page. They read the home page's catalog, so nothing is typed twice.
 - **The list of case studies moved from `/work` to `/case-studies`.** Each study keeps its
   address, `/work/<slug>`.
+- **Work and Personal are in the top bar and the footer**, on every page.
 
 ### Added: Mother Gopher, in development
 - **Mother Gopher joins Retro Games, Tools and Simulations, in development.** A Gopher
