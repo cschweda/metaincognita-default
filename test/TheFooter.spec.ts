@@ -24,6 +24,12 @@ describe('TheFooter', () => {
     expect(a.text()).toBe('someone@example.com')
   })
 
+  it('links the two pages to hand out', async () => {
+    const w = await mountSuspended(TheFooter)
+    expect(w.findAll('.actions a').slice(0, 2).map(a => [a.text(), a.attributes('href')]))
+      .toEqual([['Work apps', '/work'], ['Personal projects', '/personal']])
+  })
+
   it('keeps the plain statement that VogelTronics is invented', async () => {
     expect((await mountSuspended(TheFooter)).text()).toContain('original invention')
   })
