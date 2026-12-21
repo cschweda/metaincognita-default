@@ -4,7 +4,7 @@
 
     <p>a11yblick is a free one. It’s open source, and it runs on your own server, for one site or many.</p>
 
-    <p>Everything planned for version 1 is built, and it’s running. The first server, <a href="https://app.a11yblick.com" target="_blank" rel="noopener">app.a11yblick.com</a>, monitors six of ICJIA’s websites. On December 20, 2026, its latest scores covered 163 pages. Anyone can open its summary, below. The detail is for staff who sign in.</p>
+    <p>Everything planned for version 1 is built, and it’s running. The first server, <a href="https://app.a11yblick.com" target="_blank" rel="noopener">app.a11yblick.com</a>, monitors six of ICJIA’s websites. On December 21, 2026, its latest scores covered 4,408 pages. Anyone can open its summary, below. The detail is for staff who sign in.</p>
 
     <p>Version 1.0 isn’t tagged yet. The tests that decide that are at the end of this page. <a href="https://a11yblick.com" target="_blank" rel="noopener">a11yblick.com</a> has sample reports from a real scan.</p>
 
