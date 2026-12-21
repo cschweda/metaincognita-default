@@ -137,7 +137,8 @@ export interface Zone {
 export const zones: Zone[] = [
   {
     // First: the work an employer should meet first.
-    // The lead card runs the whole row; the other eight run two to a row.
+    // The lead card runs the whole row; the other eight run two to a row, A to Z by title
+    // (a test holds every section to that order).
     id: 'accessibility',
     sign: 'Accessibility',
     nav: 'Accessibility',
@@ -170,58 +171,22 @@ export const zones: Zone[] = [
         origin: 'work'
       },
       {
-        // The ICJIA Accessibility Portal: a countdown to the ADA Title II deadline,
-        // with FAQs and guidance for Illinois state agencies. Sits beside the Audit.
-        title: 'ICJIA Accessibility Portal',
-        description: 'Countdown to the ADA Title II accessibility deadline (April 26, 2027, extended from April 24, 2026), with resources, FAQs and guidance for Illinois state agencies.',
-        domain: 'accessibility.icjia.app',
-        caseStudy: 'accessibility-faqs',
-        repo: 'https://github.com/ICJIA/icjia-accessibility-portal',
-        icon: 'accessibility',
-        accent: '#a47bff',
-        badge: 'Deadline countdown',
-        badgeNote: 'FAQs and guidance',
+        // Written for ICJIA. Pre-release: everything planned for version 1 is built and
+        // running on a first server, and 1.0 is not tagged yet. a11yblick.com is its
+        // landing page, with sample reports. Its own design says how to name the engines:
+        // Alfa "developed by Siteimprove" is a fact; "open-source Siteimprove" is not to be said.
+        title: 'a11yblick',
+        description: 'Accessibility monitoring for one website or many, free and on your own server. It crawls each site on a schedule, checks every page with two open-source engines, Alfa and axe-core, and reports one score for WCAG 2.1 A and AA. Pre-release: version 1.0 is not tagged yet.',
+        domain: 'a11yblick.com',
+        caseStudy: 'a11yblick',
+        repo: 'https://github.com/cschweda/a11yblick',
+        icon: 'radar',
+        accent: '#ff4f00',
+        badge: 'Accessibility monitor',
+        badgeNote: 'two engines, one score',
         span: 'shot',
-        shot: '/workshop/accessibility-portal.webp',
-        category: 'ReferenceApplication',
-        origin: 'work'
-      },
-      {
-        // Written for ICJIA: it scores every document and page on the agency's sites.
-        // The site is up, but behind a Netlify password, because the report lists every
-        // file on every site. So the card prints the address without linking it, and
-        // links the source, which is public.
-        title: 'ICJIA Fleet Audit',
-        caseStudy: 'fleet-audit',
-        description: 'Scores every document and every web page across ICJIA’s websites for accessibility, and publishes the results as one report for auditors, remediators and lawyers. The report lists every file on every site, so it sits behind a password. The source is open, and can be adapted to another fleet of websites.',
-        domain: 'fleet.icjia.app',
-        repo: 'https://github.com/ICJIA/icjia-fleet-audit',
-        icon: 'files',
-        accent: '#ff8a3d',
-        badge: 'Fleet-wide audit',
-        badgeNote: 'every file, every page',
-        span: 'shot',
-        shot: '/workshop/fleet-audit.webp',
+        shot: '/workshop/a11yblick.webp',
         category: 'UtilitiesApplication',
-        origin: 'work',
-        notLive: true,
-        notLiveNote: 'password protected'
-      },
-      {
-        // Written for ICJIA: it drives NVDA through a site's pages on a Windows PC and
-        // keeps what it says. The card links the site built from the shared reports.
-        title: 'voicecap',
-        description: 'A real screen reader, NVDA, reads each page of a website the way a blind visitor would, and voicecap saves every word it says as plain-text transcripts. Code checkers test the markup; this is the other half of an accessibility review, how the page sounds.',
-        domain: 'voicecap.icjia.app',
-        caseStudy: 'voicecap',
-        repo: 'https://github.com/ICJIA/voicecap',
-        icon: 'audio-lines',
-        accent: '#f6b73c',
-        badge: 'Screen reader audits',
-        badgeNote: 'every word NVDA says',
-        span: 'shot',
-        shot: '/workshop/voicecap.webp',
-        category: 'DeveloperApplication',
         origin: 'work'
       },
       {
@@ -259,6 +224,44 @@ export const zones: Zone[] = [
         origin: 'work'
       },
       {
+        // The ICJIA Accessibility Portal: a countdown to the ADA Title II deadline,
+        // with FAQs and guidance for Illinois state agencies.
+        title: 'ICJIA Accessibility Portal',
+        description: 'Countdown to the ADA Title II accessibility deadline (April 26, 2027, extended from April 24, 2026), with resources, FAQs and guidance for Illinois state agencies.',
+        domain: 'accessibility.icjia.app',
+        caseStudy: 'accessibility-faqs',
+        repo: 'https://github.com/ICJIA/icjia-accessibility-portal',
+        icon: 'accessibility',
+        accent: '#a47bff',
+        badge: 'Deadline countdown',
+        badgeNote: 'FAQs and guidance',
+        span: 'shot',
+        shot: '/workshop/accessibility-portal.webp',
+        category: 'ReferenceApplication',
+        origin: 'work'
+      },
+      {
+        // Written for ICJIA: it scores every document and page on the agency's sites.
+        // The site is up, but behind a Netlify password, because the report lists every
+        // file on every site. So the card prints the address without linking it, and
+        // links the source, which is public.
+        title: 'ICJIA Fleet Audit',
+        caseStudy: 'fleet-audit',
+        description: 'Scores every document and every web page across ICJIA’s websites for accessibility, and publishes the results as one report for auditors, remediators and lawyers. The report lists every file on every site, so it sits behind a password. The source is open, and can be adapted to another fleet of websites.',
+        domain: 'fleet.icjia.app',
+        repo: 'https://github.com/ICJIA/icjia-fleet-audit',
+        icon: 'files',
+        accent: '#ff8a3d',
+        badge: 'Fleet-wide audit',
+        badgeNote: 'every file, every page',
+        span: 'shot',
+        shot: '/workshop/fleet-audit.webp',
+        category: 'UtilitiesApplication',
+        origin: 'work',
+        notLive: true,
+        notLiveNote: 'password protected'
+      },
+      {
         // Written for ICJIA: an MCP server and command-line tool. It has no site of its
         // own, so the card links its npm page.
         title: 'lightcap',
@@ -293,22 +296,20 @@ export const zones: Zone[] = [
         origin: 'work'
       },
       {
-        // Written for ICJIA. Pre-release: everything planned for version 1 is built and
-        // running on a first server, and 1.0 is not tagged yet. a11yblick.com is its
-        // landing page, with sample reports. Its own design says how to name the engines:
-        // Alfa "developed by Siteimprove" is a fact; "open-source Siteimprove" is not to be said.
-        title: 'a11yblick',
-        description: 'Accessibility monitoring for one website or many, free and on your own server. It crawls each site on a schedule, checks every page with two open-source engines, Alfa and axe-core, and reports one score for WCAG 2.1 A and AA. Pre-release: version 1.0 is not tagged yet.',
-        domain: 'a11yblick.com',
-        caseStudy: 'a11yblick',
-        repo: 'https://github.com/cschweda/a11yblick',
-        icon: 'radar',
-        accent: '#ff4f00',
-        badge: 'Accessibility monitor',
-        badgeNote: 'two engines, one score',
+        // Written for ICJIA: it drives NVDA through a site's pages on a Windows PC and
+        // keeps what it says. The card links the site built from the shared reports.
+        title: 'voicecap',
+        description: 'A real screen reader, NVDA, reads each page of a website the way a blind visitor would, and voicecap saves every word it says as plain-text transcripts. Code checkers test the markup; this is the other half of an accessibility review, how the page sounds.',
+        domain: 'voicecap.icjia.app',
+        caseStudy: 'voicecap',
+        repo: 'https://github.com/ICJIA/voicecap',
+        icon: 'audio-lines',
+        accent: '#f6b73c',
+        badge: 'Screen reader audits',
+        badgeNote: 'every word NVDA says',
         span: 'shot',
-        shot: '/workshop/a11yblick.webp',
-        category: 'UtilitiesApplication',
+        shot: '/workshop/voicecap.webp',
+        category: 'DeveloperApplication',
         origin: 'work'
       }
     ]
@@ -557,6 +558,18 @@ export const zones: Zone[] = [
     unit: 'exhibit',
     items: [
       {
+        title: 'Gridiron',
+        description: 'The 1977 LED football handheld, rebuilt for solo play: one bright blip against five tacklers, four downs to move the chains, and a kick on fourth. Keyboard-first.',
+        domain: 'gridiron.vogeltronics.com',
+        repo: 'https://github.com/cschweda/vogeltronics-gridiron-i',
+        icon: 'gamepad-2',
+        accent: '#ff2a1a',
+        badge: 'Nine yards of LED',
+        badgeNote: 'it thinks two plays ahead',
+        span: 'shot',
+        shot: '/workshop/gridiron.webp'
+      },
+      {
         title: 'VogelTronics: The Whole Story',
         description: 'The magazine-style corporate history, from Elk Grove Village in 1961 to the crash of 1983, forever in the wrong place at the wrong time.',
         domain: 'vogeltronics.com',
@@ -580,18 +593,6 @@ export const zones: Zone[] = [
         badgeNote: 'the voice that shouldn’t exist',
         span: 'shot',
         shot: '/workshop/vogelvox.webp'
-      },
-      {
-        title: 'Gridiron',
-        description: 'The 1977 LED football handheld, rebuilt for solo play: one bright blip against five tacklers, four downs to move the chains, and a kick on fourth. Keyboard-first.',
-        domain: 'gridiron.vogeltronics.com',
-        repo: 'https://github.com/cschweda/vogeltronics-gridiron-i',
-        icon: 'gamepad-2',
-        accent: '#ff2a1a',
-        badge: 'Nine yards of LED',
-        badgeNote: 'it thinks two plays ahead',
-        span: 'shot',
-        shot: '/workshop/gridiron.webp'
       }
     ]
   },
@@ -605,19 +606,6 @@ export const zones: Zone[] = [
     sub: 'True odds, basic strategy and the exact house edge, all out in the open. No money, no sign-ups.',
     unit: 'table',
     items: [
-      {
-        title: 'No-Limit Hold’em',
-        description: 'No-Limit Texas Hold’em against 27 bots, with live equity, outs, pot odds and hand ranges as you play, and every hand there to replay and study.',
-        domain: 'holdem.metaincognita.com',
-        repo: 'https://github.com/cschweda/metaincognita-holdem',
-        icon: 'club',
-        accent: '#8a8cff',
-        badge: 'Live equity',
-        badgeNote: 'odds as you play',
-        span: 'shot',
-        shot: '/workshop/holdem.webp',
-        caseStudy: 'holdem'
-      },
       {
         title: 'Blackjack Trainer',
         description: 'Basic-strategy coaching and Hi-Lo card counting on rules taken straight from official casino documents.',
@@ -641,6 +629,19 @@ export const zones: Zone[] = [
         badgeNote: 'the zero-edge bet',
         span: 'shot',
         shot: '/workshop/craps.webp'
+      },
+      {
+        title: 'No-Limit Hold’em',
+        description: 'No-Limit Texas Hold’em against 27 bots, with live equity, outs, pot odds and hand ranges as you play, and every hand there to replay and study.',
+        domain: 'holdem.metaincognita.com',
+        repo: 'https://github.com/cschweda/metaincognita-holdem',
+        icon: 'club',
+        accent: '#8a8cff',
+        badge: 'Live equity',
+        badgeNote: 'odds as you play',
+        span: 'shot',
+        shot: '/workshop/holdem.webp',
+        caseStudy: 'holdem'
       },
       {
         title: 'Roulette Trainer',
@@ -667,6 +668,30 @@ export const zones: Zone[] = [
     unit: 'machine',
     items: [
       {
+        title: 'Flameout',
+        description: 'Watch the multiplier climb and cash out before the crash. Then see why the house always wins.',
+        domain: 'flameout.metaincognita.com',
+        repo: 'https://github.com/cschweda/metaincognita-flameout',
+        icon: 'flame',
+        accent: '#ff7a3d',
+        badge: 'The crash curve',
+        badgeNote: 'cash out or burn',
+        span: 'shot',
+        shot: '/workshop/flameout.webp'
+      },
+      {
+        title: 'Pachinko Parlor',
+        description: 'Ball-drop physics and payout pockets, with the odds behind the pins laid bare.',
+        domain: 'pachinko.metaincognita.com',
+        repo: 'https://github.com/cschweda/metaincognita-pachinko',
+        icon: 'circle-dot',
+        accent: '#ff5bb0',
+        badge: 'Ball physics',
+        badgeNote: 'the house sets the pins',
+        span: 'shot',
+        shot: '/workshop/pachinko.webp'
+      },
+      {
         title: 'Slots Simulator',
         description: 'Reel strips, virtual-reel weights and the exact house edge across eight kinds of machine.',
         domain: 'slots.metaincognita.com',
@@ -690,30 +715,6 @@ export const zones: Zone[] = [
         span: 'shot',
         shot: '/workshop/videopoker.webp',
         caseStudy: 'video-poker'
-      },
-      {
-        title: 'Pachinko Parlor',
-        description: 'Ball-drop physics and payout pockets, with the odds behind the pins laid bare.',
-        domain: 'pachinko.metaincognita.com',
-        repo: 'https://github.com/cschweda/metaincognita-pachinko',
-        icon: 'circle-dot',
-        accent: '#ff5bb0',
-        badge: 'Ball physics',
-        badgeNote: 'the house sets the pins',
-        span: 'shot',
-        shot: '/workshop/pachinko.webp'
-      },
-      {
-        title: 'Flameout',
-        description: 'Watch the multiplier climb and cash out before the crash. Then see why the house always wins.',
-        domain: 'flameout.metaincognita.com',
-        repo: 'https://github.com/cschweda/metaincognita-flameout',
-        icon: 'flame',
-        accent: '#ff7a3d',
-        badge: 'The crash curve',
-        badgeNote: 'cash out or burn',
-        span: 'shot',
-        shot: '/workshop/flameout.webp'
       }
     ]
   },

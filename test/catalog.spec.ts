@@ -135,11 +135,17 @@ describe('catalog', () => {
     }
   })
 
-  it('runs The Workshop\'s finished tools in alphabetical order, in each of its two groups', () => {
+  // Every section runs A to Z by title, case and accents aside. Two things come before
+  // the alphabet: a showcase card leads its section, and cards in development go last,
+  // A to Z among themselves. The Workshop's two groups are each cut from the one run.
+  it('runs every section\'s cards in alphabetical order, a showcase first and the ones in development last', () => {
     const fold = (t: string) => t.replace(/ø/g, 'o').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    for (const origin of ['work', 'personal']) {
-      const titles = zones.find(z => z.id === 'workshop')!.items.filter(i => !i.status && i.origin === origin).map(i => i.title)
-      expect(titles, origin).toEqual([...titles].sort((a, b) => fold(a).localeCompare(fold(b))))
+    const sorted = (titles: string[]) => [...titles].sort((a, b) => fold(a).localeCompare(fold(b)))
+    for (const zone of zones) {
+      const lead = zone.items.filter(i => i.span === 'showcase' && !i.status).map(i => i.title)
+      const open = zone.items.filter(i => i.span !== 'showcase' && !i.status).map(i => i.title)
+      const pending = zone.items.filter(i => i.status).map(i => i.title)
+      expect(zone.items.map(i => i.title), zone.id).toEqual([...sorted(lead), ...sorted(open), ...sorted(pending)])
     }
   })
 
@@ -171,7 +177,7 @@ describe('catalog', () => {
 
   it('leads with the accessibility tools, the Audit first', () => {
     expect(zones[0]!.items.map(i => i.title)).toEqual([
-      'ICJIA Accessibility Audit', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'voicecap', 'axecap', 'contrastcap', 'lightcap', 'viewcap', 'a11yblick'
+      'ICJIA Accessibility Audit', 'a11yblick', 'axecap', 'contrastcap', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'lightcap', 'viewcap', 'voicecap'
     ])
     expect(catalogItems).toHaveLength(32)
     expect(catalogItems.some(i => zones[0]!.items.includes(i))).toBe(false)

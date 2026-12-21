@@ -37,7 +37,7 @@ describe('/accessibility', () => {
   it('links the case study behind each tool that has one, and a way to write', async () => {
     const w = await open()
     expect(w.findAll('#case-studies h3 a').map(a => a.attributes('href'))).toEqual([
-      '/work/accessibility-audit', '/work/accessibility-faqs', '/work/fleet-audit', '/work/voicecap', '/work/a11yblick'
+      '/work/accessibility-audit', '/work/a11yblick', '/work/accessibility-faqs', '/work/fleet-audit', '/work/voicecap'
     ])
     expect(w.find('#case-studies a[href^="mailto:"]').exists()).toBe(true)
     expect(w.findAll('.jump a').map(a => a.attributes('href'))).toEqual(['#live', '#case-studies'])
