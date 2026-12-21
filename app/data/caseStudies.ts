@@ -287,8 +287,8 @@ export const caseStudies: CaseStudy[] = [
     role: 'Designer and developer',
     madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
     started: '2026-12',
-    updated: '2026-12-20',
-    figuresAsOf: '2026-12-20',
+    updated: '2026-12-21',
+    figuresAsOf: '2026-12-21',
     stack: 'Nuxt 4, TypeScript, SQLite, Playwright, Alfa, axe-core, Docker Compose',
     live: 'https://a11yblick.com',
     source: 'https://github.com/cschweda/a11yblick',
@@ -298,16 +298,16 @@ export const caseStudies: CaseStudy[] = [
       { label: 'Read the design', href: 'https://github.com/cschweda/a11yblick/blob/main/docs/design.md' },
       { label: 'Follow the code', href: 'https://github.com/cschweda/a11yblick' }
     ],
-    // Both pictures are of the running instance, app.a11yblick.com, on December 20, 2026:
+    // Both pictures are of the running instance, app.a11yblick.com, on December 21, 2026:
     // its public summary and its "Can I trust this?" page, which need no sign-in.
     image: {
       src: '/work/a11yblick.webp',
       width: 1100,
-      height: 1328,
-      alt: 'The public summary of the running a11yblick, headed How accessible are our websites? A box beside the heading counts 6 websites checked and 163 pages tested in the latest scores, with the most recent check on December 20, 2026. Below, two sites each show an Automated WCAG 2.1 AA score of 100.0, out of 100, no automated failure found. DVFR has 49 pages tested, checked once, so its change over time reads First measurement. i2i has 36 pages tested, checked 3 times, and reads No change.'
+      height: 1456,
+      alt: 'The public summary of the running a11yblick, headed How accessible are our websites? A box beside the heading counts 6 websites checked and 4,408 pages tested in the latest scores, with the most recent check on December 21, 2026. Below, two sites each show an Automated WCAG 2.1 AA score of 100.0, out of 100, no automated failure found, with a note that every page was read. DVFR has 49 pages tested, checked 2 times. i2i has 36 pages tested, checked 3 times. For both, the change over time reads No change.'
     },
     more: [
-      { src: '/work/a11yblick-engines.webp', width: 1100, height: 387, alt: 'A table from the running app, headed How a11yblick reconciles them: element by element, before anything is counted. Its columns are Alfa says, axe-core says and Result. Where both failed, the result is Failed, both engines agree. Where one failed and the other passed, had no rule or could not tell, the result is Failed, labelled with the engine that found it. Where one could not tell and the other did not fail, the result is Needs review, not in the score. Where both passed, Passed.' }
+      { src: '/work/a11yblick-engines.webp', width: 1100, height: 672, alt: 'A table from the running app, headed How a11yblick reconciles them: element by element, before anything is counted. Its columns are Alfa says, axe-core says, Result and The test that holds it, which links each row to the test that enforces it. Where both failed, the result is Failed, both engines agree. Where one failed and the other passed, had no rule or could not tell, the result is Failed, labelled with the engine that found it. Where one could not tell and the other did not fail, the result is Needs review, not in the score. Where both passed, Passed.' }
     ]
   },
   {
