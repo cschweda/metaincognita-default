@@ -189,7 +189,7 @@ function onViewerClick(e: MouseEvent) {
             <p>{{ s.text }}</p>
           </li>
         </ul>
-        <p class="on"><NuxtLink to="/work">All case studies</NuxtLink> <NuxtLink to="/#projects">All projects</NuxtLink></p>
+        <p class="on"><NuxtLink to="/case-studies">All case studies</NuxtLink> <NuxtLink to="/#projects">All projects</NuxtLink></p>
       </div>
     </section>
 

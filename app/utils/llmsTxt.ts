@@ -26,6 +26,9 @@ export function buildLlmsTxt(zones: Zone[]) {
     `- [${SITE.name}](${SITE.url}/about): Web developer and writer. Background, the people who taught me, and how to get in touch.`,
     `- [The StarTAC manual](${SITE.url}/startac): The opening pages of the 1997 Motorola StarTAC 3000 User’s Guide, written at Clift Communications, as pictures and as text, with the whole manual as a PDF.`,
     `- [Accessibility tools](${SITE.url}/accessibility): Every accessibility tool on one page, with their case studies.`,
+    `- [Work apps](${SITE.url}/work): Everything built for work at ICJIA on one page: the accessibility tools and the everyday tools, with their case studies.`,
+    `- [Personal projects](${SITE.url}/personal): Everything built on my own time on one page, with its case studies.`,
+    `- [Case studies](${SITE.url}/case-studies): All the case studies, for work and personal.`,
     '## Case studies',
     caseStudies.map(s => `- [${s.title}](${SITE.url}/work/${s.slug}): ${s.description}`).join('\n'),
     ...zones.flatMap(zone => [`## ${zone.sign}`, zone.items.map(entry).join('\n')])

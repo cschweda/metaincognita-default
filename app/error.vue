@@ -25,7 +25,7 @@ onMounted(() => setTimeout(() => { document.title = tabTitle.value }))
           <p v-else>Try loading the page again, or start from one of these:</p>
           <ul class="see">
             <li><NuxtLink to="/">Home</NuxtLink></li>
-            <li><NuxtLink to="/work">Case studies</NuxtLink></li>
+            <li><NuxtLink to="/case-studies">Case studies</NuxtLink></li>
             <li><NuxtLink to="/#projects">Projects</NuxtLink></li>
             <li><NuxtLink to="/about">About</NuxtLink></li>
           </ul>
