@@ -207,6 +207,6 @@ describe('the person and the case studies', () => {
 
   it('prerenders every page', () => {
     const config = readFileSync(resolve(__dirname, '../nuxt.config.ts'), 'utf8')
-    for (const route of ['/about', '/accessibility', '/work', ...caseStudies.map(s => `/work/${s.slug}`)]) expect(config, route).toContain(`'${route}'`)
+    for (const route of ['/about', '/accessibility', '/work', '/personal', '/case-studies', ...caseStudies.map(s => `/work/${s.slug}`)]) expect(config, route).toContain(`'${route}'`)
   })
 })

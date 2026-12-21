@@ -6,7 +6,7 @@ import { caseStudies, nextStudy, type CaseStudy as Study } from '~/data/caseStud
 import { allItems } from '~/data/catalog'
 import CaseStudy from '~/components/CaseStudy.vue'
 import GameCabinet from '~/components/GameCabinet.vue'
-import WorkIndex from '~/pages/work/index.vue'
+import WorkIndex from '~/pages/case-studies.vue'
 
 const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'fleet-audit', 'adult-redeploy', 'document-search', 'squish', 'metapeek', 'a11yblick', 'vogeltronics', 'w1913', 'drafter', 'fugloy', 'pulpframe', 'holdem', 'video-poker', 'frotzsmith', 'frotzplay', 'frotzlens']
 const pages = import.meta.glob('../app/pages/work/*.vue')
@@ -64,7 +64,7 @@ describe.each(SLUGS)('/work/%s', (slug) => {
     expect(w.find('h2#under-the-hood').text()).toBe('Under the hood')
     expect(w.findAll('figure img').map(i => i.attributes('src'))).toEqual([study.image!.src, ...(study.more ?? []).map(m => m.src)])
     const next = nextStudy(slug)
-    expect(w.find('.next a').attributes('href')).toBe(next ? `/work/${next.slug}` : '/work')
+    expect(w.find('.next a').attributes('href')).toBe(next ? `/work/${next.slug}` : '/case-studies')
     // nothing of the Markdown left behind
     expect(w.text()).not.toMatch(/\*\*|\]\(|\[EMAIL\]/)
   })
@@ -112,9 +112,9 @@ describe('the taglines', () => {
   })
 })
 
-describe('/work', () => {
+describe('/case-studies', () => {
   it('lists all nineteen in two groups, in reading order', async () => {
-    const w = await mountSuspended(WorkIndex, { route: '/work' })
+    const w = await mountSuspended(WorkIndex, { route: '/case-studies' })
     expect(w.findAll('h1').map(h => h.text())).toEqual(['Case studies'])
     expect(w.findAll('h2').map(h => h.text())).toEqual(['For work', 'For the love of it'])
     expect(w.findAll('.entry a').map(a => a.attributes('href'))).toEqual(SLUGS.map(s => `/work/${s}`))
@@ -124,7 +124,7 @@ describe('/work', () => {
   // The frotz, Inc. tools are one suite: a labelled box of their own inside the
   // personal group, its name a heading and its studies a level under it.
   it('sets the frotz, Inc. studies apart as a group of their own', async () => {
-    const w = await mountSuspended(WorkIndex, { route: '/work' })
+    const w = await mountSuspended(WorkIndex, { route: '/case-studies' })
     const families = w.findAll('.family')
     expect(families).toHaveLength(1)
     const family = families[0]!

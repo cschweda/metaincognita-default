@@ -12,7 +12,7 @@ const studies = SLUGS.map(slug => caseStudies.find(s => s.slug === slug)!)
   <section id="case-studies" class="wrap studies" aria-labelledby="case-studies-h">
     <div class="top">
       <h2 id="case-studies-h" class="title">Selected case studies</h2>
-      <NuxtLink class="all" to="/work">All {{ caseStudies.length }} case studies</NuxtLink>
+      <NuxtLink class="all" to="/case-studies">All {{ caseStudies.length }} case studies</NuxtLink>
     </div>
     <ul class="g12 grid">
       <li v-for="s in studies" :key="s.slug" class="col-span-12 md:col-span-6 lg:col-span-3 study">

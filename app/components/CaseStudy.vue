@@ -62,7 +62,7 @@ const bare = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '')
 <template>
   <main class="wrap study">
     <header class="g12 head">
-      <p class="col-span-12 eyebrow"><NuxtLink to="/work">Case studies</NuxtLink> <span aria-hidden="true">/</span> {{ study.project }}</p>
+      <p class="col-span-12 eyebrow"><NuxtLink to="/case-studies">Case studies</NuxtLink> <span aria-hidden="true">/</span> {{ study.project }}</p>
       <h1 class="col-span-12 lg:col-span-10 page-title">{{ study.title }}</h1>
     </header>
 
@@ -99,7 +99,7 @@ const bare = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '')
 
     <nav class="next" aria-label="Next case study">
       <p class="next-label">{{ next ? 'Next case study' : 'That’s the last one' }}</p>
-      <NuxtLink :to="next ? `/work/${next.slug}` : '/work'">{{ next ? next.title : 'All case studies' }} <span aria-hidden="true">→</span></NuxtLink>
+      <NuxtLink :to="next ? `/work/${next.slug}` : '/case-studies'">{{ next ? next.title : 'All case studies' }} <span aria-hidden="true">→</span></NuxtLink>
     </nav>
   </main>
 </template>
