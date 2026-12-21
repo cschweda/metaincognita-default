@@ -10,11 +10,11 @@ afterEach(async () => { await useRouter().replace('/') })
 
 describe('TheHeader', () => {
   // Root-relative, never bare hashes: a bare #projects goes nowhere from /about.
-  it.each(['/', '/about', '/work', '/case-studies', '/work/squish'])('links the same three places, then GitHub, from %s', async (route) => {
+  it.each(['/', '/about', '/work', '/case-studies', '/work/squish'])('links the same five places, then GitHub, from %s', async (route) => {
     const w = await at(route)
     for (const nav of ['nav.row', '#site-menu']) {
       expect(w.findAll(`${nav} a`).map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href')])).toEqual([
-        ['Case studies', '/case-studies'], ['Projects', '/#projects'], ['About', '/about'],
+        ['Work', '/work'], ['Personal', '/personal'], ['Case studies', '/case-studies'], ['Projects', '/#projects'], ['About', '/about'],
         ['GitHub ↗ — opens in a new tab', 'https://github.com/cschweda']
       ])
     }
@@ -38,7 +38,8 @@ describe('TheHeader', () => {
     expect(current(await at('/about'))).toEqual([['About', 'page']])
     expect(current(await at('/case-studies'))).toEqual([['Case studies', 'page']])
     // /work is the work apps, not the case studies, though the studies live under it
-    expect(current(await at('/work'))).toEqual([])
+    expect(current(await at('/work'))).toEqual([['Work', 'page']])
+    expect(current(await at('/personal'))).toEqual([['Personal', 'page']])
     expect(current(await at('/work/squish'))).toEqual([['Case studies', 'true']])
     // Netlify can add a trailing slash to a prerendered folder
     expect(current(await at('/about/'))).toEqual([['About', 'page']])
