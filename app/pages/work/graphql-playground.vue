@@ -8,7 +8,7 @@
 
     <h2>Every API keeps its place</h2>
 
-    <p>Type in an address and the playground connects. Each API gets its own tabs, with its own requests, answers and access token. Go to another and come back, or close the browser until tomorrow, and it’s all where you left it.</p>
+    <p>Type in an address and the playground connects. Each API gets its own tabs, with its own requests, answers and access keys. Go to another and come back, or close the browser until tomorrow, and it’s all where you left it.</p>
 
     <p>There’s no account. Your work is saved in your own browser.</p>
 
@@ -40,8 +40,6 @@
 
     <h2>What it doesn’t do</h2>
 
-    <p>It can send one kind of credential, a bearer token. An API that wants its key some other way won’t work yet.</p>
-
     <p>It can’t reach an API on your own computer or a private network, because the go-between refuses. It doesn’t handle subscriptions, where an API keeps sending new answers. And it’s made for a wide screen. On a phone, parts of it overlap.</p>
 
     <template #under-the-hood>
@@ -53,7 +51,7 @@
 
       <p>Two risks are still open, and written down. There’s no login, so a script can use the function by claiming to come from the right page. And the limit on how often one visitor can ask is approximate, because each running copy of the function keeps its own count.</p>
 
-      <p>There are 374 tests.</p>
+      <p>There are 385 tests.</p>
     </template>
   </CaseStudy>
 </template>
