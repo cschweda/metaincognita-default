@@ -535,6 +535,7 @@ export const zones: Zone[] = [
         title: 'Textcroft',
         description: 'A free, open-source headless CMS for Node that keeps your content in readable files, not a database. Write in a visual editor, and any website can read it through REST or GraphQL. The design is written; nothing runs yet.',
         domain: 'textcroft.com',
+        caseStudy: 'textcroft',
         repo: 'https://github.com/cschweda/textcroft',
         icon: 'sprout',
         accent: '#35c15f',

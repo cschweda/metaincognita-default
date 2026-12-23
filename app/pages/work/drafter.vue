@@ -1,3 +1,14 @@
+<script setup lang="ts">
+// Bound, not typed in the template: Vue folds line breaks in template text into spaces.
+const sample = `INT. KITCHEN - NIGHT
+
+MARGARET sits at the table, not eating.
+
+MARGARET
+(quietly)
+You said you’d call.`
+</script>
+
 <template>
   <CaseStudy slug="drafter">
     <p>A script page has rules. A character’s name sits near the middle, the speech runs in a narrow column under it, and a page comes to about a minute on screen. Software keeps those rules for you. Most of it costs money, wants an account, or keeps your script on its own servers.</p>
@@ -10,13 +21,7 @@
 
     <p>Drafter is built on Fountain, a way of writing a script in plain text, created by John August and Stu Maschwitz. You type it the way you’d type a note:</p>
 
-    <CodeBlock label="Fountain: the start of a scene">INT. KITCHEN - NIGHT
-
-MARGARET sits at the table, not eating.
-
-MARGARET
-(quietly)
-You said you’d call.</CodeBlock>
+    <CodeBlock label="Fountain: the start of a scene">{{ sample }}</CodeBlock>
 
     <p>You write on the left. On the right, the pages build as you type, set out the way readers, agents and productions expect. I borrowed the two facing panes from Inform 7, a tool for writing text adventures.</p>
 

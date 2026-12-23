@@ -31,7 +31,7 @@ describe('/work and /personal', () => {
     expect(w.findAll('h2')).toHaveLength(zones.length)
     expect([...titles(w)].sort()).toEqual(allItems.filter(i => !isWork(i)).map(i => i.title).sort())
     expect(w.find('.facts').text()).toContain(`${allItems.length - 16} projects in 6 sections`)
-    expect(w.find('.facts').text()).toContain('10 case studies')
+    expect(w.find('.facts').text()).toContain('11 case studies')
     // one origin on the page, so the Workshop is not split under headings
     expect(w.find('.group-title').exists()).toBe(false)
   })
@@ -51,6 +51,14 @@ describe('/work and /personal', () => {
     const end = w.findAll('nav.on a')
     expect([end[0]!.attributes('href'), end[0]!.text()]).toEqual(['/', '← Back to the Metaincognita workshop'])
     expect(end[1]!.attributes('href')).toBe(other)
+  })
+
+  it.each([['/work', Work, 'Work 16 apps'], ['/personal', Personal, 'Personal 26 projects']] as const)('%s fills its own half of the switch', async (route, page, text) => {
+    const w = await mountSuspended(page, { route })
+    expect(w.findAll('nav.switch a').map(a => a.attributes('href'))).toEqual(['/work', '/personal'])
+    const here = w.findAll('nav.switch a[aria-current="page"]')
+    expect(here.map(a => a.text().replace(/\s+/g, ' '))).toEqual([text])
+    expect(here[0]!.attributes('href')).toBe(route)
   })
 
   it('are prerendered by name, and listed in llms.txt', () => {

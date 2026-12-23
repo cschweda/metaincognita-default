@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: the Drafter case study's sample script
+- **The scene shows its line breaks again.** It had been running together as one line.
+
+### Changed: you can see whether you are on Work or Personal
+- **`/work` and `/personal` open with a two-part switch**, Work (16 apps) and Personal
+  (26 projects). The page you are on is the solid green half; the other half is the link.
+- **The top bar and the phone menu mark the current page with a solid block**, in place of
+  a thin underline, on every page.
+
+### Added: a case study of Textcroft, in development
+- **`/work/textcroft`, "A CMS you can walk away from"**: why I want it, what the design
+  decides, and what has to be proved first. Nothing runs yet, and the page says so; its
+  picture is a diagram, marked as one. Its card links the study. There are twenty case
+  studies now, eleven of them personal.
+
 ### Added: Textcroft, in development
 - **Textcroft joins The Workshop, in development.** A free, open-source headless CMS for
   Node that keeps content in files, with REST and GraphQL (`textcroft.com`, not live yet;

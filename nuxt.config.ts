@@ -114,7 +114,7 @@ export default defineNuxtConfig({
         '/', '/llms.txt', '/sitemap.xml', '/about', '/startac', '/accessibility', '/work', '/personal', '/case-studies',
         '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/fleet-audit', '/work/adult-redeploy',
         '/work/document-search', '/work/squish', '/work/metapeek', '/work/a11yblick', '/work/vogeltronics', '/work/w1913', '/work/drafter',
-        '/work/fugloy', '/work/pulpframe', '/work/holdem', '/work/video-poker', '/work/frotzsmith', '/work/frotzplay', '/work/frotzlens'
+        '/work/textcroft', '/work/fugloy', '/work/pulpframe', '/work/holdem', '/work/video-poker', '/work/frotzsmith', '/work/frotzplay', '/work/frotzlens'
       ]
     }
   },
