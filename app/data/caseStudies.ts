@@ -403,6 +403,34 @@ export const caseStudies: CaseStudy[] = [
     ]
   },
   {
+    // Nothing runs yet: this is the story of the design. The picture is a diagram, and says
+    // so. Add `live`, a real screenshot and the tests' results as they come.
+    slug: 'textcroft',
+    title: 'A CMS you can walk away from',
+    description: 'How Christopher Schweda is designing Textcroft, a free, open-source headless CMS that keeps every page in a readable text file instead of a database. In development.',
+    summary: 'A headless CMS, still being designed, that keeps every page in a file you can open without it.',
+    tags: ['Publishing', 'software design', 'in development'],
+    group: 'personal',
+    project: 'Textcroft',
+    role: 'Designer and developer',
+    madeAt: 'Personal project',
+    started: '2026-12',
+    updated: '2026-12-23',
+    figuresAsOf: '2026-12-23',
+    stack: 'Planned: Nuxt 4, TypeScript, TipTap, GraphQL Yoga, SQLite, Git',
+    // No `live`: textcroft.com is registered, and nothing is served there yet.
+    source: 'https://github.com/cschweda/textcroft',
+    see: [
+      { label: 'Read the plan, and follow the code', href: 'https://github.com/cschweda/textcroft' }
+    ],
+    image: {
+      src: '/work/textcroft.webp',
+      width: 1440,
+      height: 900,
+      alt: 'A diagram of the design, marked: Nothing runs yet. On the left is one article as a text file, First Frost, with its title and date at the top and a pull quote written into the text as a named component. Arrows lead from it to two boxes on the right. One shows the article returned by the REST API, the other a GraphQL query that asks for its title and body.'
+    }
+  },
+  {
     slug: 'fugloy',
     title: 'Take the game apart, then put it back',
     description: 'How Christopher Schweda built Fugløy, a free toolkit for reading TRS-80 programs from the 1980s, with a disassembler that proves its output rebuilds the original byte for byte.',

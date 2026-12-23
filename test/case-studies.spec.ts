@@ -8,7 +8,7 @@ import CaseStudy from '~/components/CaseStudy.vue'
 import GameCabinet from '~/components/GameCabinet.vue'
 import WorkIndex from '~/pages/case-studies.vue'
 
-const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'fleet-audit', 'adult-redeploy', 'document-search', 'squish', 'metapeek', 'a11yblick', 'vogeltronics', 'w1913', 'drafter', 'fugloy', 'pulpframe', 'holdem', 'video-poker', 'frotzsmith', 'frotzplay', 'frotzlens']
+const SLUGS = ['accessibility-audit', 'accessibility-faqs', 'voicecap', 'fleet-audit', 'adult-redeploy', 'document-search', 'squish', 'metapeek', 'a11yblick', 'vogeltronics', 'w1913', 'drafter', 'textcroft', 'fugloy', 'pulpframe', 'holdem', 'video-poker', 'frotzsmith', 'frotzplay', 'frotzlens']
 const pages = import.meta.glob('../app/pages/work/*.vue')
 const open = async (slug: string) => {
   const mod = await pages[`../app/pages/work/${slug}.vue`]!() as { default: Parameters<typeof mountSuspended>[0] }
@@ -16,7 +16,7 @@ const open = async (slug: string) => {
 }
 
 describe('the case study list', () => {
-  it('has nineteen, in reading order, each with a page', () => {
+  it('has twenty, in reading order, each with a page', () => {
     expect(caseStudies.map(s => s.slug)).toEqual(SLUGS)
     for (const slug of SLUGS) expect(pages[`../app/pages/work/${slug}.vue`], slug).toBeTruthy()
   })
@@ -95,6 +95,14 @@ describe('CaseStudy', () => {
     expect(pre.text()).toBe('for (let w = 0; w < W; w++) h += POP[bits[o++]! ^ qb[w]!]!;')
   })
 
+  it('keeps the line breaks in Textcroft\'s sample file', async () => {
+    expect((await open('textcroft')).find('pre').element.textContent).toContain('\n\n::pull-quote\n---\nattribution:')
+  })
+
+  it('keeps the line breaks in Drafter\'s sample script', async () => {
+    expect((await open('drafter')).find('pre').element.textContent).toContain('INT. KITCHEN - NIGHT\n\nMARGARET sits')
+  })
+
   it('says how the document checker runs at an agency', async () => {
     expect((await open('accessibility-audit')).text()).toContain('It takes up to 25 files at a time, has an API so other programs can use it')
   })
@@ -113,12 +121,12 @@ describe('the taglines', () => {
 })
 
 describe('/case-studies', () => {
-  it('lists all nineteen in two groups, in reading order', async () => {
+  it('lists all twenty in two groups, in reading order', async () => {
     const w = await mountSuspended(WorkIndex, { route: '/case-studies' })
     expect(w.findAll('h1').map(h => h.text())).toEqual(['Case studies'])
     expect(w.findAll('h2').map(h => h.text())).toEqual(['For work', 'For the love of it'])
     expect(w.findAll('.entry a').map(a => a.attributes('href'))).toEqual(SLUGS.map(s => `/work/${s}`))
-    expect(w.find('.lede').text()).toContain('Nineteen projects: nine I made at the Illinois Criminal Justice Information Authority, and ten I made')
+    expect(w.find('.lede').text()).toContain('Twenty projects: nine I made at the Illinois Criminal Justice Information Authority, and eleven I made')
   })
 
   // The frotz, Inc. tools are one suite: a labelled box of their own inside the
@@ -134,13 +142,13 @@ describe('/case-studies', () => {
     expect(family.findAll('h4 a').map(a => a.attributes('href'))).toEqual(['/work/frotzsmith', '/work/frotzplay', '/work/frotzlens'])
     expect(family.find('.family-note a').attributes('href')).toBe('https://frotzinc.com')
     // everything outside the box is a level up, and none of it is a frotz study
-    expect(w.findAll('.entry h3 a').map(a => a.attributes('href'))).toEqual(SLUGS.slice(0, 16).map(s => `/work/${s}`))
+    expect(w.findAll('.entry h3 a').map(a => a.attributes('href'))).toEqual(SLUGS.slice(0, 17).map(s => `/work/${s}`))
     expect(caseStudies.filter(s => s.family).map(s => s.slug)).toEqual(['frotzsmith', 'frotzplay', 'frotzlens'])
   })
 })
 
 describe('the catalog\'s case study links', () => {
-  it('are on exactly fourteen cards, and each names a real study', () => {
+  it('are on exactly fifteen cards, and each names a real study', () => {
     expect(allItems.filter(i => i.caseStudy).map(i => [i.domain, i.caseStudy])).toEqual([
       ['audit.icjia.app', 'accessibility-audit'],
       ['a11yblick.com', 'a11yblick'],
@@ -151,6 +159,7 @@ describe('the catalog\'s case study links', () => {
       ['metapeek.icjia.app', 'metapeek'],
       ['squish.icjia.app', 'squish'],
       ['w1913.com', 'w1913'],
+      ['textcroft.com', 'textcroft'],
       ['vogeltronics.com', 'vogeltronics'],
       ['holdem.metaincognita.com', 'holdem'],
       ['videopoker.metaincognita.com', 'video-poker'],
