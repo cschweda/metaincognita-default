@@ -241,7 +241,7 @@ Swiss, and dark (v3.0.0; it replaced the neon casino-floor design).
   show its lucide pictogram instead; none does today. Under the picture: the badge and its caption, the title, the description, then the live address
   and the source link, with a "Case study" link where there is one. The whole card is one
   click target (the live link stretches over it); the other links sit above it.
-- **Navigation:** a sticky top bar with Case studies, Projects and About. Below 640px wide it
+- **Navigation:** a sticky top bar with All projects (the home page), Work, Personal, Case studies, About me and GitHub. Below 840px wide it
   folds into a **Menu** button (`aria-expanded`, closes on Escape or on a link).
 - **Accessibility:** WCAG 2.1 AA. Running text is at least 7.4:1 against the ground and
   the accent is 6.5:1; every interactive target is at least 44px; one visible focus
