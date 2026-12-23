@@ -10,7 +10,7 @@
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
-accessibility tools I built, nineteen case studies, and everything else I make and share,
+accessibility tools I built, twenty case studies, and everything else I make and share,
 forty-two free, open-source projects in all.
 
 **Live:** https://metaincognita.com
@@ -20,7 +20,7 @@ forty-two free, open-source projects in all.
 | `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then four case studies |
 | `/work` | Every app written for work at ICJIA on one page, to hand out: the accessibility tools, then the everyday tools, then their case studies, and a link back to the home page. It reads the same catalog as the home page (`origin: 'work'`) |
 | `/personal` | The same page for everything that is not work: the Workshop's personal tools and every section after it, then their case studies |
-| `/case-studies` | Nineteen case studies: nine made at ICJIA, the Illinois Criminal Justice Information Authority, and ten of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
+| `/case-studies` | Twenty case studies: nine made at ICJIA, the Illinois Criminal Justice Information Authority, and eleven of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
 | `/accessibility` | Every accessibility tool on one page, to hand out: the live ones, then any in development, then their case studies. It reads the same catalog as the home page's Accessibility section |
 | `/about` | Background, the people who taught me, and how to get in touch |
 

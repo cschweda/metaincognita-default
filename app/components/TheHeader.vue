@@ -142,7 +142,8 @@ onBeforeUnmount(() => {
   padding: 12px 0;
 }
 
-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--color-signal); }
+/* Where you are: a solid block, so it reads at a glance and not by colour alone. */
+.row a[aria-current], .panel a[aria-current] { background: var(--color-signal); color: var(--color-ink); }
 
 /* the row: wide screens only */
 .row { display: none; }
@@ -150,12 +151,13 @@ nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0 26px;
+  gap: 0 4px;
+  margin-right: -11px; /* the last link's text still ends on the margin */
   font-size: 15px;
 }
 .row a {
   display: inline-block;
-  padding: 12px 0;
+  padding: 12px 11px;
   color: var(--color-paper);
 }
 .row a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -184,7 +186,8 @@ nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px
 .panel li + li { border-top: 1px solid var(--color-rule); }
 .panel a {
   display: block;
-  padding: 14px 0;
+  margin-inline: -12px;
+  padding: 14px 12px;
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.01em;
