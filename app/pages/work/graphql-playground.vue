@@ -53,7 +53,7 @@
 
       <p>Two risks are still open, and written down. There’s no login, so a script can use the function by claiming to come from the right page. And the limit on how often one visitor can ask is approximate, because each running copy of the function keeps its own count.</p>
 
-      <p>There are 367 tests.</p>
+      <p>There are 374 tests.</p>
     </template>
   </CaseStudy>
 </template>
