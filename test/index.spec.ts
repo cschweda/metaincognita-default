@@ -42,8 +42,8 @@ describe('index page', () => {
     expect(workshop.findAll('.bench')).toHaveLength(1)
     expect(bench.element.closest('.group')).toBeNull()
     expect(bench.attributes('aria-labelledby')).toBe('workshop-pending')
-    expect(bench.find('#workshop-pending').text().replace(/\s+/g, ' ')).toBe('In development 2 tools')
-    expect(bench.findAll('.cab-title').map(t => t.text())).toEqual(['Omsett', 'Tirunculus'])
+    expect(bench.find('#workshop-pending').text().replace(/\s+/g, ' ')).toBe('In development 3 tools')
+    expect(bench.findAll('.cab-title').map(t => t.text())).toEqual(['Omsett', 'Textcroft', 'Tirunculus'])
     expect(bench.findAll('.cab').every(c => c.classes('cab-pending'))).toBe(true)
     // in development is the very last thing in the section
     expect(workshop.findAll('.cab-title').at(-1)!.text()).toBe('Tirunculus')
@@ -53,7 +53,7 @@ describe('index page', () => {
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(14)
+    expect(cards).toHaveLength(15)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
   })
@@ -82,7 +82,7 @@ describe('index page', () => {
       ])
       expect(groups[1]!.findAll('.cab-title').map(t => t.text())).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913'])
       expect(groups.some(g => g.find('.bench').exists())).toBe(false)
-      expect(w.find('#workshop .count-n').text()).toBe('14')
+      expect(w.find('#workshop .count-n').text()).toBe('15')
     })
 
     // Section h2, group h3, card h4: no level is skipped and none is shared.
@@ -91,7 +91,7 @@ describe('index page', () => {
       const w = await mountSuspended(IndexPage)
       expect(w.findAll('#workshop .group .cab-title').every(t => t.element.tagName === 'H4')).toBe(true)
       expect(w.findAll('#workshop .group .cab-title')).toHaveLength(12)
-      expect(w.findAll('#workshop .bench .cab-title').map(t => t.element.tagName)).toEqual(['H3', 'H3'])
+      expect(w.findAll('#workshop .bench .cab-title').map(t => t.element.tagName)).toEqual(['H3', 'H3', 'H3'])
       expect(w.findAll('#accessibility .cab-title, #casino-machines .cab-title').every(t => t.element.tagName === 'H3')).toBe(true)
       expect(w.findAll('.group')).toHaveLength(2)
     })
@@ -125,7 +125,7 @@ describe('index page', () => {
     expect(w.findAll('.hero .facts li').map(l => l.text())).toEqual([
       `${allItems.length} projects in ${zones.length} sections`, 'All open source', 'Free', 'No sign-ups'
     ])
-    expect(w.find('.hero .facts li').text()).toBe('41 projects in 7 sections')
+    expect(w.find('.hero .facts li').text()).toBe('42 projects in 7 sections')
     expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })

@@ -11,7 +11,7 @@
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
 accessibility tools I built, nineteen case studies, and everything else I make and share,
-forty-one free, open-source projects in all.
+forty-two free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
@@ -29,7 +29,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | Section | Projects | Link |
 | --- | --- | --- |
 | **Accessibility** | 9 tools, all written for work at ICJIA | `metaincognita.com/#accessibility` |
-| **The Workshop** | 14 tools: seven written for work, seven my own; two are in development | `metaincognita.com/#workshop` |
+| **The Workshop** | 15 tools: seven written for work, eight my own; three are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
@@ -110,14 +110,15 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Omsett | `omsett.com` (not live at the moment) | [source](https://github.com/cschweda/omsett) | A free, open-source file converter that runs in the browser (images, audio, documents, data, archives, fonts, subtitles, common video), so your files never touch a server. Taken down on 18 December 2026; its card sits under the "In development" label and links only the source. |
+| Textcroft | `textcroft.com` (not live yet) | [source](https://github.com/cschweda/textcroft) | A free, open-source headless CMS for Node that keeps content in readable files, with REST and GraphQL and no database server. The design is written; nothing runs yet. **In development**; its card sits under an "In development" label and links only the source. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
 The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (seven tools). On my own is seven tools,
+ICJIA address, plus Omsett, v6blick and zoneblick (seven tools). On my own is eight tools,
 written out of curiosity, like everything in the sections after it. Each card's `origin` in
 `app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Tools in
-development, or not live (Omsett and Tirunculus), leave their group for one "In development"
+development, or not live (Omsett, Textcroft and Tirunculus), leave their group for one "In development"
 row at the bottom of the section. Nothing on the page
 is hidden: there is no filter, and an old `?show=work` link opens the whole page.
 
@@ -138,7 +139,7 @@ nothing else is needed.
 
 A project whose site is not up yet carries `notLive: true`: its card prints the domain
 with "not live yet" and links only the source, and the structured data and `/llms.txt`
-point at the repo instead. Omsett, KV103 and Mother Gopher carry it. Drop the flag the day the
+point at the repo instead. Omsett, Textcroft, KV103 and Mother Gopher carry it. Drop the flag the day the
 site goes live.
 
 The Workshop's cards lead with each app's own og:image, copied into

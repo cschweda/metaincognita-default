@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: Textcroft, in development
+- **Textcroft joins The Workshop, in development.** A free, open-source headless CMS for
+  Node that keeps content in files, with REST and GraphQL (`textcroft.com`, not live yet;
+  source at `github.com/cschweda/textcroft`). Its card leads with its og:image and sits
+  between Omsett and Tirunculus in the section's "In development" row. The catalog has
+  forty-two projects.
+
 ### Added: /work and /personal, two pages to hand out
 - **`/work` is every app written for work at ICJIA**: the nine accessibility tools, then
   the Workshop's seven work tools under "Everyday tools", then the nine work case studies.

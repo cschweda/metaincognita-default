@@ -528,6 +528,26 @@ export const zones: Zone[] = [
         notLiveNote: 'offline for now'
       },
       {
+        // In development: only the project files exist, and nothing runs yet. textcroft.com
+        // is registered and does not resolve (checked 2026-12-23): drop `notLive` when a site
+        // goes up, and `status` when the CMS ships, then move the card up into the
+        // alphabetical run. A croft is a small farm.
+        title: 'Textcroft',
+        description: 'A free, open-source headless CMS for Node that keeps your content in readable files, not a database. Write in a visual editor, and any website can read it through REST or GraphQL. The design is written; nothing runs yet.',
+        domain: 'textcroft.com',
+        repo: 'https://github.com/cschweda/textcroft',
+        icon: 'sprout',
+        accent: '#35c15f',
+        badge: 'Headless CMS',
+        badgeNote: 'content in files, no database server',
+        span: 'shot',
+        shot: '/workshop/textcroft.webp',
+        category: 'DeveloperApplication',
+        origin: 'personal',
+        status: 'In development',
+        notLive: true
+      },
+      {
         // In development: the workspace and a one-page teaser at tirunculus.com are
         // done; the course itself is still to be built. Drop `status` when it ships,
         // and move the card up into the alphabetical run.
