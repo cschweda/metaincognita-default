@@ -130,6 +130,15 @@ describe('index page', () => {
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
 
+  // The home page is All: every project, with the total. The other two parts add up to it.
+  it('opens with the All / Work / Personal switch, on All', async () => {
+    const w = await mountSuspended(IndexPage)
+    const parts = w.findAll('.hero nav.switch a')
+    expect(parts.map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href'), a.attributes('aria-current')])).toEqual([
+      ['All 43 projects', '/', 'page'], ['Work 17 apps', '/work', undefined], ['Personal 26 projects', '/personal', undefined]
+    ])
+  })
+
   // 01 to 07 run without a break: nothing sits between two numbered sections.
   it('runs in order: headline, section index, the seven sections together, then case studies', async () => {
     const w = await mountSuspended(IndexPage)
