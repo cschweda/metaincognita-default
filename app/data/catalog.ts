@@ -368,6 +368,21 @@ export const zones: Zone[] = [
         origin: 'personal'
       },
       {
+        title: 'ICJIA GraphQL Playground',
+        description: 'Write and test queries against any public GraphQL API, with suggestions from its own schema. Every API keeps its own tabs, and your work is saved in your browser.',
+        domain: 'playground.icjia.app',
+        caseStudy: 'graphql-playground',
+        repo: 'https://github.com/ICJIA/graphql-playground',
+        icon: 'braces',
+        accent: '#34d399',
+        badge: 'Any GraphQL API',
+        badgeNote: 'no setup, no sign-up',
+        span: 'shot',
+        shot: '/workshop/graphql-playground.webp',
+        category: 'DeveloperApplication',
+        origin: 'work'
+      },
+      {
         title: 'ICJIA Markdown Editor 2.0',
         description: 'Accessible Markdown editor for ICJIA researchers. Write, preview and export Markdown documents.',
         domain: 'markdown.icjia.cloud',
