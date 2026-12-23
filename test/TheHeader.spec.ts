@@ -9,12 +9,12 @@ const current = (w: Wrapper) => w.findAll('nav.row a[aria-current]').map(a => [a
 afterEach(async () => { await useRouter().replace('/') })
 
 describe('TheHeader', () => {
-  // Root-relative, never bare hashes: a bare #projects goes nowhere from /about.
+  // Root-relative, so they work from every page.
   it.each(['/', '/about', '/work', '/case-studies', '/work/squish'])('links the same five places, then GitHub, from %s', async (route) => {
     const w = await at(route)
     for (const nav of ['nav.row', '#site-menu']) {
       expect(w.findAll(`${nav} a`).map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href')])).toEqual([
-        ['Work', '/work'], ['Personal', '/personal'], ['Case studies', '/case-studies'], ['Projects', '/#projects'], ['About', '/about'],
+        ['All projects', '/'], ['Work', '/work'], ['Personal', '/personal'], ['Case studies', '/case-studies'], ['About me', '/about'],
         ['GitHub ↗ — opens in a new tab', 'https://github.com/cschweda']
       ])
     }
@@ -34,15 +34,15 @@ describe('TheHeader', () => {
   })
 
   it('marks the page you are on, and the section a case study belongs to', async () => {
-    expect(current(await at('/'))).toEqual([])
-    expect(current(await at('/about'))).toEqual([['About', 'page']])
+    expect(current(await at('/'))).toEqual([['All projects', 'page']])
+    expect(current(await at('/about'))).toEqual([['About me', 'page']])
     expect(current(await at('/case-studies'))).toEqual([['Case studies', 'page']])
     // /work is the work apps, not the case studies, though the studies live under it
     expect(current(await at('/work'))).toEqual([['Work', 'page']])
     expect(current(await at('/personal'))).toEqual([['Personal', 'page']])
     expect(current(await at('/work/squish'))).toEqual([['Case studies', 'true']])
     // Netlify can add a trailing slash to a prerendered folder
-    expect(current(await at('/about/'))).toEqual([['About', 'page']])
+    expect(current(await at('/about/'))).toEqual([['About me', 'page']])
   })
 
   it('folds the links behind a real button that says whether it is open', async () => {
