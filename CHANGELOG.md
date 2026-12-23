@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: All, in the Work and Personal switch
+- **The switch has three parts, and the home page has it too**: All (43 projects), Work
+  (17 apps) and Personal (26 projects). The home page is All. They are three pages, not a
+  filter, so each has its own address and nothing is hidden.
+
 ### Changed: textcroft.com is up
 - **Textcroft's card and case study link its landing page.** The CMS itself is still in
   development, and the card stays in that row.

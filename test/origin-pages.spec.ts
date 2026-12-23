@@ -53,9 +53,9 @@ describe('/work and /personal', () => {
     expect(end[1]!.attributes('href')).toBe(other)
   })
 
-  it.each([['/work', Work, 'Work 17 apps'], ['/personal', Personal, 'Personal 26 projects']] as const)('%s fills its own half of the switch', async (route, page, text) => {
+  it.each([['/work', Work, 'Work 17 apps'], ['/personal', Personal, 'Personal 26 projects']] as const)('%s fills its own part of the switch', async (route, page, text) => {
     const w = await mountSuspended(page, { route })
-    expect(w.findAll('nav.switch a').map(a => a.attributes('href'))).toEqual(['/work', '/personal'])
+    expect(w.findAll('nav.switch a').map(a => a.attributes('href'))).toEqual(['/', '/work', '/personal'])
     const here = w.findAll('nav.switch a[aria-current="page"]')
     expect(here.map(a => a.text().replace(/\s+/g, ' '))).toEqual([text])
     expect(here[0]!.attributes('href')).toBe(route)

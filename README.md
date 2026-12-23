@@ -121,7 +121,8 @@ written out of curiosity, like everything in the sections after it. Each card's 
 `app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Tools in
 development, or not live (Omsett, Textcroft and Tirunculus), leave their group for one "In development"
 row at the bottom of the section. Nothing on the page
-is hidden: there is no filter, and an old `?show=work` link opens the whole page.
+is hidden: the All / Work / Personal switch at the top (`OriginSwitch.vue`) links three pages,
+`/`, `/work` and `/personal`; there is no filter, and an old `?show=work` link opens the whole page.
 
 The thirteen tools under the ICJIA organization (the GraphQL Playground, the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
 Accessibility Portal, the Fleet Audit, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
