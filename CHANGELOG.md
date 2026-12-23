@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: textcroft.com is up
+- **Textcroft's card and case study link its landing page.** The CMS itself is still in
+  development, and the card stays in that row.
+
 ### Added: the ICJIA GraphQL Playground, with a case study
 - **The ICJIA GraphQL Playground joins The Workshop's work tools** (`playground.icjia.app`,
   source at `github.com/ICJIA/graphql-playground`). Its card leads with its og:image and
