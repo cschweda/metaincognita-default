@@ -277,6 +277,37 @@ export const caseStudies: CaseStudy[] = [
     ]
   },
   {
+    slug: 'graphql-playground',
+    title: 'One page for every API',
+    description: 'How Christopher Schweda built the ICJIA GraphQL Playground, a free, open-source page for writing and testing queries against any public GraphQL API.',
+    summary: 'Write and test queries against any public GraphQL API, on a page that remembers each one.',
+    tags: ['Developer tools', 'security'],
+    group: 'work',
+    project: 'ICJIA GraphQL Playground',
+    role: 'Designer and developer',
+    madeAt: 'Illinois Criminal Justice Information Authority (ICJIA)',
+    started: '2026-02',
+    updated: '2026-12-23',
+    figuresAsOf: '2026-12-23',
+    stack: 'Nuxt 4, Vue 3, TypeScript, CodeMirror 6, Netlify Functions',
+    live: 'https://playground.icjia.app',
+    source: 'https://github.com/ICJIA/graphql-playground',
+    see: [
+      { label: 'Try it', href: 'https://playground.icjia.app' },
+      { label: 'Read the security review', href: 'https://github.com/ICJIA/graphql-playground#red-team--blue-team-review-december-23-2026' },
+      { label: 'Read the code', href: 'https://github.com/ICJIA/graphql-playground' }
+    ],
+    image: {
+      src: '/work/graphql-playground.webp',
+      width: 1440,
+      height: 900,
+      alt: 'The playground, connected to a public API about the cartoon Rick and Morty. On the left is a nine-line query asking for each character’s name, species and status. On the right is the answer, a list that starts with Rick Sanchez, Human, Alive. A round green button between them runs the query.'
+    },
+    more: [
+      { src: '/work/graphql-playground-docs.webp', width: 1440, height: 900, alt: 'The Schema Explorer, a panel open over the right side of the playground. Under a search box it lists the nine queries this API accepts, such as character, characters and episodes, each with the values it takes and the type it returns. A collapsed heading below reads Types (17).' }
+    ]
+  },
+  {
     slug: 'a11yblick',
     title: 'Two engines, one honest score',
     description: 'How Christopher Schweda built a11yblick, a free, self-hosted accessibility monitor for one website or many, on two open-source engines, Alfa and axe-core. Pre-release.',
