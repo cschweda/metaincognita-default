@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { allItems, type Zone } from '~/data/catalog'
+import type { Zone } from '~/data/catalog'
 import { caseStudies } from '~/data/caseStudies'
 import { SITE } from '~/data/site'
 
@@ -26,29 +26,13 @@ const props = defineProps<{
 const count = computed(() => props.sections.reduce((n, z) => n + z.items.length, 0))
 const studies = caseStudies.filter(s => s.group === props.group)
 const plain = computed(() => props.title.replace(props.titleAccent, '').trim())
-
-// The switch between the pair, on both pages in the same place: the page you are on is
-// the solid half. Each half says how much is behind it.
-const work = allItems.filter(i => i.origin === 'work').length
-const pair = [
-  { group: 'work', to: '/work', label: 'Work', note: countLabel(work, 'app') },
-  { group: 'personal', to: '/personal', label: 'Personal', note: countLabel(allItems.length - work, 'project') }
-] as const
 const n = (i: number) => String(i + 1).padStart(2, '0')
 </script>
 
 <template>
   <main>
     <header class="wrap g12 hero">
-      <nav class="col-span-12 switch" aria-label="Work or personal">
-        <ul>
-          <li v-for="p in pair" :key="p.to">
-            <NuxtLink v-slot="{ href, navigate }" :to="p.to" custom>
-              <a :href="href" :aria-current="p.group === group ? 'page' : undefined" @click="navigate"><b>{{ p.label }}</b> <span>{{ p.note }}</span></a>
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
+      <OriginSwitch class="col-span-12" :current="group" />
       <p class="col-span-12 who">{{ SITE.name }}</p>
       <h1 class="col-span-12 h1">{{ plain }} <br><span class="signal">{{ titleAccent }}</span></h1>
 
@@ -110,15 +94,6 @@ const n = (i: number) => String(i + 1).padStart(2, '0')
 <style scoped>
 .hero { padding-top: clamp(28px, 3.4vw, 48px); }
 
-/* Two halves of one box. The page you are on is filled; the other is an outline. */
-.switch ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px; border: 2px solid var(--color-paper); }
-.switch a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; height: 100%; padding: 12px 16px; }
-@media (max-width: 479px) { .switch a { display: grid; justify-content: start; align-content: start; } }
-.switch b { font-size: 20px; letter-spacing: -0.02em; }
-.switch span { font-size: 15px; color: var(--color-body); }
-.switch a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.switch a[aria-current] { background: var(--color-signal); color: var(--color-ink); }
-.switch a[aria-current] span { color: inherit; }
 .who { margin-top: clamp(32px, 4vw, 60px); font-size: clamp(20px, 1.9vw, 28px); font-weight: 700; letter-spacing: -0.02em; }
 .h1 {
   margin: clamp(16px, 2vw, 28px) 0 0;

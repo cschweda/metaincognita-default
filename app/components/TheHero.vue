@@ -2,13 +2,14 @@
 import { SITE } from '~/data/site'
 import { zones, allItems } from '~/data/catalog'
 
-// The opening: the site's headline, what is on it in figures, who made it and how to
+// The opening: the switch to Work and Personal, the site's headline, what is on it in figures, who made it and how to
 // reach them. It carries the #projects anchor, so "Projects" lands on the top of the page.
 </script>
 
 <template>
   <section id="projects" class="wrap top" aria-labelledby="hero-h">
     <div class="g12 hero">
+      <OriginSwitch class="col-span-12" current="all" />
       <p class="col-span-12 who">{{ SITE.name }}</p>
       <h1 id="hero-h" class="col-span-12 h1">
         Built out of curiosity. <br><span class="signal">Given away.</span>
@@ -51,9 +52,9 @@ import { zones, allItems } from '~/data/catalog'
 <style scoped>
 /* a link to #projects stops at the very top, clear of the bar */
 .top { scroll-margin-top: 88px; }
-.hero { padding-top: clamp(48px, 7vw, 104px); }
+.hero { padding-top: clamp(28px, 3.4vw, 48px); }
 
-.who { font-size: clamp(20px, 1.9vw, 28px); font-weight: 700; letter-spacing: -0.02em; }
+.who { margin-top: clamp(32px, 4vw, 60px); font-size: clamp(20px, 1.9vw, 28px); font-weight: 700; letter-spacing: -0.02em; }
 
 .h1 {
   margin: clamp(16px, 2vw, 28px) 0 0;
