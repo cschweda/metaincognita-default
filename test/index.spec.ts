@@ -151,7 +151,7 @@ describe('index page', () => {
     expect(w.find('#case-studies a.all').text()).toBe('All 21 case studies')
   })
 
-  // "Projects" in the top bar and "All projects" on /about link /#projects: the top of the page.
+  // "All projects" on /about links /#projects: the top of the page.
   it('puts the #projects anchor on the opening, so a link to it lands at the top', async () => {
     const w = await mountSuspended(IndexPage)
     expect(w.find('main').element.firstElementChild!.id).toBe('projects')

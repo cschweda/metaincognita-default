@@ -8,16 +8,16 @@ import { SITE } from '~/data/site'
 interface Link { to: string, label: string, under?: string | false }
 
 const LINKS = [
+  { to: '/', label: 'All projects', under: false },
   { to: '/work', label: 'Work', under: false },
   { to: '/personal', label: 'Personal' },
   { to: '/case-studies', label: 'Case studies', under: '/work/' },
-  { to: '/#projects', label: 'Projects' },
-  { to: '/about', label: 'About' }
+  { to: '/about', label: 'About me' }
 ] as Link[]
 
 // Without JavaScript the button can do nothing, so a phone gets the links outright.
 useHead({
-  noscript: [{ innerHTML: '<style>@media (max-width: 767px) { #site-menu { display: block !important } .menu-btn { display: none !important } .site-header { position: static !important } }</style>' }]
+  noscript: [{ innerHTML: '<style>@media (max-width: 839px) { #site-menu { display: block !important } .menu-btn { display: none !important } .site-header { position: static !important } }</style>' }]
 })
 
 const route = useRoute()
@@ -25,8 +25,8 @@ const route = useRoute()
 const path = computed(() => route.path.replace(/(.)\/$/, '$1'))
 
 /**
- * `page` for the page itself, `true` for the section it belongs to. Projects is part of a
- * page, so never. The case studies are listed at /case-studies but live under /work/, and
+ * `page` for the page itself, `true` for the section it belongs to. All projects is the home page and
+ * nothing under it. The case studies are listed at /case-studies but live under /work/, and
  * /work itself is another page (the apps written for work): Case studies names that
  * folder as its own, and Work has nothing under it.
  */
@@ -62,7 +62,7 @@ function onWide(e: MediaQueryListEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKey)
-  wide = window.matchMedia('(min-width: 768px)')
+  wide = window.matchMedia('(min-width: 840px)')
   wide.addEventListener('change', onWide)
 })
 onBeforeUnmount(() => {
@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
         <ul>
           <li v-for="l in LINKS" :key="l.to">
             <NuxtLink v-slot="{ href, navigate }" :to="l.to" custom>
-              <a :href="href" :aria-current="current(l)" @click="navigate">{{ l.label }}</a>
+              <a :href="href" :aria-current="current(l)" @click="(e) => { if (l.to === '/') toTop(); navigate(e) }">{{ l.label }}</a>
             </NuxtLink>
           </li>
           <li>
@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
       <ul class="wrap">
         <li v-for="l in LINKS" :key="l.to">
           <NuxtLink v-slot="{ href, navigate }" :to="l.to" custom>
-            <a :href="href" :aria-current="current(l)" @click="(e) => { close(); navigate(e) }">{{ l.label }}</a>
+            <a :href="href" :aria-current="current(l)" @click="(e) => { close(); if (l.to === '/') toTop(); navigate(e) }">{{ l.label }}</a>
           </NuxtLink>
         </li>
         <li>
@@ -195,7 +195,7 @@ onBeforeUnmount(() => {
 }
 .panel a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-@media (min-width: 768px) {
+@media (min-width: 840px) {
   .row { display: block; }
   .menu-btn { display: none; }
   /* the row is showing; a menu left open must not linger under it */
