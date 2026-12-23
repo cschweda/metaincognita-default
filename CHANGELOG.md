@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: the ICJIA GraphQL Playground, with a case study
+- **The ICJIA GraphQL Playground joins The Workshop's work tools** (`playground.icjia.app`,
+  source at `github.com/ICJIA/graphql-playground`). Its card leads with its og:image and
+  links the study. The catalog has forty-three projects, seventeen of them work.
+- **`/work/graphql-playground`, "One page for every API"**: what a playground is for, how
+  this one reaches any API safely, what its December 23, 2026 security review found, and
+  what it doesn't do. There are twenty-one case studies now, ten of them work.
+
 ### Fixed: the Drafter case study's sample script
 - **The scene shows its line breaks again.** It had been running together as one line.
 

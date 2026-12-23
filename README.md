@@ -10,8 +10,8 @@
 &nbsp;[![Deployed on Netlify](https://img.shields.io/badge/Netlify-deployed-00C7B7?logo=netlify&logoColor=white)](https://metaincognita.com)
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
-accessibility tools I built, twenty case studies, and everything else I make and share,
-forty-two free, open-source projects in all.
+accessibility tools I built, twenty-one case studies, and everything else I make and share,
+forty-three free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
@@ -20,7 +20,7 @@ forty-two free, open-source projects in all.
 | `/` | The headline and an introduction, the seven numbered sections with the accessibility tools first, then four case studies |
 | `/work` | Every app written for work at ICJIA on one page, to hand out: the accessibility tools, then the everyday tools, then their case studies, and a link back to the home page. It reads the same catalog as the home page (`origin: 'work'`) |
 | `/personal` | The same page for everything that is not work: the Workshop's personal tools and every section after it, then their case studies |
-| `/case-studies` | Twenty case studies: nine made at ICJIA, the Illinois Criminal Justice Information Authority, and eleven of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
+| `/case-studies` | Twenty-one case studies: ten made at ICJIA, the Illinois Criminal Justice Information Authority, and eleven of my own, the three frotz, Inc. tools grouped together. Each has a one-line tagline saying what sets it apart |
 | `/accessibility` | Every accessibility tool on one page, to hand out: the live ones, then any in development, then their case studies. It reads the same catalog as the home page's Accessibility section |
 | `/about` | Background, the people who taught me, and how to get in touch |
 
@@ -29,7 +29,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | Section | Projects | Link |
 | --- | --- | --- |
 | **Accessibility** | 9 tools, all written for work at ICJIA | `metaincognita.com/#accessibility` |
-| **The Workshop** | 15 tools: seven written for work, eight my own; three are in development | `metaincognita.com/#workshop` |
+| **The Workshop** | 16 tools: eight written for work, eight my own; three are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
@@ -37,7 +37,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | **Retro Games, Tools and Simulations** | 6 projects, two in development | `metaincognita.com/#retro-games-tools-and-simulations` |
 
 `metaincognita.com/#projects` is the top of the home page. The Workshop's two
-groups can be linked too: `metaincognita.com/#workshop-work` for the six finished ICJIA tools and
+groups can be linked too: `metaincognita.com/#workshop-work` for the seven finished ICJIA tools and
 `#workshop-personal` for my own. Old anchors (`#pit`, `#machines`, `#fiction`, `#arcade`, `#retro-games`,
 `#retro-games-and-tools`) still work, through `LEGACY_ANCHORS` in `app/data/catalog.ts`.
 
@@ -100,6 +100,7 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | aiden-portal | `aiden-portal.netlify.app` (demo) | [source](https://github.com/cschweda/aiden-portal) | A dashboard for a Fellow Aiden coffee brewer — live brew trace, profiles, schedules, brew log, descale tally — reachable only over Tailscale. The link is the demo, on invented data. |
 | Drafter | `drafter.dev` | [source](https://github.com/cschweda/drafter) | Screenplays and stage plays in plain-text Fountain, with the formatted pages building as you type; novels in Markdown. |
 | Fotobogen | `fotobogen.com` | [source](https://github.com/cschweda/fotobogen) | Free, open-source software for running your own photo website: install it, upload your pictures, publish them at your own address. |
+| ICJIA GraphQL Playground | `playground.icjia.app` | [source](https://github.com/ICJIA/graphql-playground) | Write and test queries against any public GraphQL API, with suggestions from its own schema; each API keeps its own tabs, saved in the browser. |
 | ICJIA Markdown Editor 2.0 | `markdown.icjia.cloud` | [source](https://github.com/ICJIA/icjia-markdown-editor-2026) | An accessible Markdown editor for ICJIA researchers: write, preview and export. |
 | Ipsumify | `ipsumify.com` | [source](https://github.com/ICJIA/ipsumify-next-2026) | Lorem ipsum placeholder text with Markdown support, themed variants and a free public API. |
 | MetaPeek | `metapeek.icjia.app` | [source](https://github.com/ICJIA/icjia-metapeek) | Inspect, preview and fix a page's HTML meta tags and Open Graph markup, with share previews for seven platforms. |
@@ -115,14 +116,14 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 
 The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (seven tools). On my own is eight tools,
+ICJIA address, plus Omsett, v6blick and zoneblick (eight tools). On my own is eight tools,
 written out of curiosity, like everything in the sections after it. Each card's `origin` in
 `app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Tools in
 development, or not live (Omsett, Textcroft and Tirunculus), leave their group for one "In development"
 row at the bottom of the section. Nothing on the page
 is hidden: there is no filter, and an old `?show=work` link opens the whole page.
 
-The twelve tools under the ICJIA organization (the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
+The thirteen tools under the ICJIA organization (the GraphQL Playground, the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
 Accessibility Portal, the Fleet Audit, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organization.
 
@@ -145,8 +146,8 @@ site goes live.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are fourteen tools, two to a row
-on a wide screen: twelve finished, then the two in development.
+site), so its picture was made for this page. There are sixteen tools, two to a row
+on a wide screen: thirteen finished, then the three in development.
 
 ### VogelTronics — A Fictional History
 
