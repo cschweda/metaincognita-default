@@ -111,7 +111,7 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Omsett | `omsett.com` (not live at the moment) | [source](https://github.com/cschweda/omsett) | A free, open-source file converter that runs in the browser (images, audio, documents, data, archives, fonts, subtitles, common video), so your files never touch a server. Taken down on 18 December 2026; its card sits under the "In development" label and links only the source. |
-| Textcroft | `textcroft.com` (not live yet) | [source](https://github.com/cschweda/textcroft) | A free, open-source headless CMS for Node that keeps content in readable files, with REST and GraphQL and no database server. The design is written; nothing runs yet. **In development**; its card sits under an "In development" label and links only the source. |
+| Textcroft | `textcroft.com` (landing page) | [source](https://github.com/cschweda/textcroft) | A free, open-source headless CMS for Node that keeps content in readable files, with REST and GraphQL and no database server. The design is written; nothing runs yet. **In development**; its card sits under an "In development" label. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
 The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
@@ -140,7 +140,7 @@ nothing else is needed.
 
 A project whose site is not up yet carries `notLive: true`: its card prints the domain
 with "not live yet" and links only the source, and the structured data and `/llms.txt`
-point at the repo instead. Omsett, Textcroft, KV103 and Mother Gopher carry it. Drop the flag the day the
+point at the repo instead. Omsett, KV103 and Mother Gopher carry it. Drop the flag the day the
 site goes live.
 
 The Workshop's cards lead with each app's own og:image, copied into

@@ -435,7 +435,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     // Nothing runs yet: this is the story of the design. The picture is a diagram, and says
-    // so. Add `live`, a real screenshot and the tests' results as they come.
+    // so. `live` is a landing page. Add a real screenshot and the tests' results as they come.
     slug: 'textcroft',
     title: 'A CMS you can walk away from',
     description: 'How Christopher Schweda is designing Textcroft, a free, open-source headless CMS that keeps every page in a readable text file instead of a database. In development.',
@@ -449,10 +449,12 @@ export const caseStudies: CaseStudy[] = [
     updated: '2026-12-23',
     figuresAsOf: '2026-12-23',
     stack: 'Planned: Nuxt 4, TypeScript, TipTap, GraphQL Yoga, SQLite, Git',
-    // No `live`: textcroft.com is registered, and nothing is served there yet.
+    live: 'https://textcroft.com',
     source: 'https://github.com/cschweda/textcroft',
     see: [
-      { label: 'Read the plan, and follow the code', href: 'https://github.com/cschweda/textcroft' }
+      { label: 'Visit the landing page', href: 'https://textcroft.com' },
+      { label: 'Read the design', href: 'https://github.com/cschweda/textcroft/blob/main/docs/design.md' },
+      { label: 'Follow the code', href: 'https://github.com/cschweda/textcroft' }
     ],
     image: {
       src: '/work/textcroft.webp',
