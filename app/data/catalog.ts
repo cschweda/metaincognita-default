@@ -547,14 +547,14 @@ export const zones: Zone[] = [
         // yet. textcroft.com went up on 2026-12-23. Drop `status` when the CMS ships, then move
         // the card up into the alphabetical run. A croft is a small farm.
         title: 'Textcroft',
-        description: 'A free, open-source headless CMS for Node that keeps your content in readable files, not a database. Write in a visual editor, and any website can read it through REST or GraphQL. The design is written; nothing runs yet.',
+        description: 'A free, open-source headless CMS for Node that keeps your content in readable files, or in SQLite if you’d rather. Write in a visual editor, and any website can read it through REST or GraphQL. The design is written; nothing runs yet.',
         domain: 'textcroft.com',
         caseStudy: 'textcroft',
         repo: 'https://github.com/cschweda/textcroft',
         icon: 'sprout',
         accent: '#35c15f',
         badge: 'Headless CMS',
-        badgeNote: 'content in files, no database server',
+        badgeNote: 'files or SQLite, no database server',
         span: 'shot',
         shot: '/workshop/textcroft.webp',
         category: 'DeveloperApplication',
