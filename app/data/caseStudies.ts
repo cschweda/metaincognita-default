@@ -438,7 +438,7 @@ export const caseStudies: CaseStudy[] = [
     // so. `live` is a landing page. Add a real screenshot and the tests' results as they come.
     slug: 'textcroft',
     title: 'A CMS you can walk away from',
-    description: 'How Christopher Schweda is designing Textcroft, a free, open-source headless CMS that keeps every page in a readable text file instead of a database. In development.',
+    description: 'How Christopher Schweda is designing Textcroft, a free, open-source headless CMS that keeps every page in a readable text file, or in SQLite if you choose. In development.',
     summary: 'A headless CMS, still being designed, that keeps every page in a file you can open without it.',
     tags: ['Publishing', 'software design', 'in development'],
     group: 'personal',
