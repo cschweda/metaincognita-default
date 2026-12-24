@@ -38,6 +38,12 @@ There is always the kale.`
 
     <p>Any text editor can open that. So can a search tool, a script, or whatever replaces Textcroft one day. Every published version is kept in Git, the system programmers use to track changes, so an old one can be read or brought back.</p>
 
+    <h2>Or one small database</h2>
+
+    <p>Files are the default. Some people would still rather have a database, so Textcroft will offer one: SQLite. It’s small and simple, the whole thing is a single file, and it’s fast enough for most blogs and text-based sites. It will hold the same text the files would, so a site can switch either way.</p>
+
+    <p>That’s the only database it will have. The others need a server of their own, and doing without one is the point.</p>
+
     <h2>Nobody has to see the marks</h2>
 
     <p>Most people who edit a website don’t want to learn Markdown, and shouldn’t need to. They’ll get a visual editor, with a form for each component. The file underneath stays clean.</p>
@@ -76,7 +82,7 @@ There is always the kale.`
     <p>A croft is a small farm, usually worked by the family that lives on it. That’s about the size I have in mind.</p>
 
     <template #under-the-hood>
-      <p>There is one source of truth, the files. A SQLite index sits beside them so that lists can be filtered, sorted and searched quickly. Delete the index and it’s rebuilt from the files. Accounts, sessions and API tokens go in a second SQLite file, which never enters Git. Neither needs a database server.</p>
+      <p>By default there is one source of truth, the files. A SQLite index sits beside them so that lists can be filtered, sorted and searched quickly. Delete the index and it’s rebuilt from the files. Accounts, sessions and API tokens go in a second SQLite file, which never enters Git. Neither needs a database server.</p>
 
       <p>There will be two ways to read and write content, REST and GraphQL. Both are thin layers over one service, which holds the permissions and the publishing checks. One set of tests will run every case through both and compare the answers.</p>
 

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: Textcroft offers SQLite as well as files
+- **The card, its picture and the case study say so.** Files are still the default.
+
 ### Added: All, in the Work and Personal switch
 - **The top bar and the phone menu now read All projects, Work, Personal, Case
   studies, About me and GitHub.** All projects is the home page. It takes the place of
