@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: Flameout's picture
+- **The Flameout card shows the game's new og:image**: one flight through a candy land, a
+  neon city and the Vegas strip, past a pigeon in goggles. The old one was a dark starfield.
+
 ### Changed: Textcroft offers SQLite as well as files
 - **The card, its picture and the case study say so.** Files are still the default.
 
