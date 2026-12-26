@@ -714,6 +714,18 @@ export const zones: Zone[] = [
         shot: '/workshop/flameout.webp'
       },
       {
+        title: 'Loose Cannons',
+        description: 'Four ships hide on a small sea, and two dice pick each shot. Place your fleet, chase the point, and see what one more missile is really worth.',
+        domain: 'loose-cannons.netlify.app',
+        repo: 'https://github.com/cschweda/loose-cannons',
+        icon: 'anchor',
+        accent: '#2fd3c0',
+        badge: 'Real dice odds',
+        badgeNote: 'one more shot?',
+        span: 'shot',
+        shot: '/workshop/loose-cannons.webp'
+      },
+      {
         title: 'Pachinko Parlor',
         description: 'Ball-drop physics and payout pockets, with the odds behind the pins laid bare.',
         domain: 'pachinko.metaincognita.com',

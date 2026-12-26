@@ -125,7 +125,7 @@ describe('index page', () => {
     expect(w.findAll('.hero .facts li').map(l => l.text())).toEqual([
       `${allItems.length} projects in ${zones.length} sections`, 'All open source', 'Free', 'No sign-ups'
     ])
-    expect(w.find('.hero .facts li').text()).toBe('44 projects in 7 sections')
+    expect(w.find('.hero .facts li').text()).toBe('45 projects in 7 sections')
     expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
@@ -135,7 +135,7 @@ describe('index page', () => {
     const w = await mountSuspended(IndexPage)
     const parts = w.findAll('.hero nav.switch a')
     expect(parts.map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href'), a.attributes('aria-current')])).toEqual([
-      ['All 44 projects', '/', 'page'], ['Work 17 apps', '/work', undefined], ['Personal 27 projects', '/personal', undefined]
+      ['All 45 projects', '/', 'page'], ['Work 17 apps', '/work', undefined], ['Personal 28 projects', '/personal', undefined]
     ])
   })
 
