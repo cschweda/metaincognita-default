@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all forty-four apps', () => {
-    expect(allItems).toHaveLength(44)
-    expect(zones.map(z => z.items.length)).toEqual([9, 16, 3, 4, 5, 1, 6])
+  it('carries all forty-five apps', () => {
+    expect(allItems).toHaveLength(45)
+    expect(zones.map(z => z.items.length)).toEqual([9, 16, 3, 4, 6, 1, 6])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -180,7 +180,7 @@ describe('catalog', () => {
     expect(zones[0]!.items.map(i => i.title)).toEqual([
       'ICJIA Accessibility Audit', 'a11yblick', 'axecap', 'contrastcap', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'lightcap', 'viewcap', 'voicecap'
     ])
-    expect(catalogItems).toHaveLength(35)
+    expect(catalogItems).toHaveLength(36)
     expect(catalogItems.some(i => zones[0]!.items.includes(i))).toBe(false)
   })
 
