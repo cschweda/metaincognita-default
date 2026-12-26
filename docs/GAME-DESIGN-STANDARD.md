@@ -174,7 +174,7 @@ Shadows are soft and there is one light, from above. Cards, dice, chips and the 
 | Page | Video | Table | What it is for |
 |---|---|---|---|
 | Setup `/` | ✓ | ✓ | Pick and start. **Two columns from 1000 px: choices left, a sticky start panel right.** One column below that, with the start panel first. The defaults are ready to play. A session in progress offers "Back to the game" before "Start over" |
-| Game | ✓ | ✓ | Game and controls on one 1280 × 800 screen. On a phone, the controls come straight after the game |
+| Game | ✓ | ✓ | Game and controls on one 1280 × 800 screen, main button included, with the X-ray on. On a phone, the controls come straight after the game |
 | Lab `/lab` | ✓ | ✓ | Runs the real engine by the thousand. Ends in one sentence that says what happened, then the table, then a picture |
 | Learn `/learn` | ✓ | ✓ | Short lessons that compute live from the engine, and a glossary |
 | Story `/story` | ✓ | in Learn | The true history, with links to every source. Legends are called legends |
@@ -221,7 +221,7 @@ It should always be plain that you are playing for money, even though it isn't r
 - For **trying** or **learning** something. Never for a big bet, a long session or a big win.
 - About twelve: bronze for first tries, silver for the lab and X-ray, gold for finishing a set, one platinum for the rest.
 - Kept under their own key, so starting over doesn't clear them. Two open tabs merge.
-- The notice appears bottom right on wide screens and bottom left on phones, for 4.5 seconds, and can be closed.
+- The notice appears bottom left for 4.5 seconds and can be closed. It must never cover the main button, which sits bottom right on wide screens.
 
 ## 11. Share picture, README, search and security
 
@@ -288,5 +288,6 @@ It should always be plain that you are playing for money, even though it isn't r
 | Bets on a layout, wheel physics | roulette |
 | Dice, study mode | craps |
 | Physics toys, print-style art | pachinko |
+| Exact odds for a small game, dragging pieces on a board | seabattle |
 
 *When a new game needs a rule this page doesn't have, add the rule here in the same week.*
