@@ -738,6 +738,18 @@ export const zones: Zone[] = [
         shot: '/workshop/slots.webp'
       },
       {
+        title: 'Two-Bit Downs',
+        description: 'Five toy horses run around a table, 1990s casino style. Pick the two that finish first and second, and see what the odds board really pays.',
+        domain: 'two-bit-downs.netlify.app',
+        repo: 'https://github.com/cschweda/metaincognita-horserace',
+        icon: 'trophy',
+        accent: '#e8b04a',
+        badge: 'Odds on show',
+        badgeNote: 'pretend quarters only',
+        span: 'shot',
+        shot: '/workshop/two-bit-downs.webp'
+      },
+      {
         title: 'Video Poker Trainer',
         description: 'Optimal play, pay-table literacy and bankroll management, taught one hand at a time.',
         domain: 'videopoker.metaincognita.com',
