@@ -11,7 +11,7 @@
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
 accessibility tools I built, twenty-one case studies, and everything else I make and share,
-forty-three free, open-source projects in all.
+forty-four free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
@@ -32,7 +32,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | **The Workshop** | 16 tools: eight written for work, eight my own; three are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
-| **Casino Machines** | 4 simulations, on the same terms | `metaincognita.com/#casino-machines` |
+| **Casino Machines** | 5 simulations, on the same terms | `metaincognita.com/#casino-machines` |
 | **Interactive Fiction** | 1 suite, frotz, Inc.: browser tools for Infocom-style text adventures | `metaincognita.com/#interactive-fiction` |
 | **Retro Games, Tools and Simulations** | 6 projects, two in development | `metaincognita.com/#retro-games-tools-and-simulations` |
 
@@ -185,6 +185,7 @@ fine print says which real trademarks are not used.
 | Flameout | `flameout.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-flameout) | A crash-game simulator: climb, cash out, then see why the house always wins. |
 | Pachinko Parlor | `pachinko.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-pachinko) | Ball-drop physics and payout pockets, with the odds laid bare. |
 | Slots Simulator | `slots.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-slots) | Reel strips, virtual-reel weights and exact house edge across eight archetypes. |
+| Two-Bit Downs | `two-bit-downs.netlify.app` | [source](https://github.com/cschweda/metaincognita-horserace) | A mechanical horse race of toy horses: bet on first and second, with the odds on show. |
 | Video Poker Trainer | `videopoker.metaincognita.com` | [source](https://github.com/cschweda/metaincognita-video-poker) | Optimal play, pay-table literacy and bankroll management. |
 
 ### Interactive Fiction — frotz, Inc.

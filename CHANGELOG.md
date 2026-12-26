@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: Two-Bit Downs, in Casino Machines
+- **A mechanical horse race**: five toy horses, pretend quarters, and the odds on show.
+  44 projects now, five of them casino machines.
+
 ### Changed: PachinkoParlor's picture
 - **The card shows the game's new og:image**: the board between Mount Fuji and a great
   curling wave, in the manner of a Japanese woodblock print.
