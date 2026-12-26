@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: PachinkoParlor's picture
+- **The card shows the game's new og:image**: the board between Mount Fuji and a great
+  curling wave, in the manner of a Japanese woodblock print.
+
+### Changed: the Video Poker Trainer's picture
+- **The card shows the trainer's new og:image**: a royal flush in front of its three casino
+  looks, a Venetian canal, a flower garden and a neon strip.
+
 ### Changed: Flameout's picture
 - **The Flameout card shows the game's new og:image**: one flight through a candy land, a
   neon city and the Vegas strip, past a pigeon in goggles. The old one was a dark starfield.
