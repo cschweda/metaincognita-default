@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: Loose Cannons, in Casino Machines
+- **A casino sea battle**: hidden ships, two dice and pretend money, with the odds on show.
+  45 projects now, six of them casino machines.
+
 ### Added: Two-Bit Downs, in Casino Machines
 - **A mechanical horse race**: five toy horses, pretend quarters, and the odds on show.
   44 projects now, five of them casino machines.
