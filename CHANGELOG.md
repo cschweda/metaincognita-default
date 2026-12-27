@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: every page opens at the address the sitemap gives
+- **`/about` and the 26 other pages below the home page no longer redirect to an address
+  with a slash.** The sitemap and each page's canonical give the address without one, so
+  search engines were sent in a circle.
+
 ### Added: Loose Cannons, in Casino Machines
 - **A casino sea battle**: hidden ships, two dice and pretend money, with the odds on show.
   45 projects now, six of them casino machines.
