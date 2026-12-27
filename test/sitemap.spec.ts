@@ -26,6 +26,11 @@ describe('sitemap.xml', () => {
     expect(routes).toContain('/sitemap.xml')
   })
 
+  // Written as /about/index.html, Netlify sends /about on to /about/, whose canonical is /about: a circle.
+  it('is written so that each address opens without a redirect', () => {
+    expect(readFileSync('nuxt.config.ts', 'utf8')).toMatch(/autoSubfolderIndex: false/)
+  })
+
   it('is well-formed, and robots.txt points to it', () => {
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')).toBe(true)
     expect(xml.trimEnd().endsWith('</urlset>')).toBe(true)

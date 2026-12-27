@@ -110,6 +110,9 @@ export default defineNuxtConfig({
     // Every page by name, so none depends on the crawler finding a link to it.
     // A new case study is added here too (a test checks).
     prerender: {
+      // /about is written as about.html, not about/index.html: Netlify would send the
+      // address in the sitemap and the canonical, /about, on to /about/.
+      autoSubfolderIndex: false,
       routes: [
         '/', '/llms.txt', '/sitemap.xml', '/about', '/startac', '/accessibility', '/work', '/personal', '/case-studies',
         '/work/accessibility-audit', '/work/accessibility-faqs', '/work/voicecap', '/work/fleet-audit', '/work/adult-redeploy',
