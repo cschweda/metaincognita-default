@@ -440,6 +440,23 @@ export const zones: Zone[] = [
         origin: 'personal'
       },
       {
+        // Written for ICJIA: an MCP server and command-line tool. It has no site of its
+        // own, so the card links its npm page.
+        title: 'plausible-mcp',
+        description: 'Ask Claude, or another coding agent, how your websites are doing. It queries your own Plausible Analytics server for visits, top pages, sources and goals, compares each period with the one before, and answers in short plain text instead of raw data.',
+        domain: 'npmjs.com/package/@icjia/plausible-mcp',
+        repo: 'https://github.com/ICJIA/plausible-mcp',
+        icon: 'chart-line',
+        accent: '#7c83ff',
+        badge: 'Website analytics',
+        badgeNote: 'compressed for Claude',
+        span: 'shot',
+        shot: '/workshop/plausible-mcp.webp',
+        category: 'DeveloperApplication',
+        runsOn: 'macOS, Windows, Linux',
+        origin: 'work'
+      },
+      {
         title: 'Squish',
         description: 'Image compression for writers and developers. It runs in your browser, with a live preview. Nothing is uploaded.',
         domain: 'squish.icjia.app',

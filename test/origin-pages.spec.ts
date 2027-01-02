@@ -19,7 +19,7 @@ describe('/work and /personal', () => {
     expect(w.findAll('h2').map(h => h.text())).toEqual(['Accessibility tools, built to be checked.', 'Tools for the everyday work.', 'How they were built.'])
     expect([...titles(w)].sort()).toEqual(allItems.filter(isWork).map(i => i.title).sort())
     expect(titles(w).slice(0, 9)).toEqual(zones[0]!.items.map(i => i.title))
-    expect(w.find('.facts').text()).toContain('18 apps in 2 sections')
+    expect(w.find('.facts').text()).toContain('19 apps in 2 sections')
     expect(w.find('.facts').text()).toContain('10 case studies')
     expect(w.find('.lede').text()).toContain('Illinois Criminal Justice Information Authority (ICJIA)')
   })
@@ -30,7 +30,7 @@ describe('/work and /personal', () => {
     expect(w.find('h1').text().replace(/\s+/g, ' ')).toBe('Built for the love of it. Given away.')
     expect(w.findAll('h2')).toHaveLength(zones.length)
     expect([...titles(w)].sort()).toEqual(allItems.filter(i => !isWork(i)).map(i => i.title).sort())
-    expect(w.find('.facts').text()).toContain(`${allItems.length - 18} projects in 6 sections`)
+    expect(w.find('.facts').text()).toContain(`${allItems.length - 19} projects in 6 sections`)
     expect(w.find('.facts').text()).toContain('11 case studies')
     // one origin on the page, so the Workshop is not split under headings
     expect(w.find('.group-title').exists()).toBe(false)
@@ -53,7 +53,7 @@ describe('/work and /personal', () => {
     expect(end[1]!.attributes('href')).toBe(other)
   })
 
-  it.each([['/work', Work, 'Work 18 apps'], ['/personal', Personal, 'Personal 28 projects']] as const)('%s fills its own part of the switch', async (route, page, text) => {
+  it.each([['/work', Work, 'Work 19 apps'], ['/personal', Personal, 'Personal 28 projects']] as const)('%s fills its own part of the switch', async (route, page, text) => {
     const w = await mountSuspended(page, { route })
     expect(w.findAll('nav.switch a').map(a => a.attributes('href'))).toEqual(['/', '/work', '/personal'])
     const here = w.findAll('nav.switch a[aria-current="page"]')

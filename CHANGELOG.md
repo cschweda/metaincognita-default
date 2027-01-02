@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: plausible-mcp, in The Workshop
+- **Plausible Analytics for Claude and other coding agents**, written for ICJIA: an MCP
+  server and command-line tool, so its card links its npm page. 47 projects now, 19 of
+  them for work.
+
 ### Added: snapblick, in The Workshop
 - **A self-hosted backup manager for DigitalOcean** that will restore its own backups to
   prove they work. Written for ICJIA and in development; it has no site yet, so its card
