@@ -22,9 +22,9 @@ describe('catalog', () => {
     }
   })
 
-  it('carries all forty-six apps', () => {
-    expect(allItems).toHaveLength(46)
-    expect(zones.map(z => z.items.length)).toEqual([9, 17, 3, 4, 6, 1, 6])
+  it('carries all forty-seven apps', () => {
+    expect(allItems).toHaveLength(47)
+    expect(zones.map(z => z.items.length)).toEqual([9, 18, 3, 4, 6, 1, 6])
   })
 
   it('gives every item a complete, non-empty record', () => {
@@ -170,7 +170,7 @@ describe('catalog', () => {
       if (/icjia/i.test(`${item.title} ${item.domain} ${item.repo ?? ''}`)) expect(item.origin, item.domain).toBe('work')
     }
     expect(workshop.filter(i => i.origin === 'work').map(i => i.title)).toEqual([
-      'ICJIA GraphQL Playground', 'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'zoneblick', 'Omsett', 'snapblick'
+      'ICJIA GraphQL Playground', 'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'plausible-mcp', 'Squish', 'v6blick', 'zoneblick', 'Omsett', 'snapblick'
     ])
     expect(workshop.filter(i => i.origin === 'personal').map(i => i.title)).toEqual([
       'aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913', 'Textcroft', 'Tirunculus'
@@ -181,7 +181,7 @@ describe('catalog', () => {
     expect(zones[0]!.items.map(i => i.title)).toEqual([
       'ICJIA Accessibility Audit', 'a11yblick', 'axecap', 'contrastcap', 'ICJIA Accessibility Portal', 'ICJIA Fleet Audit', 'lightcap', 'viewcap', 'voicecap'
     ])
-    expect(catalogItems).toHaveLength(37)
+    expect(catalogItems).toHaveLength(38)
     expect(catalogItems.some(i => zones[0]!.items.includes(i))).toBe(false)
   })
 
