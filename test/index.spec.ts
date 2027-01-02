@@ -33,7 +33,7 @@ describe('index page', () => {
     const workshop = w.find('#workshop')
 
     const live = workshop.findAll('.floor:not(.floor-pending) .cab')
-    expect(live).toHaveLength(13)
+    expect(live).toHaveLength(14)
     expect(live.some(c => c.classes('cab-pending'))).toBe(false)
 
     const bench = workshop.find('.bench')
@@ -53,7 +53,7 @@ describe('index page', () => {
   it('lays The Workshop out two to a row, never stretching a lone card', async () => {
     const w = await mountSuspended(IndexPage)
     const cards = w.findAll('#workshop .cab')
-    expect(cards).toHaveLength(17)
+    expect(cards).toHaveLength(18)
     expect(cards.every(c => c.classes('md:col-span-6') && !c.classes('lg:col-span-4'))).toBe(true)
     expect(w.find('#casino-table-games .cab').classes('lg:col-span-4')).toBe(true)
   })
@@ -74,15 +74,15 @@ describe('index page', () => {
     it('shows the work tools under one heading and my own under another, in that order', async () => {
       const w = await mountSuspended(IndexPage)
       const groups = w.findAll('#workshop .group')
-      expect(groups.map(g => g.find('h3.group-title').text().replace(/\s+/g, ' '))).toEqual(['For work, at ICJIA 7 tools', 'On my own 6 tools'])
+      expect(groups.map(g => g.find('h3.group-title').text().replace(/\s+/g, ' '))).toEqual(['For work, at ICJIA 8 tools', 'On my own 6 tools'])
       expect(groups.map(g => g.find('h3.group-title').attributes('id'))).toEqual(['workshop-work', 'workshop-personal'])
       expect(groups.map(g => g.attributes('aria-labelledby'))).toEqual(['workshop-work', 'workshop-personal'])
       expect(groups[0]!.findAll('.cab-title').map(t => t.text())).toEqual([
-        'ICJIA GraphQL Playground', 'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'Squish', 'v6blick', 'zoneblick'
+        'ICJIA GraphQL Playground', 'ICJIA Markdown Editor 2.0', 'Ipsumify', 'MetaPeek', 'plausible-mcp', 'Squish', 'v6blick', 'zoneblick'
       ])
       expect(groups[1]!.findAll('.cab-title').map(t => t.text())).toEqual(['aiden-portal', 'Drafter', 'Fotobogen', 'OpenMantel', 'Utenat', 'W1913'])
       expect(groups.some(g => g.find('.bench').exists())).toBe(false)
-      expect(w.find('#workshop .count-n').text()).toBe('17')
+      expect(w.find('#workshop .count-n').text()).toBe('18')
     })
 
     // Section h2, group h3, card h4: no level is skipped and none is shared.
@@ -90,7 +90,7 @@ describe('index page', () => {
     it('keeps the headings in order: cards sit a level under their group', async () => {
       const w = await mountSuspended(IndexPage)
       expect(w.findAll('#workshop .group .cab-title').every(t => t.element.tagName === 'H4')).toBe(true)
-      expect(w.findAll('#workshop .group .cab-title')).toHaveLength(13)
+      expect(w.findAll('#workshop .group .cab-title')).toHaveLength(14)
       expect(w.findAll('#workshop .bench .cab-title').map(t => t.element.tagName)).toEqual(['H3', 'H3', 'H3', 'H3'])
       expect(w.findAll('#accessibility .cab-title, #casino-machines .cab-title').every(t => t.element.tagName === 'H3')).toBe(true)
       expect(w.findAll('.group')).toHaveLength(2)
@@ -125,7 +125,7 @@ describe('index page', () => {
     expect(w.findAll('.hero .facts li').map(l => l.text())).toEqual([
       `${allItems.length} projects in ${zones.length} sections`, 'All open source', 'Free', 'No sign-ups'
     ])
-    expect(w.find('.hero .facts li').text()).toBe('46 projects in 7 sections')
+    expect(w.find('.hero .facts li').text()).toBe('47 projects in 7 sections')
     expect(w.find('.hero').text()).toContain('since 1997, first as a technical writer and then as a web developer')
     expect(w.find('.hero a[href="/about"]').exists()).toBe(true)
   })
@@ -135,7 +135,7 @@ describe('index page', () => {
     const w = await mountSuspended(IndexPage)
     const parts = w.findAll('.hero nav.switch a')
     expect(parts.map(a => [a.text().replace(/\s+/g, ' '), a.attributes('href'), a.attributes('aria-current')])).toEqual([
-      ['All 46 projects', '/', 'page'], ['Work 18 apps', '/work', undefined], ['Personal 28 projects', '/personal', undefined]
+      ['All 47 projects', '/', 'page'], ['Work 19 apps', '/work', undefined], ['Personal 28 projects', '/personal', undefined]
     ])
   })
 

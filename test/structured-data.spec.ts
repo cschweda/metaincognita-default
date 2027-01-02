@@ -36,7 +36,7 @@ describe('structured data (JSON-LD)', () => {
     const itemList = jsonLd['@graph'].find((node: any) => node['@type'] === 'ItemList')
     expect(itemList).toBeDefined()
     expect(itemList).toHaveProperty('numberOfItems', allItems.length)
-    expect(itemList.numberOfItems).toBe(46)
+    expect(itemList.numberOfItems).toBe(47)
   })
 
   it('has itemListElement with one entry per app', () => {
@@ -154,8 +154,13 @@ describe('structured data (JSON-LD)', () => {
   it('describes exactly the npm packages as installed software', () => {
     const itemList = jsonLd['@graph'].find((node: any) => node['@type'] === 'ItemList')
     const installed = itemList.itemListElement.map((l: any) => l.item).filter((a: any) => a['@type'] === 'SoftwareApplication')
-    expect(installed.map((a: any) => a.name)).toEqual(['axecap', 'contrastcap', 'lightcap', 'viewcap'])
-    expect(installed.every((a: any) => a.operatingSystem === 'macOS, Linux')).toBe(true)
+    expect(installed.map((a: any) => [a.name, a.operatingSystem])).toEqual([
+      ['axecap', 'macOS, Linux'],
+      ['contrastcap', 'macOS, Linux'],
+      ['lightcap', 'macOS, Linux'],
+      ['viewcap', 'macOS, Linux'],
+      ['plausible-mcp', 'macOS, Windows, Linux']
+    ])
     expect(allItems.every(i => Boolean(i.runsOn) === i.domain.startsWith('npmjs.com/'))).toBe(true)
   })
 

@@ -11,7 +11,7 @@
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
 accessibility tools I built, twenty-one case studies, and everything else I make and share,
-forty-six free, open-source projects in all.
+forty-seven free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
@@ -29,7 +29,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | Section | Projects | Link |
 | --- | --- | --- |
 | **Accessibility** | 9 tools, all written for work at ICJIA | `metaincognita.com/#accessibility` |
-| **The Workshop** | 17 tools: nine written for work, eight my own; four are in development | `metaincognita.com/#workshop` |
+| **The Workshop** | 18 tools: ten written for work, eight my own; four are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 6 simulations, on the same terms | `metaincognita.com/#casino-machines` |
@@ -49,8 +49,8 @@ work (Omsett, v6blick and zoneblick).
 
 > **Not a gambling site.** The casino games are simulations: no real money, nothing to
 > win or lose. (Some games ship a scripted AI opponent, such as poker bots or a rival slot
-> car, but no casino or retro game here calls an LLM. axecap, contrastcap, lightcap and
-> viewcap are made for coding agents to run; they call no model themselves.)
+> car, but no casino or retro game here calls an LLM. axecap, contrastcap, lightcap,
+> viewcap and plausible-mcp are made for coding agents to run; they call no model themselves.)
 
 ## Editing the site
 
@@ -105,6 +105,7 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | Ipsumify | `ipsumify.com` | [source](https://github.com/ICJIA/ipsumify-next-2026) | Lorem ipsum placeholder text with Markdown support, themed variants and a free public API. |
 | MetaPeek | `metapeek.icjia.app` | [source](https://github.com/ICJIA/icjia-metapeek) | Inspect, preview and fix a page's HTML meta tags and Open Graph markup, with share previews for seven platforms. |
 | OpenMantel | `openmantel.com` | [source](https://github.com/cschweda/openmantel) | A self-hosted digital picture frame for every screen in the house. |
+| plausible-mcp | `npmjs.com/package/@icjia/plausible-mcp` | [source](https://github.com/ICJIA/plausible-mcp) | Plausible Analytics for coding agents: it queries a self-hosted Plausible server and answers in compressed plain text. An MCP server and a CLI. |
 | Squish | `squish.icjia.app` | [source](https://github.com/ICJIA/icjia-squish-2026) | Image compression in the browser, with a real-time preview and no uploads. |
 | Utenat | `utenat.com` | [source](https://github.com/cschweda/utenat) | Free, open-source software for memorizing anything you need to say aloud: a monologue, a speech, a poem, a part in a scene. |
 | v6blick | `cschweda.github.io/v6blick` | [source](https://github.com/cschweda/v6blick) | An IPv6 readiness test for websites, written in Rust: it connects to a site over IPv4 and over IPv6 separately, compares the two, and says what breaks for a visitor without IPv4 and how to fix it. An early build, with no domain of its own, so the card links its GitHub Pages site. |
@@ -117,7 +118,7 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 
 The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (nine tools). On my own is eight tools,
+ICJIA address, plus Omsett, v6blick and zoneblick (ten tools). On my own is eight tools,
 written out of curiosity, like everything in the sections after it. Each card's `origin` in
 `app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Tools in
 development, or not live (Omsett, snapblick, Textcroft and Tirunculus), leave their group for one "In development"
@@ -125,11 +126,11 @@ row at the bottom of the section. Nothing on the page
 is hidden: the All / Work / Personal switch at the top (`OriginSwitch.vue`) links three pages,
 `/`, `/work` and `/personal`; there is no filter, and an old `?show=work` link opens the whole page.
 
-The fourteen tools under the ICJIA organization (the GraphQL Playground, the Markdown editor, Ipsumify, Squish, snapblick, the Accessibility Audit, the
+The fifteen tools under the ICJIA organization (the GraphQL Playground, the Markdown editor, Ipsumify, Squish, snapblick, plausible-mcp, the Accessibility Audit, the
 Accessibility Portal, the Fleet Audit, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organization.
 
-axecap, contrastcap, lightcap and viewcap have no site of their own, so their cards link
+axecap, contrastcap, lightcap, viewcap and plausible-mcp have no site of their own, so their cards link
 their npm pages. They carry a `runsOn` in the catalog, which makes the structured data
 call them installed software rather than web apps.
 
@@ -148,8 +149,8 @@ site goes live.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are seventeen tools, two to a row
-on a wide screen: thirteen finished, then the four in development.
+site), so its picture was made for this page. There are eighteen tools, two to a row
+on a wide screen: fourteen finished, then the four in development.
 
 ### VogelTronics — A Fictional History
 
