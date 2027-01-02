@@ -11,7 +11,7 @@
 
 The portfolio of **Christopher Schweda**, web developer and writer: who I am, the
 accessibility tools I built, twenty-one case studies, and everything else I make and share,
-forty-five free, open-source projects in all.
+forty-six free, open-source projects in all.
 
 **Live:** https://metaincognita.com
 
@@ -29,7 +29,7 @@ The home page numbers its sections 01 to 07, one after another with nothing betw
 | Section | Projects | Link |
 | --- | --- | --- |
 | **Accessibility** | 9 tools, all written for work at ICJIA | `metaincognita.com/#accessibility` |
-| **The Workshop** | 16 tools: eight written for work, eight my own; three are in development | `metaincognita.com/#workshop` |
+| **The Workshop** | 17 tools: nine written for work, eight my own; four are in development | `metaincognita.com/#workshop` |
 | **VogelTronics** | 3 exhibits from a completely fictional Illinois toy company | `metaincognita.com/#vogeltronics` |
 | **Casino Table Games** | 4 simulations that show their math | `metaincognita.com/#casino-table-games` |
 | **Casino Machines** | 6 simulations, on the same terms | `metaincognita.com/#casino-machines` |
@@ -111,20 +111,21 @@ ICJIA Accessibility Audit takes the whole row, with the figures behind it (`evid
 | W1913 | `w1913.com` | [source](https://github.com/cschweda/w1913) | Webster's Revised Unabridged Dictionary (1913), parsed from the public-domain text and read the way a writer reads it. |
 | zoneblick | `zoneblick.com` | [source](https://github.com/cschweda/zoneblick) | A self-hosted DNS zone watchdog, written in Rust: it asks every authoritative nameserver directly and checks the answers, so you know when your DNS drifts. An early release. |
 | Omsett | `omsett.com` (not live at the moment) | [source](https://github.com/cschweda/omsett) | A free, open-source file converter that runs in the browser (images, audio, documents, data, archives, fonts, subtitles, common video), so your files never touch a server. Taken down on 18 December 2026; its card sits under the "In development" label and links only the source. |
+| snapblick | none yet; the card links the repo | [source](https://github.com/ICJIA/snapblick) | A free, self-hosted backup manager for DigitalOcean: it will show every server and what is backed up, and restore the backups on a schedule to prove they work. The design is written; nothing runs yet. **In development**; its card sits under an "In development" label. |
 | Textcroft | `textcroft.com` (landing page) | [source](https://github.com/cschweda/textcroft) | A free, open-source headless CMS for Node that keeps content in readable files by default, or in SQLite, with REST and GraphQL and no database server. The design is written; nothing runs yet. **In development**; its card sits under an "In development" label. |
 | Tirunculus | `tirunculus.com` (teaser) | [source](https://github.com/cschweda/tirunculus) | A grammar-first Latin course built on classical authors: fifty chapters, a drill engine, every form traceable to a public-domain source or to original writing. **In development**; its card sits under an "In development" label. |
 
 The Workshop is split under two headings, **For work, at ICJIA** and **On my own**. Work is code
 written for ICJIA: anything whose source is under `github.com/ICJIA` or that lives on an
-ICJIA address, plus Omsett, v6blick and zoneblick (eight tools). On my own is eight tools,
+ICJIA address, plus Omsett, v6blick and zoneblick (nine tools). On my own is eight tools,
 written out of curiosity, like everything in the sections after it. Each card's `origin` in
 `app/data/catalog.ts` decides its group, and a test holds the ICJIA rule. Tools in
-development, or not live (Omsett, Textcroft and Tirunculus), leave their group for one "In development"
+development, or not live (Omsett, snapblick, Textcroft and Tirunculus), leave their group for one "In development"
 row at the bottom of the section. Nothing on the page
 is hidden: the All / Work / Personal switch at the top (`OriginSwitch.vue`) links three pages,
 `/`, `/work` and `/personal`; there is no filter, and an old `?show=work` link opens the whole page.
 
-The thirteen tools under the ICJIA organization (the GraphQL Playground, the Markdown editor, Ipsumify, Squish, the Accessibility Audit, the
+The fourteen tools under the ICJIA organization (the GraphQL Playground, the Markdown editor, Ipsumify, Squish, snapblick, the Accessibility Audit, the
 Accessibility Portal, the Fleet Audit, MetaPeek, voicecap, axecap, contrastcap, lightcap and viewcap) were written for work at ICJIA, and for my own use; their source lives under the ICJIA
 GitHub organization.
 
@@ -147,8 +148,8 @@ site goes live.
 The Workshop's cards lead with each app's own og:image, copied into
 `public/workshop/` as WebP (the CSP is `img-src 'self'`, so the cards never load
 another origin's image). aiden-portal has no og:image of its own (it is not a public
-site), so its picture was made for this page. There are sixteen tools, two to a row
-on a wide screen: thirteen finished, then the three in development.
+site), so its picture was made for this page. There are seventeen tools, two to a row
+on a wide screen: thirteen finished, then the four in development.
 
 ### VogelTronics — A Fictional History
 

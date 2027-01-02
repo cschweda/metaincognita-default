@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: snapblick, in The Workshop
+- **A self-hosted backup manager for DigitalOcean** that will restore its own backups to
+  prove they work. Written for ICJIA and in development; it has no site yet, so its card
+  links the GitHub repo. 46 projects now, 18 of them for work.
+
 ### Fixed: every page opens at the address the sitemap gives
 - **`/about` and the 26 other pages below the home page no longer redirect to an address
   with a slash.** The sitemap and each page's canonical give the address without one, so
