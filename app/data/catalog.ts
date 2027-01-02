@@ -543,6 +543,24 @@ export const zones: Zone[] = [
         notLiveNote: 'offline for now'
       },
       {
+        // Written for ICJIA. In development: the design is written and nothing runs yet. It
+        // has no site, so the card links the repo. Drop `status` when it ships, and move the
+        // card up into the alphabetical run.
+        title: 'snapblick',
+        description: 'A free, self-hosted backup manager for DigitalOcean. It will show every server you run, what’s backed up and what isn’t, then restore those backups on a schedule and start the app, so you know they work before you need them. The design is written; nothing runs yet.',
+        domain: 'github.com/icjia/snapblick',
+        repo: 'https://github.com/ICJIA/snapblick',
+        icon: 'database-backup',
+        accent: '#3ddc97',
+        badge: 'Backup manager',
+        badgeNote: 'restores tested on a schedule',
+        span: 'shot',
+        shot: '/workshop/snapblick.webp',
+        category: 'DeveloperApplication',
+        origin: 'work',
+        status: 'In development'
+      },
+      {
         // In development: the design and a landing page are done, and nothing can be installed
         // yet. textcroft.com went up on 2026-12-23. Drop `status` when the CMS ships, then move
         // the card up into the alphabetical run. A croft is a small farm.
